@@ -531,10 +531,14 @@ def product_seo_description(product: dict, group: str) -> str:
         bits.append("Giá: Liên hệ báo giá.")
     else:
         bits.append(f"Giá {format_price_line(product)}.")
+    km = promo_sentence(promo_for(product) or {})
+    if km:
+        bits.append(km if km.endswith(".") else km + ".")
     bits.append(f"Hotline {HOTLINE_DISPLAY}.")
     long = verified_long_text(str(product.get("ma") or ""))
     body = f"{long} {' '.join(bits)}" if long else " ".join(bits)
-    return clip(body)
+    # Có KM thì nới tới trần check_seo (220) để không cắt mất hotline.
+    return clip(body, 210 if km else 158)
 
 
 # Nước uống các hãng này: title/meta nêu dung tích, giá niêm yết và giao tại Nha Trang.
@@ -1664,6 +1668,9 @@ def product_specs_html(product: dict, ia: dict, cat_file: str, brand: str | None
     unit = display_unit(product.get("dvt"))
     if unit:
         rows.append(f"<div><dt>Đơn vị tính</dt><dd>{esc(unit)}</dd></div>")
+    promo_line = promo_sentence(promo_for(product) or {})
+    if promo_line:
+        rows.append(f"<div><dt>Khuyến mãi</dt><dd>{esc(promo_line)}</dd></div>")
     if not rows:
         return ""
     return '<dl class="product-specs">' + "".join(rows) + "</dl>"
@@ -1703,21 +1710,61 @@ def keyword_chips_html(product: dict, ia: dict, cat_file: str, brand: str | None
     return f'<nav class="product-keywords" aria-label="Từ khóa">{links}</nav>'
 
 
-def product_copy_html(ma: str) -> str:
+def promo_sentence(promo: dict) -> str:
+    """Nhãn tháng + câu đủ trong khuyen-mai.json. Không thêm hạn hay điều kiện."""
+    if not promo:
+        return ""
+    detail = re.sub(r"\s+", " ", str(promo.get("detail") or "")).strip().rstrip(".")
+    label = re.sub(r"\s+", " ", str(promo.get("label") or "")).strip().rstrip(".")
+    if label and detail:
+        return f"{label}: {detail}"
+    return detail or label
+
+
+def promo_blurb(product: dict, promo: dict) -> str:
+    """Mô tả ngắn từ tên KM, quy cách và ĐVT đang có, rồi câu khuyến mãi."""
+    name = re.sub(r"\s+", " ", str(promo.get("ten") or product.get("ten") or "")).strip()
+    parts: list[str] = []
+    if name:
+        parts.append(name)
+    quy_cach = quy_cach_text(product)
+    if quy_cach:
+        parts.append(f"quy cách {quy_cach}")
+    unit = display_unit(product.get("dvt"))
+    if unit:
+        parts.append(f"đơn vị tính {unit}")
+    lead = ", ".join(parts)
+    km = promo_sentence(promo)
+    if lead and km:
+        if not lead.endswith("."):
+            lead += "."
+        return f"{lead} {km}."
+    if km:
+        return km if km.endswith(".") else km + "."
+    return lead
+
+
+def product_copy_html(product: dict) -> str:
+    ma = str(product.get("ma") or "")
     text = verified_long_text(ma)
-    if not text:
-        return '<p class="product-tab-empty">Chưa có mô tả chi tiết đã xác minh.</p>'
-    rec = _DESCRIPTION_BY_MA.get(str(ma or "")) or {}
-    url = str(rec.get("nguon_url") or "").strip()
-    return (
-        f'<p class="product-detail-desc">{esc(text)}</p>'
-        f'<p class="product-desc-source">Nguồn: '
-        f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(url)}</a></p>'
-    )
+    if text:
+        rec = _DESCRIPTION_BY_MA.get(ma) or {}
+        url = str(rec.get("nguon_url") or "").strip()
+        return (
+            f'<p class="product-detail-desc">{esc(text)}</p>'
+            f'<p class="product-desc-source">Nguồn: '
+            f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(url)}</a></p>'
+        )
+    promo = promo_for(product)
+    blurb = promo_blurb(product, promo) if promo else ""
+    if blurb:
+        return f'<p class="product-detail-desc">{esc(blurb)}</p>'
+    return '<p class="product-tab-empty">Chưa có mô tả chi tiết đã xác minh.</p>'
 
 
-def product_tabs_html(specs_html: str, ma: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", str(ma or "sp").lower()).strip("-") or "sp"
+def product_tabs_html(specs_html: str, product: dict) -> str:
+    ma = str(product.get("ma") or "")
+    slug = re.sub(r"[^a-z0-9]+", "-", ma.lower()).strip("-") or "sp"
     info = specs_html or '<p class="product-tab-empty">Chưa có thông tin từ danh mục.</p>'
     return f"""<div class="product-tabs" data-product-tabs>
               <div class="product-tablist" role="tablist" aria-label="Nội dung sản phẩm">
@@ -1730,7 +1777,7 @@ def product_tabs_html(specs_html: str, ma: str) -> str:
               </div>
               <div class="product-tab-panel" role="tabpanel" id="panel-mo-ta-{slug}" data-panel="mo-ta" aria-labelledby="tab-mo-ta-{slug}">
                 <h2 class="product-tab-fallback">Mô tả</h2>
-                {product_copy_html(ma)}
+                {product_copy_html(product)}
               </div>
             </div>"""
 
@@ -1805,7 +1852,7 @@ def build_product_page(
     badge = badge_text(product, ia)
     specs_html = product_specs_html(product, ia, cat_file, brand)
     chips_html = keyword_chips_html(product, ia, cat_file, brand)
-    tabs_html = product_tabs_html(specs_html, str(product.get("ma") or ""))
+    tabs_html = product_tabs_html(specs_html, product)
     vat_html = ""
     if priced and str(VAT_NOTE).strip():
         vat_html = f'\n            <p class="product-vat-note">{esc(str(VAT_NOTE).strip())}</p>'
