@@ -34,6 +34,67 @@
   <link rel="preload" href="assets/fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css?v=2026102103" />
   <link rel="stylesheet" href="css/ban-chay.css" data-vp-ban-chay-css="1" />
+  <!-- Banner KM tháng 12 nằm ở trang chủ. styles.css cache-first nên style để ở đây, khách có mạng thấy ngay. -->
+  <style>
+    /* Máy rộng: banner ngay dưới hero, đủ 1180px, để H1 và ô tìm không bị cụm Gọi/Zalo nổi che.
+       Điện thoại: đưa banner lên trên hero (thanh gọi nằm ở đáy). */
+    .km-slot { padding: 1.35rem 0 0; }
+    .km-wrap {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+    .km-banner {
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(31, 78, 120, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .km-banner picture { display: block; line-height: 0; }
+    .km-banner img { width: 100%; height: auto; }
+    .km-caption { display: none; }
+    .km-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 46px rgba(31, 78, 120, 0.22);
+    }
+    .km-banner:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .km-banner { transition: none; }
+      .km-banner:hover { transform: none; }
+    }
+    @media (max-width: 768px) {
+      .home-main { display: flex; flex-direction: column; }
+      .km-slot {
+        order: -1;
+        padding: 0 0 0.15rem;
+        background:
+          radial-gradient(ellipse 80% 60% at 85% 20%, rgba(201, 162, 39, 0.18), transparent),
+          linear-gradient(145deg, var(--navy-deep) 0%, var(--navy) 55%, #2A5F8F 100%);
+      }
+      .km-wrap { width: 100%; }
+      .hero { padding-top: 1rem; }
+      .km-banner,
+      .km-banner:hover {
+        border-radius: 0;
+        box-shadow: none;
+        transform: none;
+      }
+      .km-banner:focus-visible { outline-offset: -3px; }
+      .km-caption {
+        display: block;
+        width: min(100% - 2rem, 36rem);
+        margin: 0.75rem auto 0.15rem;
+        color: rgba(255, 255, 255, 0.94);
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.4;
+        text-align: center;
+      }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -198,7 +259,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="home-main">
     <section class="hero">
       <div class="container">
         <div>
@@ -242,6 +303,27 @@
         </aside>
       </div>
     </section>
+
+    <div class="km-slot">
+      <div class="km-wrap">
+        <a class="km-banner" href="san-pham/vp626-giay-a4-70-gsm-copy.html" title="Xem Giấy A4 IK COPY 70gsm — VP626">
+          <picture>
+            <source srcset="assets/km-thang-12/PA-B-navy-khung-noi-dung-2360x800.webp?v=20261201" type="image/webp" />
+            <img
+              src="assets/km-thang-12/PA-B-navy-khung-noi-dung-1180x400.png?v=20261201"
+              srcset="assets/km-thang-12/PA-B-navy-khung-noi-dung-1180x400.png?v=20261201 1180w, assets/km-thang-12/PA-B-navy-khung-noi-dung-2360x800.png?v=20261201 2360w"
+              sizes="(max-width: 768px) 100vw, min(1180px, calc(100vw - 2rem))"
+              width="1180"
+              height="400"
+              alt="Khuyến mãi tháng 12. Mua 5 tặng 1 Giấy A4 IK COPY 70gsm. Mua 5 ram tặng 01 ram Giấy A4 IK COPY (70gsm). VP626 · 69.000 đ/ram."
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+          <span class="km-caption" aria-hidden="true">Mua 5 ram tặng 01 ram Giấy A4 IK COPY (70gsm). VP626 · 69.000 đ/ram.</span>
+        </a>
+      </div>
+    </div>
 
     <section class="section">
       <div class="container">
