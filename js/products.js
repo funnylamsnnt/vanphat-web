@@ -1,6 +1,25 @@
 /* Vạn Phát — product catalog & homepage featured */
 (function () {
   let DATA = null;
+  let PROMOS = null;
+
+  async function loadPromos() {
+    if (PROMOS) return PROMOS;
+    try {
+      const res = await fetch("/data/khuyen-mai.json");
+      PROMOS = res.ok ? await res.json() : {};
+    } catch (e) {
+      PROMOS = {};
+    }
+    return PROMOS;
+  }
+
+  function promoBadge(p) {
+    const row = PROMOS && PROMOS[String((p && p.ma) || "").toUpperCase()];
+    const label = row && row.badge;
+    if (!label) return "";
+    return `<span class="km-card-badge">${escapeHtml(label)}</span>`;
+  }
 
   async function loadData() {
     if (DATA) return DATA;
@@ -145,7 +164,7 @@
         data-linh-vuc-id="${escapeAttr(p.linhVucId || "")}"${factAttrs(p)}>
         <div class="product-img" data-product-zoom role="button" tabindex="0"
              aria-label="Xem ảnh lớn: ${escapeAttr(p.ten)}" title="Xem ảnh lớn">
-          ${hotHtml}
+          ${hotHtml}${promoBadge(p)}
           ${pictureHTML(p.anh, p.ten)}
         </div>
         <div class="product-body">
@@ -189,6 +208,7 @@
     const grid = document.getElementById("featured-products");
     if (!grid) return;
     try {
+      await loadPromos();
       const data = await loadData();
       const lvMap = lvById(data);
       const withImg = data.sanpham.filter((p) => usableImage(p.anh));
@@ -243,6 +263,7 @@
       name: "Tên A → Z",
     };
 
+    await loadPromos();
     let data = null;
     let all = [];
     let lvMap = {};

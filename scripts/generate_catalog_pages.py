@@ -1211,6 +1211,65 @@ def detail_meta_html(product: dict) -> str:
     return "\n              ".join(bits)
 
 
+def load_promos() -> dict[str, dict]:
+    """KM keyed by mã. File này không đi từ Excel, nên sync catalog không ghi đè."""
+    path = ROOT / "data" / "khuyen-mai.json"
+    if not path.is_file():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        return {}
+    out: dict[str, dict] = {}
+    for key, row in raw.items():
+        if isinstance(row, dict):
+            out[str(key).strip().upper()] = row
+    return out
+
+
+_PROMOS: dict[str, dict] | None = None
+
+
+def promo_for(product: dict) -> dict | None:
+    global _PROMOS
+    if _PROMOS is None:
+        _PROMOS = load_promos()
+    return _PROMOS.get(str(product.get("ma") or "").strip().upper())
+
+
+def promo_headline_html(text: str) -> str:
+    return "".join(
+        f'<span class="km-num">{esc(ch)}</span>' if ch.isdigit() else esc(ch) for ch in str(text or "")
+    )
+
+
+def promo_card_badge(product: dict) -> str:
+    promo = promo_for(product)
+    if not promo:
+        return ""
+    label = str(promo.get("badge") or "").strip()
+    if not label:
+        return ""
+    return f'<span class="km-card-badge">{esc(label)}</span>'
+
+
+def promo_detail_html(product: dict) -> str:
+    promo = promo_for(product)
+    if not promo:
+        return ""
+    label = str(promo.get("label") or "").strip()
+    headline = str(promo.get("headline") or "").strip()
+    detail = str(promo.get("detail") or "").strip()
+    if not (label or headline or detail):
+        return ""
+    return (
+        '\n            <div class="km-offer">'
+        f'<p class="km-offer-kicker">{esc(label)}</p>'
+        f'<p class="km-offer-head">{promo_headline_html(headline)}</p>'
+        f'<p class="km-offer-detail">{esc(detail)}</p>'
+        "</div>"
+    )
+
+
 def card_html(
     product: dict,
     product_href: str,
@@ -1230,6 +1289,7 @@ def card_html(
         else ""
     )
     loading = "eager" if image_loading == "eager" else "lazy"
+    promo_html = promo_card_badge(product)
     return f"""<article class="product-card"{hot_attr}
         data-ma="{esc(product.get('ma'))}"
         data-ten="{esc(product.get('ten'))}"
@@ -1239,7 +1299,7 @@ def card_html(
         data-nhom="{esc(product.get('nhom'))}"
         data-linh-vuc-id="{esc(product.get('linhVucId') or '')}"{fact_attr_lines(product)}>
         <div class="product-img" data-product-zoom role="button" tabindex="0"
-             aria-label="Xem ảnh lớn: {esc(product.get('ten'))}" title="Xem ảnh lớn">{hot_html}
+             aria-label="Xem ảnh lớn: {esc(product.get('ten'))}" title="Xem ảnh lớn">{hot_html}{promo_html}
           {product_picture(src, str(product.get('ten') or ''), 400, 400, loading=loading)}
         </div>
         <div class="product-body">
@@ -1273,7 +1333,7 @@ def layout(*, title, description, canonical, image, image_alt, og_type, json_ld,
   {f'<link rel="preload" as="image" href="{esc(preload_image)}" fetchpriority="high" />' if preload_image else ""}
   <link rel="icon" type="image/png" href="{prefix}assets/favicon.png?v={LOGO_NAV_V}" />
   <link rel="stylesheet" href="{prefix}css/styles.css?v={CSS_V}" />
-{ld_script(json_ld)}
+{('  <link rel="stylesheet" href="' + prefix + 'css/km-thang-12.css" />\n') if ('km-card-badge' in body or 'km-offer' in body) else ''}{ld_script(json_ld)}
 </head>
 <body>
 {chrome_header(prefix)}
@@ -1781,7 +1841,7 @@ def build_product_page(
           </div>
           <div class="product-body product-detail-info">
             <div class="product-badge"><a href="{esc(cat_file)}">{esc(badge)}</a></div>
-            <h1 class="product-detail-title">{esc(product.get('ten'))}</h1>
+            <h1 class="product-detail-title">{esc(product.get('ten'))}</h1>{promo_detail_html(product)}
             <div class="product-price"><span class="price-label">Giá</span> {esc(price)}</div>{vat_html}
             {chips_html}
             {tabs_html}
@@ -3382,6 +3442,13 @@ def write_local_pages(products: list[dict], ia: dict) -> list[str]:
             continue
         limit = int(spec.get("limit") or 8)
         picked = matched_all[:limit]
+        if spec.get("nameIncludes") or spec.get("nhom"):
+            promo_rows = [row for row in matched_all if promo_for(row)]
+            if promo_rows:
+                shown = {str(row.get("ma") or "").upper() for row in picked}
+                missing = [row for row in promo_rows if str(row.get("ma") or "").upper() not in shown]
+                # Giữ đủ lưới cũ, chỉ thêm mã KM nếu nó đang nằm ngoài limit.
+                picked = missing + picked
         filename = f"{spec['slug']}.html"
         expected.add(filename)
         page = build_local_page(spec, picked, matched_all, ia)
