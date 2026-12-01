@@ -33,9 +33,9 @@
   font-family: var(--font, "Be Vietnam Pro", system-ui, sans-serif);
   font-size: 0.68rem;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  white-space: normal;
   pointer-events: none;
   box-shadow: 0 6px 16px rgba(15, 42, 66, 0.28);
 }
@@ -107,16 +107,19 @@
     font-weight: 700;
   }
   .km-headline {
+    display: flex;
+    flex-direction: column;
     margin: 0.1rem 0 0;
     color: #fff;
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.05;
   }
+  .km-headline-line { display: block; }
   .km-headline .km-num {
     color: #e8d48a;
-    font-size: 2.15rem;
+    font-size: 1.85rem;
     line-height: 0.9;
   }
   .km-sub {
