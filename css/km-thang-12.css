@@ -1,0 +1,152 @@
+/* Khuyến mãi tháng 12 — VP626. Nguồn chữ: data/khuyen-mai.json. */
+
+.km-home {
+  display: block;
+  background: #0f2a42;
+  color: #fff;
+  text-decoration: none;
+}
+.km-desktop { display: block; line-height: 0; background: #0f2a42; }
+.km-desktop img {
+  width: 100%;
+  height: min(33.333vw, calc(100svh - 390px));
+  object-fit: cover;
+  object-position: center center;
+}
+.km-phone { display: none; }
+
+.km-home:focus-visible {
+  outline: 2px solid var(--gold, #c9a227);
+  outline-offset: -3px;
+}
+
+.km-card-badge {
+  position: absolute;
+  z-index: 3;
+  top: 0.45rem;
+  left: 0.45rem;
+  max-width: calc(100% - 0.9rem);
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #163a5a;
+  color: #e8d48a;
+  font-family: var(--font, "Be Vietnam Pro", system-ui, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(15, 42, 66, 0.28);
+}
+.product-hot ~ .km-card-badge {
+  left: auto;
+  right: 0.45rem;
+}
+
+.km-offer {
+  margin: 0.15rem 0 0.85rem;
+  padding: 0.75rem 0.9rem 0.8rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 80% 80% at 100% 0%, rgba(201, 162, 39, 0.2), transparent 55%),
+    linear-gradient(145deg, #0f2a42 0%, #1f4e78 100%);
+  color: #fff;
+}
+.km-offer-kicker {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.18);
+  color: #e8d48a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.km-offer-head {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.km-offer-head .km-num { color: #e8d48a; }
+.km-offer-detail {
+  margin: 0.35rem 0 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .km-desktop { display: none; }
+  .km-phone {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(96px, 0.75fr);
+    gap: 0.35rem 0.65rem;
+    align-items: center;
+    padding: 0.85rem 0.85rem 1rem;
+    background:
+      radial-gradient(ellipse 70% 90% at 92% 40%, rgba(201, 162, 39, 0.18), transparent 60%),
+      linear-gradient(145deg, #0f2a42 0%, #1f4e78 78%);
+  }
+  .km-phone-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    min-width: 0;
+  }
+  .km-kicker {
+    align-self: flex-start;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(201, 162, 39, 0.2);
+    color: #e8d48a;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+  .km-headline {
+    margin: 0.1rem 0 0;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .km-headline .km-num {
+    color: #e8d48a;
+    font-size: 2.15rem;
+    line-height: 0.9;
+  }
+  .km-sub {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .km-line,
+  .km-meta {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .km-meta { font-weight: 700; color: #e8d48a; }
+  .km-phone-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 12px;
+  }
+  .km-card-badge {
+    top: 0.35rem;
+    left: 0.35rem;
+    font-size: 0.62rem;
+    padding: 0.14rem 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .km-home { scroll-margin-top: 0; }
+}
