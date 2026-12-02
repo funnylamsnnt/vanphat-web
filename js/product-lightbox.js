@@ -2,6 +2,32 @@
 (function () {
   let current = null;
   let lastFocus = null;
+  let promos = null;
+  let promosReady = null;
+
+  function loadPromos() {
+    if (promosReady) return promosReady;
+    promosReady = fetch("/data/khuyen-mai.json")
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((data) => {
+        promos = data && typeof data === "object" ? data : {};
+        return promos;
+      })
+      .catch(() => {
+        promos = {};
+        return promos;
+      });
+    return promosReady;
+  }
+
+  function ensurePromoCss() {
+    if (document.querySelector("link[data-km-lb-css]")) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "/css/km-thang-12.css?v=20261202";
+    link.setAttribute("data-km-lb-css", "1");
+    document.head.appendChild(link);
+  }
 
   function formatPrice(n) {
     if (window.VanPhat && window.VanPhat.formatPrice) {
@@ -42,8 +68,42 @@
     if (wrap) wrap.hidden = !text;
   }
 
+  function promoRow(ma) {
+    if (!promos) return null;
+    const row = promos[String(ma || "").trim().toUpperCase()];
+    if (!row || typeof row !== "object") return null;
+    const kicker = String(row.label || "").trim();
+    const detail = String(row.detail || "").trim();
+    if (!kicker && !detail) return null;
+    return { kicker: kicker, detail: detail };
+  }
+
+  function applyPromo(dialog, ma) {
+    const box = dialog.querySelector("[data-lb-km]");
+    if (!box) return;
+    const row = promoRow(ma);
+    const kicker = dialog.querySelector("[data-lb-km-kicker]");
+    const detail = dialog.querySelector("[data-lb-km-detail]");
+    if (!row) {
+      box.hidden = true;
+      if (kicker) kicker.textContent = "";
+      if (detail) detail.textContent = "";
+      return;
+    }
+    if (kicker) {
+      kicker.textContent = row.kicker;
+      kicker.hidden = !row.kicker;
+    }
+    if (detail) {
+      detail.textContent = row.detail;
+      detail.hidden = !row.detail;
+    }
+    box.hidden = false;
+  }
+
   function ensureModal() {
     if (document.getElementById("product-lightbox")) return;
+    ensurePromoCss();
 
     const overlay = document.createElement("div");
     overlay.id = "product-lightbox-overlay";
@@ -71,6 +131,10 @@
             <span>ĐVT: <strong data-lb-dvt></strong></span>
             <span data-lb-brand-wrap hidden>Thương hiệu: <strong data-lb-brand></strong></span>
             <span data-lb-spec-wrap hidden>Quy cách: <strong data-lb-spec></strong></span>
+          </div>
+          <div class="km-offer km-offer-lb" data-lb-km hidden>
+            <p class="km-offer-kicker" data-lb-km-kicker></p>
+            <p class="km-offer-detail" data-lb-km-detail></p>
           </div>
           <div class="product-lightbox-price" data-lb-price></div>
           <div class="product-actions">
@@ -179,6 +243,16 @@
 
     const qty = dialog.querySelector("[data-lb-qty]");
     if (qty) qty.value = "1";
+    applyPromo(dialog, product.ma);
+    if (!promos) {
+      const openedMa = product.ma;
+      loadPromos().then(() => {
+        if (!isOpen() || !current || current.ma !== openedMa) return;
+        applyPromo(dialog, openedMa);
+      });
+    }
+    const scroller = dialog.querySelector(".product-lightbox-scroll");
+    if (scroller) scroller.scrollTop = 0;
 
     overlay.classList.add("open");
     dialog.classList.add("open");
@@ -303,5 +377,8 @@
   document.addEventListener("click", onClick, true);
   document.addEventListener("keydown", onKeydown, true);
 
-  document.addEventListener("DOMContentLoaded", ensureModal);
+  document.addEventListener("DOMContentLoaded", function () {
+    loadPromos();
+    ensureModal();
+  });
 })();
