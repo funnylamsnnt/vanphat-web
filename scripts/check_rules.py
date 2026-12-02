@@ -588,6 +588,7 @@ def check_py_script(errors: list[str], name: str, label: str) -> None:
 
 def check_sync_schedule(errors: list[str]) -> None:
     check_py_script(errors, "test_sync_schedule.py", "test lịch sync")
+    check_py_script(errors, "test_group_page_budget.py", "test trang nhóm")
 
 
 BAN_CHAY_PUBLIC_KEYS = {"hang", "ma", "ten", "href", "gia"}

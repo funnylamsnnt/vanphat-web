@@ -25,6 +25,7 @@ SITE = "https://vanphatcompany.vn"
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 TITLE_HARD_MAX = 90
 DESC_HARD_MAX = 220
+# Khớp scripts/generate_catalog_pages.py HTML_PAGE_MAX. Nhóm dài bị tách trước khi vượt.
 HTML_WEIGHT_MAX = 500_000
 ATTR_RE = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
 SRCSET_RE = re.compile(r"""(?:srcset|imagesrcset)\s*=\s*["']([^"']+)["']""", re.I)
