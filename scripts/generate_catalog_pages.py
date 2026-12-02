@@ -32,7 +32,7 @@ SITE = "https://vanphatcompany.vn"
 MARKER = "vp-generated-catalog"
 CSS_V = "2026102103"
 LOGO_NAV_V = "20260925"
-JS_V = "2026101721"
+JS_V = "20261202"
 # products.js passes thuongHieu / quyCach into the lightbox. Same cache key.
 SEARCH_V = "2026101721"
 # Widget chat và css/chat-widget.css trong sw.js là network-first theo pathname, bỏ qua query.
@@ -1337,7 +1337,7 @@ def layout(*, title, description, canonical, image, image_alt, og_type, json_ld,
   {f'<link rel="preload" as="image" href="{esc(preload_image)}" fetchpriority="high" />' if preload_image else ""}
   <link rel="icon" type="image/png" href="{prefix}assets/favicon.png?v={LOGO_NAV_V}" />
   <link rel="stylesheet" href="{prefix}css/styles.css?v={CSS_V}" />
-{('  <link rel="stylesheet" href="' + prefix + 'css/km-thang-12.css" />\n') if ('km-card-badge' in body or 'km-offer' in body) else ''}{ld_script(json_ld)}
+{('  <link rel="stylesheet" href="' + prefix + 'css/km-thang-12.css?v=' + JS_V + '" />\n') if ('km-card-badge' in body or 'km-offer' in body) else ''}{ld_script(json_ld)}
 </head>
 <body>
 {chrome_header(prefix)}

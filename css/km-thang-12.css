@@ -79,6 +79,35 @@
   line-height: 1.4;
 }
 
+/* Lightbox: bản gọn, không che giá, nút thêm giỏ hay nút đóng. */
+.product-lightbox .km-offer-lb {
+  margin: 0.1rem 0 0.35rem;
+  padding: 0.4rem 0.55rem 0.45rem;
+  border-radius: 10px;
+}
+.product-lightbox .km-offer-lb[hidden] {
+  display: none !important;
+}
+.product-lightbox .km-offer-kicker {
+  margin: 0 0 0.18rem;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.68rem;
+}
+.product-lightbox .km-offer-detail {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+@media (max-width: 720px) {
+  .product-lightbox-media img {
+    max-height: 34vh;
+  }
+  .product-lightbox .km-offer-detail {
+    font-size: 0.8rem;
+  }
+}
+
 @media (max-width: 768px) {
   .km-desktop { display: none; }
   .km-phone {

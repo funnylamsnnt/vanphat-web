@@ -22,7 +22,7 @@ const SHELL_URLS = [
   "/js/catalog-paths.js?v=" + VERSION,
   "/js/ia.js?v=2026101721",
   "/js/products.js?v=2026101721",
-  "/js/product-lightbox.js?v=2026101721",
+  "/js/product-lightbox.js?v=20261202",
   "/js/chat-widget.js?v=2026101727",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
