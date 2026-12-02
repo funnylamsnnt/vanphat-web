@@ -38,6 +38,8 @@ SEARCH_V = "2026101721"
 # Widget chat và css/chat-widget.css trong sw.js là network-first theo pathname, bỏ qua query.
 # Sửa js/chat-widget.js hoặc css/chat-widget.css không cần tăng CHAT_V hay ?v trên HTML.
 CHAT_V = "2026101727"
+# Khớp scripts/check_seo.py HTML_WEIGHT_MAX. Trang nhóm không được vượt mức này.
+HTML_PAGE_MAX = 500_000
 
 COMPANY = "CÔNG TY TNHH TƯ VẤN ĐẦU TƯ THƯƠNG MẠI VẠN PHÁT"
 ADDRESS = "LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang"
@@ -1282,6 +1284,7 @@ def card_html(
     *,
     hot: bool = False,
     image_loading: str = "lazy",
+    compact: bool = False,
 ) -> str:
     src = image_src(product)
     hot_attr = '\n        data-hot="1"' if hot else ""
@@ -1294,7 +1297,7 @@ def card_html(
     )
     loading = "eager" if image_loading == "eager" else "lazy"
     promo_html = promo_card_badge(product)
-    return f"""<article class="product-card"{hot_attr}
+    html_card = f"""<article class="product-card"{hot_attr}
         data-ma="{esc(product.get('ma'))}"
         data-ten="{esc(product.get('ten'))}"
         data-gia="{esc(product.get('gia'))}"
@@ -1324,6 +1327,10 @@ def card_html(
           </div>
         </div>
       </article>"""
+    if compact:
+        # Cùng thẻ, cùng móc lightbox. Bỏ thụt dòng để nhóm dài còn dưới 500 KB.
+        return re.sub(r"\s+", " ", html_card).strip()
+    return html_card
 
 
 def layout(*, title, description, canonical, image, image_alt, og_type, json_ld, body, robots: str | None = None, preload_image: str | None = None, asset_prefix: str = "../") -> str:
@@ -1408,36 +1415,137 @@ def sku_text_links(products: list[dict], href_for) -> str:
 """
 
 
-def build_category_page(nhom: str, products: list[dict], groups: list[str], files: dict, ia: dict) -> str:
+def group_page_filename(nhom: str, page: int) -> str:
+    """Trang 1 giữ slug cũ. Trang sau là nhom-<slug>-2.html, không đụng slug SKU."""
+    base = category_filename(nhom)
+    if page <= 1:
+        return base
+    stem, ext = base.rsplit(".", 1)
+    return f"{stem}-{page}.{ext}"
+
+
+def even_chunks(items: list[dict], count: int) -> list[list[dict]]:
+    total = len(items)
+    if total == 0:
+        return [[]]
+    count = max(1, min(count, total))
+    base, extra = divmod(total, count)
+    chunks: list[list[dict]] = []
+    start = 0
+    for index in range(count):
+        size = base + (1 if index < extra else 0)
+        chunks.append(items[start : start + size])
+        start += size
+    return chunks
+
+
+def group_pager_html(nhom: str, page: int, count: int) -> str:
+    if count <= 1:
+        return ""
+    parts = ['<nav class="chip-row group-pager" aria-label="Các trang của nhóm">']
+    for number in range(1, count + 1):
+        label = f"Trang {number}"
+        if number == page:
+            parts.append(f'<span class="chip active" aria-current="page">{label}</span>')
+        else:
+            href = group_page_filename(nhom, number)
+            parts.append(f'<a class="chip" href="{esc(href)}">{esc(label)}</a>')
+    parts.append("</nav>")
+    return "".join(parts)
+
+
+def group_page_title(nhom: str, page: int) -> str:
+    base = group_seo_title(nhom)
+    if page <= 1:
+        return base
+    note = f" — trang {page}"
+    if len(base) + len(note) <= TITLE_MAX:
+        return base + note
+    return clip(base, max(TITLE_MAX - len(note), 8)) + note
+
+
+def index_products(products: list[dict]) -> tuple[dict[str, list[dict]], set[str]]:
+    """Giữ thứ tự nguồn. Tên file SKU không trùng nhau."""
+    by_group: dict[str, list[dict]] = {}
+    used: set[str] = set()
+    for product in products:
+        nhom = product.get("nhom") or "Khác"
+        product["nhom"] = nhom
+        filename = product_filename(product)
+        base, ext = filename.rsplit(".", 1)
+        number = 2
+        while filename in used:
+            filename = f"{base}-{number}.{ext}"
+            number += 1
+        used.add(filename)
+        product["_file"] = filename
+        by_group.setdefault(nhom, []).append(product)
+    return by_group, used
+
+
+def build_category_page(
+    nhom: str,
+    products: list[dict],
+    groups: list[str],
+    files: dict,
+    ia: dict,
+    *,
+    page: int = 1,
+    page_count: int = 1,
+    catalog: list[dict] | None = None,
+    compact: bool = False,
+) -> str:
     filename = files[nhom]
-    canonical = f"{SITE}/san-pham/{filename}"
+    page_file = filename if page <= 1 else group_page_filename(nhom, page)
+    canonical = f"{SITE}/san-pham/{page_file}"
+    full = products if catalog is None else catalog
+    # Trang 1 giữ ItemList của cả nhóm. Trang sau chỉ liệt kê thẻ trên trang đó.
+    listed = full if page <= 1 else products
     meta = ia["by_name"].get(nhom) or {}
     lv = lv_for_nhom(nhom, ia)
     blurb = meta.get("moTa") or GROUP_BLURB.get(
         nhom,
         f"Sản phẩm nhóm {nhom} tại cửa hàng Vạn Phát, KĐT Mỹ Gia, Nam Nha Trang.",
     )
+    page_note = f" Trang {page}/{page_count}." if page_count > 1 else ""
     description = clip(
-        f"{nhom} tại Nha Trang, Khánh Hòa — {blurb} {len(products)} mặt hàng, giá niêm yết. Hotline {HOTLINE_DISPLAY}."
+        f"{nhom} tại Nha Trang, Khánh Hòa — {blurb} {len(full)} mặt hàng, giá niêm yết.{page_note} Hotline {HOTLINE_DISPLAY}."
     )
-    title = group_seo_title(nhom)
+    title = group_page_title(nhom, page)
     lv_href = f"../linh-vuc/{lv['slug']}.html" if lv else "../san-pham.html"
     lv_name = lv.get("ten") if lv else "Sản phẩm"
-    crumbs = [
-        ("Trang chủ", "../index.html"),
-        ("Sản phẩm", "../san-pham.html"),
-        (lv_name, lv_href),
-        (nhom, None),
-    ]
-    crumbs_ld = [
-        ("Trang chủ", SITE + "/"),
-        ("Sản phẩm", SITE + "/san-pham.html"),
-        (lv_name, f"{SITE}/linh-vuc/{lv['slug']}.html" if lv else SITE + "/san-pham.html"),
-        (nhom, canonical),
-    ]
+    lv_url = f"{SITE}/linh-vuc/{lv['slug']}.html" if lv else SITE + "/san-pham.html"
+    if page > 1:
+        crumbs = [
+            ("Trang chủ", "../index.html"),
+            ("Sản phẩm", "../san-pham.html"),
+            (lv_name, lv_href),
+            (nhom, filename),
+            (f"Trang {page}", None),
+        ]
+        crumbs_ld = [
+            ("Trang chủ", SITE + "/"),
+            ("Sản phẩm", SITE + "/san-pham.html"),
+            (lv_name, lv_url),
+            (nhom, f"{SITE}/san-pham/{filename}"),
+            (f"Trang {page}", canonical),
+        ]
+    else:
+        crumbs = [
+            ("Trang chủ", "../index.html"),
+            ("Sản phẩm", "../san-pham.html"),
+            (lv_name, lv_href),
+            (nhom, None),
+        ]
+        crumbs_ld = [
+            ("Trang chủ", SITE + "/"),
+            ("Sản phẩm", SITE + "/san-pham.html"),
+            (lv_name, lv_url),
+            (nhom, canonical),
+        ]
     item_list = {
         "@type": "ItemList",
-        "numberOfItems": len(products),
+        "numberOfItems": len(listed),
         "itemListElement": [
             {
                 "@type": "ListItem",
@@ -1445,7 +1553,7 @@ def build_category_page(nhom: str, products: list[dict], groups: list[str], file
                 "url": f"{SITE}/san-pham/{p['_file']}",
                 "name": p.get("ten") or p.get("ma"),
             }
-            for i, p in enumerate(products)
+            for i, p in enumerate(listed)
         ],
     }
     graph = {
@@ -1468,19 +1576,34 @@ def build_category_page(nhom: str, products: list[dict], groups: list[str], file
     }
     if products:
         cards = "\n".join(
-            card_html(p, p["_file"], filename, badge_text(p, ia)) for p in products
+            card_html(p, p["_file"], filename, badge_text(p, ia), compact=compact) for p in products
         )
         grid = f"""        <div class="product-grid">
 {cards}
         </div>"""
-        lead = f"{esc(blurb)} {len(products)} sản phẩm — thêm vào giỏ hoặc gọi {esc(HOTLINE_DISPLAY)}."
+        if page_count > 1:
+            lead = (
+                f"{esc(blurb)} {len(full)} sản phẩm, trang {page}/{page_count}"
+                f" — thêm vào giỏ hoặc gọi {esc(HOTLINE_DISPLAY)}."
+            )
+        else:
+            lead = f"{esc(blurb)} {len(full)} sản phẩm — thêm vào giỏ hoặc gọi {esc(HOTLINE_DISPLAY)}."
     else:
         grid = placeholder_block(meta or {"TenNhom": nhom, "slug": slugify(nhom)}, lv or {"ten": lv_name})
         lead = "Sắp có hàng — liên hệ đặt trước qua Zalo hoặc hotline."
-    sku_nav = sku_text_links(products, lambda product: product["_file"])
+    sku_nav = sku_text_links(full, lambda product: product["_file"])
     catalog_filter = "../san-pham.html?nhom=" + quote(nhom)
     if lv:
         catalog_filter += "&lv=" + quote(lv.get("id") or "")
+    pager = group_pager_html(nhom, page, page_count)
+    # Bọc ngoài .chip-row để initChipRails không biến phân trang thành thanh «Ẩn nhóm hàng».
+    if pager:
+        pager_block = f'<div class="group-pager-wrap">{pager}</div>'
+        grid_block = pager_block + "\n" + grid
+        after_nav = sku_nav + pager_block + "\n        "
+    else:
+        grid_block = grid
+        after_nav = sku_nav + "        "
     body = f"""    <section class="page-hero">
       <div class="container">
         {breadcrumb_html(crumbs).replace('breadcrumb-dark', 'breadcrumb-light')}
@@ -1495,8 +1618,8 @@ def build_category_page(nhom: str, products: list[dict], groups: list[str], file
     </div>
     <section class="catalog-section">
       <div class="container">
-        {grid}
-{sku_nav}        {cta_row()}
+        {grid_block}
+{after_nav}{cta_row()}
         <div class="text-center mt-2">
           <a class="btn btn-outline-navy" href="{esc(catalog_filter)}">Lọc nhóm này trong catalog</a>
         </div>
@@ -1517,6 +1640,75 @@ def build_category_page(nhom: str, products: list[dict], groups: list[str], file
         body=body,
         robots=robots,
     )
+
+
+def _page_bytes(html: str) -> int:
+    return len(html.encode("utf-8"))
+
+
+def build_group_pages(
+    nhom: str,
+    products: list[dict],
+    groups: list[str],
+    files: dict,
+    ia: dict,
+) -> list[tuple[str, str]]:
+    """Trang nhóm dưới HTML_PAGE_MAX, không bỏ SKU.
+
+    Bản đang nhỏ hơn ngưỡng giữ nguyên markup. Vượt ngưỡng thì siết thẻ
+    (cùng lightbox, số lượng, thêm giỏ). Vẫn vượt thì chia đều sang
+    nhom-<slug>-2.html… Trang 1 giữ ItemList và mục lục chữ của cả nhóm.
+    """
+
+    def render(chunks: list[list[dict]], compact: bool) -> list[tuple[str, str]]:
+        count = len(chunks)
+        pages: list[tuple[str, str]] = []
+        for index, chunk in enumerate(chunks, start=1):
+            html = build_category_page(
+                nhom,
+                chunk,
+                groups,
+                files,
+                ia,
+                page=index,
+                page_count=count,
+                catalog=products,
+                compact=compact,
+            )
+            pages.append((group_page_filename(nhom, index), html))
+        return pages
+
+    def fits(pages: list[tuple[str, str]]) -> bool:
+        return all(_page_bytes(html) <= HTML_PAGE_MAX for _name, html in pages)
+
+    if not products:
+        return render([[]], compact=False)
+
+    single = render([list(products)], compact=False)
+    if fits(single):
+        return single
+
+    compact_one = render([list(products)], compact=True)
+    if fits(compact_one):
+        return compact_one
+    if len(products) == 1:
+        name, html = compact_one[0]
+        raise SystemExit(f"{name} is {_page_bytes(html)} bytes")
+
+    best: list[tuple[str, str]] | None = None
+    lo, hi = 2, len(products)
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        pages = render(even_chunks(products, mid), compact=True)
+        if fits(pages):
+            best = pages
+            hi = mid - 1
+        else:
+            lo = mid + 1
+    if best:
+        return best
+    sizes = ", ".join(f"{name}={_page_bytes(html)}" for name, html in pages)
+    raise SystemExit(f"{nhom} vẫn nặng hơn {HTML_PAGE_MAX} byte sau khi tách trang: {sizes}")
 
 
 def build_linh_vuc_page(lv: dict, ia: dict, by_group: dict, cat_files: dict) -> str:
@@ -3072,9 +3264,9 @@ def assert_generated_seo(products: list[dict]) -> None:
                 raise SystemExit(f"{nhom} anchor is not the product name for {item.get('ma')}")
     if 'class="sku-anchor-nav"' in banh:
         raise SystemExit("empty nhóm Bánh should not list product links")
-    heavy = ROOT / "san-pham" / "nhom-dung-cu-vp.html"
-    if heavy.stat().st_size > 500_000:
-        raise SystemExit(f"nhom-dung-cu-vp.html is {heavy.stat().st_size} bytes")
+    for path in sorted((ROOT / "san-pham").glob("nhom-*.html")):
+        if path.stat().st_size > HTML_PAGE_MAX:
+            raise SystemExit(f"{path.name} is {path.stat().st_size} bytes")
     for spec in load_local_pages():
         matched = select_local_products(products, {**spec, "limit": 10000})
         local_page = (ROOT / "dia-phuong" / f"{spec['slug']}.html").read_text(encoding="utf-8")
@@ -3671,20 +3863,7 @@ def main() -> None:
         annotate_product(product, ia)
     sync_descriptions(products)
 
-    by_group: dict[str, list[dict]] = {}
-    used_files: set[str] = set()
-    for product in products:
-        nhom = product.get("nhom") or "Khác"
-        product["nhom"] = nhom
-        filename = product_filename(product)
-        base, ext = filename.rsplit(".", 1)
-        n = 2
-        while filename in used_files:
-            filename = f"{base}-{n}.{ext}"
-            n += 1
-        used_files.add(filename)
-        product["_file"] = filename
-        by_group.setdefault(nhom, []).append(product)
+    by_group, used_files = index_products(products)
 
     dup_names = duplicate_source_name_keys(products)
     groups = group_names(ia, list(by_group))
@@ -3702,12 +3881,17 @@ def main() -> None:
     lv_dir.mkdir(parents=True, exist_ok=True)
     written = 0
     expected: set[str] = set()
+    group_pages: dict[str, list[tuple[str, str]]] = {}
 
     for name in groups:
-        expected.add(cat_files[name])
-        page = build_category_page(name, by_group[name], groups, cat_files, ia)
-        if write_text(out_dir / cat_files[name], page):
-            written += 1
+        pages = build_group_pages(name, by_group[name], groups, cat_files, ia)
+        group_pages[name] = pages
+        for filename, page in pages:
+            if filename in expected or filename in used_files:
+                raise SystemExit(f"Filename collision on group page: {filename}")
+            expected.add(filename)
+            if write_text(out_dir / filename, page):
+                written += 1
 
     for product in products:
         expected.add(product["_file"])
@@ -3756,7 +3940,9 @@ def main() -> None:
     empty_groups = []
     for name in groups:
         if by_group.get(name):
-            urls.append((f"/san-pham/{cat_files[name]}", "weekly", "0.8"))
+            for index, (filename, _page) in enumerate(group_pages[name], start=1):
+                priority = "0.8" if index == 1 else "0.7"
+                urls.append((f"/san-pham/{filename}", "weekly", priority))
         else:
             empty_groups.append(name)
     for product in products:
@@ -3787,6 +3973,7 @@ def main() -> None:
                 "products": len(products),
                 "groups": groups,
                 "empty_groups_omitted": empty_groups,
+                "paged_groups": [name for name, pages in group_pages.items() if len(pages) > 1],
                 "linh_vuc": [lv.get("slug") for lv in ia["linh_vuc"]],
                 "html_written": written,
                 "html_removed": removed,
