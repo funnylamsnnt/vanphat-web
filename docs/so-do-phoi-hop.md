@@ -4,14 +4,14 @@ Quy tắc áp mỗi lượt nằm ở `.cursor/rules/phoi-hop-bot.mdc`. Tài li�
 
 ## Luồng danh mục
 
-Excel gốc trên Drive là nguồn chuẩn duy nhất về mã, tên và giá: fileId `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR`, sheet `Danh Mục Vật Tư`.
+Từ 18/10/2026 nguồn mã, tên và giá là Google Sheet `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM`, sheet `Danh Mục Vật Tư`. Bản Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR` là bản sao chỉ đọc, chỉ Apps Script `dong-bo-2-chieu` được ghi.
 
-QL Kiot đồng bộ Excel với KiotViet theo cả hai chiều. Từ Excel, dữ liệu đi tiếp hai nhánh:
+Một đường, anh Hà chốt 04/12/2026:
 
-- Excel → Google Sheet «PHIEU BAO GIA» → form Đơn Đặt Hàng (bridge LIVE).
-- Excel → web (`data/products.json`), bỏ nhóm «Không đưa lên web», chia ba lĩnh vực. Lúc 14:35 giờ Việt Nam, workflow `sync-catalog` làm nhánh này khi `modifiedTime` của Excel đổi, rồi làm mới cầu nối LIVE. Lịch 8:09 vẫn là bot ngoài.
+- Sheet nguồn → Apps Script `apps-script/dong-bo-2-chieu` → Excel bản sao → bot Bán hàng & Web (`scripts/sync_products_from_excel.py`, làm mới cầu nối LIVE) → `data/products.json`.
+- Web bỏ nhóm «Không đưa lên web» và giữ ba lĩnh vực. Bot chạy 8:09 và 14:09, mở PR khi có đổi. Không có Action đẩy `main`.
 
-Cursor không sửa tay giá hay tên sản phẩm, không ghi vào Excel gốc, sổ công nợ v7, hay KiotViet.
+Cursor không sửa tay giá hay tên sản phẩm, không ghi vào bản Excel sao, sổ công nợ v7, hay KiotViet.
 
 ## Nguyên tắc nguồn
 

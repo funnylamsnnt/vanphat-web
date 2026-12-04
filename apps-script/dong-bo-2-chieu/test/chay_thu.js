@@ -435,7 +435,10 @@ test('chuẩn hóa tiêu đề, giá trị và quyết định ô', function () 
   assert.equal(context.dieuChinhCongThuc_('=AA10', 10, 12), '=AA12');
 });
 
-test('lịch 15 phút bỏ đúng hai khung, chạy ngoài 7–21h', function () {
+test('lịch 30 phút bỏ đúng hai khung, chạy ngoài 7–21h', function () {
+  var logic = fs.readFileSync(path.join(root, 'Logic.gs'), 'utf8');
+  assert.equal(logic.includes('15 phút'), false);
+  assert.match(logic, /30 phút/);
   function chay(gio, phut) {
     return context.quyetDinhLich15_(lucSaigon(2026, 10, 24, gio, phut)).chay;
   }
@@ -989,6 +992,92 @@ test('ketDung_ ghi lý do dừng vào SYNC_Log, dry-run thì không ghi', functi
   var dry = { goi: false, setProp: function () {}, log: function () {}, ghiNhatKy: function () { dry.goi = true; } };
   context.ketDung_(dry, 'Excel id/tên sai', null, { boQuaNhatKy: true, now: lucSaigon(2026, 11, 18, 15, 10) });
   assert.equal(dry.goi, false);
+});
+
+test('cảnh báo một lần mỗi lý do, xóa khi lượt OK, lỗi lượt cũng ghi', function () {
+  var tabs = {};
+  var ss = {
+    getSheetByName: function (n) { return tabs[n] || null; },
+    insertSheet: function (n) {
+      tabs[n] = taoSheetNho(n, [], []);
+      return tabs[n];
+    }
+  };
+  var props = {};
+  var deps = {
+    getProp: function (k) { return props[k] || ''; },
+    setProp: function (k, v) { props[k] = String(v); },
+    log: function () {},
+    ghiNhatKy: function () {},
+    ghiCanhBao: function (dong) { context.ghiDongCanhBao_(ss, dong); },
+    ghiLanChayOk: function (luc) {
+      context.ghiNhatKy_(ss, {
+        log: [{ tab: '', khoa: '', cot: '', o: '', nguon: 'ok', cu: '', moi: luc, ghiChu: 'lan chay OK gan nhat' }],
+        xungDot: []
+      }, luc);
+    }
+  };
+  var now = lucSaigon(2026, 12, 4, 8, 9);
+  context.ketDung_(deps, 'guard A', 'KHONG_GHI', { now: now });
+  context.ketDung_(deps, 'guard A', 'KHONG_GHI', { now: now });
+  context.ketDung_(deps, '  guard   A  ', 'KHONG_GHI', { now: now });
+  var bang = tabs[context.TEN_CANH_BAO]._data;
+  assert.equal(bang.length, 2);
+  assert.equal(bang[0].join('|'), context.COT_CANH_BAO.join('|'));
+  assert.equal(bang[1][0], '2026-12-04 08:09:00');
+  assert.equal(bang[1][1], 'guard A');
+  assert.equal(bang[1][2], 'MỚI');
+  var da = JSON.parse(props[context.PROP_CANH_BAO_LY_DO]);
+  assert.deepEqual(da, ['guard A']);
+
+  context.ketDung_(deps, 'guard B', 'KHONG_GHI', { now: now });
+  assert.equal(tabs[context.TEN_CANH_BAO]._data.length, 3);
+  assert.equal(tabs[context.TEN_CANH_BAO]._data[2][1], 'guard B');
+  assert.equal(tabs[context.TEN_CANH_BAO]._data[2][2], 'MỚI');
+
+  var luc = context.danhDauLanChayOk_(deps, now);
+  assert.equal(luc, '2026-12-04 08:09:00');
+  assert.equal(props[context.PROP_LAN_CHAY_OK], luc);
+  assert.equal(props[context.PROP_CANH_BAO_LY_DO], '');
+  assert.match(JSON.stringify(tabs[context.TEN_LOG]._data), /lan chay OK gan nhat/);
+  assert.match(JSON.stringify(tabs[context.TEN_LOG]._data), /2026-12-04 08:09:00/);
+
+  context.ketDung_(deps, 'guard A', 'KHONG_GHI', { now: now });
+  assert.equal(tabs[context.TEN_CANH_BAO]._data.length, 4);
+
+  var truoc = tabs[context.TEN_CANH_BAO]._data.length;
+  var dryProps = {};
+  context.ketDung_({
+    getProp: function (k) { return dryProps[k] || ''; },
+    setProp: function (k, v) { dryProps[k] = String(v); },
+    ghiCanhBao: function () { throw new Error('dry-run không được ghi cảnh báo'); },
+    ghiNhatKy: function () { throw new Error('dry-run không được ghi nhật ký'); }
+  }, 'guard C', 'KHONG_GHI', { boQuaNhatKy: true, now: now });
+  assert.equal(tabs[context.TEN_CANH_BAO]._data.length, truoc);
+  assert.equal(dryProps[context.PROP_CANH_BAO_LY_DO] || '', '');
+
+  var boomRows = [];
+  var boom = depsCoBan({
+    props: { LAST_EXCEL_MD5: 'cu' }
+  });
+  boom.taiExcel = function () { boom.calls.push('taiExcel'); throw new Error('dut mang'); };
+  boom.ghiCanhBao = function (dong) { boomRows.push(dong); };
+  assert.throws(function () {
+    context.dongBoVong_(boom, { boQuaLich: true, minBytes: 1, now: now });
+  }, /dut mang/);
+  assert.throws(function () {
+    context.dongBoVong_(boom, { boQuaLich: true, minBytes: 1, now: now });
+  }, /dut mang/);
+  assert.equal(boomRows.length, 1);
+  assert.match(boomRows[0].lyDo, /lỗi lượt chạy: dut mang/);
+  assert.equal(boomRows[0].trangThai, 'MỚI');
+  context.danhDauLanChayOk_(boom, now);
+  assert.equal(boom.props[context.PROP_CANH_BAO_LY_DO], '');
+  assert.equal(boom.props[context.PROP_LAN_CHAY_OK], '2026-12-04 08:09:00');
+  assert.throws(function () {
+    context.dongBoVong_(boom, { boQuaLich: true, minBytes: 1, now: now });
+  }, /dut mang/);
+  assert.equal(boomRows.length, 2);
 });
 
 test('vòng: khóa, khung cấm, dry-run, thứ tự ghi, không đè snapshot nền', function () {
@@ -1663,7 +1752,10 @@ test('mã nguồn không chứa bí mật, không tạo file giá mới, không 
     return fs.readFileSync(path.join(root, f), 'utf8');
   }).join('\n');
   assert.equal(src.includes('client_secret'), false);
+  assert.equal(src.includes('MailApp'), false);
+  assert.equal(src.includes('GmailApp'), false);
   assert.equal(src.includes('api.kiotviet'), false);
+  assert.equal(src.includes('SYNC_CanhBao'), true);
   assert.equal(src.includes('Drive.Files.create'), false);
   assert.equal(src.includes('funnylams'), false);
   assert.equal(src.includes('1jkmfMIJsoZrDlOxmkqbj44GOsNb1eh3UNk3Tyn0MaJs'), false);

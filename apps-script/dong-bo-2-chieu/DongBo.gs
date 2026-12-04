@@ -21,6 +21,54 @@ function ghiKet_(deps, obj) {
   return obj;
 }
 
+function chuanLyDoCanhBao_(lyDo) {
+  var t = String(lyDo == null ? '' : lyDo).replace(/\s+/g, ' ').trim();
+  return catChuoi_(t, 500);
+}
+
+function docLyDoDaBao_(deps) {
+  var raw = '';
+  if (deps && deps.getProp) raw = deps.getProp(PROP_CANH_BAO_LY_DO) || '';
+  if (!raw) return [];
+  try {
+    var arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+/** Một dòng SYNC_CanhBao cho mỗi lý do khác nhau. Không gửi email. */
+function ghiCanhBaoMotLan_(deps, lyDo, now) {
+  var khoa = chuanLyDoCanhBao_(lyDo);
+  if (!khoa || !deps) return { ghi: false, lyDo: khoa };
+  var da = docLyDoDaBao_(deps);
+  if (da.indexOf(khoa) >= 0) return { ghi: false, trung: true, lyDo: khoa };
+  da.push(khoa);
+  if (deps.setProp) deps.setProp(PROP_CANH_BAO_LY_DO, JSON.stringify(da));
+  var luc = dinhDangSaigon_(now || new Date());
+  if (deps.ghiCanhBao) deps.ghiCanhBao({ luc: luc, lyDo: khoa, trangThai: TRANG_THAI_CANH_BAO_MOI });
+  return { ghi: true, lyDo: khoa, luc: luc };
+}
+
+/** Lượt xong thì xóa danh sách lý do đã báo, để lần sau cùng lý do được ghi lại. */
+function danhDauLanChayOk_(deps, now) {
+  var luc = dinhDangSaigon_(now || new Date());
+  if (deps && deps.setProp) {
+    deps.setProp(PROP_LAN_CHAY_OK, luc);
+    deps.setProp(PROP_CANH_BAO_LY_DO, '');
+  }
+  if (deps && deps.ghiLanChayOk) deps.ghiLanChayOk(luc);
+  return luc;
+}
+
+function ghiDongCanhBao_(ss, dong) {
+  var sh = damBaoTab_(ss, TEN_CANH_BAO, COT_CANH_BAO);
+  var row = [dong.luc || '', catChuoi_(dong.lyDo, 500), dong.trangThai || TRANG_THAI_CANH_BAO_MOI];
+  sh.getRange(sh.getLastRow() + 1, 1, 1, COT_CANH_BAO.length).setValues([row]);
+  return row;
+}
+
 function ketDung_(deps, lyDo, muc, tuyChon) {
   tuyChon = tuyChon || {};
   var obj = { ok: false, ghi: false, muc: muc || 'KHONG_GHI', lyDo: lyDo };
@@ -34,6 +82,7 @@ function ketDung_(deps, lyDo, muc, tuyChon) {
       lyDo: lyDo
     }, luc);
   }
+  if (!tuyChon.boQuaNhatKy) ghiCanhBaoMotLan_(deps, lyDo, tuyChon.now || new Date());
   return { ok: false, ghi: false, dung: true, lyDo: lyDo, errs: [lyDo], skipped: false };
 }
 
@@ -65,6 +114,14 @@ function dongBoVong_(deps, opts) {
   }
   try {
     return dongBoTrongKhoa_(deps, opts, now);
+  } catch (err) {
+    try {
+      var loi = err && err.message ? err.message : String(err);
+      ghiCanhBaoMotLan_(deps, 'lỗi lượt chạy: ' + loi, now);
+    } catch (boQua) {
+      if (deps.log) deps.log('không ghi được SYNC_CanhBao');
+    }
+    throw err;
   } finally {
     if (daKhoa && deps.releaseLock) deps.releaseLock();
   }
@@ -91,6 +148,7 @@ function dongBoTrongKhoa_(deps, opts, now) {
   var sheetSua = opts.force || sheetBiSua_(sheetMeta, lastSheetMod);
   if (!excelSua && !sheetSua) {
     ghiKet_(deps, { ok: true, skipped: true, ghi: false, muc: 'KHONG_DOI', lyDo: 'Excel và Sheet không đổi kể từ lần đồng bộ trước' });
+    danhDauLanChayOk_(deps, now);
     return { ok: true, skipped: true, ghi: false, lyDo: 'Excel và Sheet không đổi kể từ lần đồng bộ trước' };
   }
   var snapMeta = deps.snapshotMeta ? deps.snapshotMeta() : { id: BASELINE_BACKUP_ID, md5Checksum: '' };
@@ -113,6 +171,7 @@ function dongBoTrongKhoa_(deps, opts, now) {
     ghiKet_(deps, tom);
     if (deps.setProp) deps.setProp('LAST_GUARD_JSON', catJson_(tom));
     if (!dry && deps.ghiNhatKy) deps.ghiNhatKy(plan, dinhDangSaigon_(now));
+    if (!dry) ghiCanhBaoMotLan_(deps, plan.lyDo || ((plan.errs || []).join(' || ')), now);
     return plan;
   }
   if (dry) {
@@ -133,6 +192,7 @@ function dongBoTrongKhoa_(deps, opts, now) {
     tom.ghi = false;
     tom.skipped = true;
     ghiKet_(deps, tom);
+    danhDauLanChayOk_(deps, now);
     return tom;
   }
   if (deps.apDung && ((plan.ghiSheet && plan.ghiSheet.length) || (plan.themDong && plan.themDong.length) || (plan.xoaDong && plan.xoaDong.length))) {
@@ -179,6 +239,7 @@ function dongBoTrongKhoa_(deps, opts, now) {
     notes: plan.notes || []
   };
   ghiKet_(deps, xong);
+  danhDauLanChayOk_(deps, now);
   return xong;
 }
 
@@ -551,6 +612,13 @@ function taoDepsThat_() {
     capNhatSnapshot: function (blob, snapId) { return capNhatSnapshotThat_(blob, snapId); },
     apDung: function (plan) { return apDungKeHoach_(SpreadsheetApp.openById(GSHEET_ID), plan); },
     ghiNhatKy: function (plan, luc) { return ghiNhatKy_(moSoNhatKy_(), plan, luc); },
+    ghiCanhBao: function (dong) { return ghiDongCanhBao_(moSoNhatKy_(), dong); },
+    ghiLanChayOk: function (luc) {
+      return ghiNhatKy_(moSoNhatKy_(), {
+        log: [{ tab: '', khoa: '', cot: '', o: '', nguon: 'ok', cu: '', moi: luc, ghiChu: 'lan chay OK gan nhat' }],
+        xungDot: []
+      }, luc);
+    },
     getProp: function (k) { return props_().getProperty(k) || ''; },
     setProp: function (k, v) { props_().setProperty(k, v == null ? '' : String(v)); },
     log: function (m) { Logger.log(m); console.log(m); },
@@ -597,5 +665,6 @@ function taoSoNhatKy() {
   var ss = moSoNhatKy_();
   damBaoTab_(ss, TEN_LOG, COT_LOG);
   damBaoTab_(ss, TEN_XUNG_DOT, COT_XUNG);
+  damBaoTab_(ss, TEN_CANH_BAO, COT_CANH_BAO);
   return 'Sổ nhật ký ' + ss.getId();
 }

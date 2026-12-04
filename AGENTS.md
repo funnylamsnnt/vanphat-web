@@ -25,35 +25,31 @@ Trang nhân viên (`nhan-vien.html`, `js/staff-order.js`) là sổ đơn nội b
 
 ## Nguồn dữ liệu duy nhất
 
-Giá và danh mục sản phẩm chỉ lấy từ Google Drive:
+Từ 18/10/2026 nguồn giá và danh mục là Google Sheet `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM`, sheet `Danh Mục Vật Tư`. Bản Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR` (tên `PHIEU BAO GIA VAN PHAT - 2026.xlsx`) là bản sao chỉ đọc. Chỉ Apps Script `apps-script/dong-bo-2-chieu` được ghi file Excel đó. Script `scripts/sync_products_from_excel.py` đọc bản sao này.
 
-- fileId `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR`
-- tên chuẩn `PHIEU BAO GIA VAN PHAT - 2026.xlsx`
-- sheet `Danh Mục Vật Tư`
-- link https://docs.google.com/spreadsheets/d/1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR/edit
+Anh Hà khóa file Excel ngày 27/09/2026 và chốt một đường đồng bộ ngày 04/12/2026. Mọi file catalog Drive khác, kể cả file tên `VanPhat_Web_Catalog_SOURCE.xlsx`, không được dùng làm nguồn. Không ghi fileId nguồn cũ vào repo.
 
-Anh Hà khóa nguồn này ngày 27/09/2026. Mọi file catalog Drive khác, kể cả file tên `VanPhat_Web_Catalog_SOURCE.xlsx`, không được dùng làm nguồn. Không ghi fileId nguồn cũ vào repo.
-
-State của lần sync gần nhất: `scripts/sync_state.json`.
+State của lần sync gần nhất: `scripts/sync_state.json` (khối `source`, `excel`, `web`, `bridge`, `lastCheckAt`).
 
 ## Phân vai
 
-Trợ lý bên ngoài đọc Drive lúc 8:09 (giờ Asia/Bangkok). Có đổi thì mở PR catalog. Lúc 14:35, workflow `.github/workflows/sync-catalog.yml` tải Excel bằng service account, sync nếu `modifiedTime` đổi, commit catalog lên `main`, đợi GitHub Pages, rồi làm mới cầu nối LIVE. Cầu nối là Google Sheet native vì IMPORTRANGE không đọc được file master `.xlsx`. Không commit fileId cầu nối, fileId sheet đơn, hay file Excel nguồn. Cách tạo secret nằm ở README, mục «Action đồng bộ catalog 14:35».
+Bot Bán hàng & Web đọc bản Excel lúc 8:09 và 14:09 (giờ Asia/Bangkok). Có đổi thì mở PR catalog. Mỗi lượt, kể cả khi không đổi mã hay giá, bot ghi `lastCheckAt` và đưa mốc đó lên `main`. Bot cũng làm mới cầu nối LIVE. Cầu nối là Google Sheet native vì IMPORTRANGE không đọc được file Excel. Không commit fileId cầu nối, fileId sheet đơn, hay file Excel nguồn. Không có GitHub Action nào đẩy catalog lên `main`.
 
-Cursor lo code, SEO kỹ thuật và script trong repo này. Mọi thay đổi code đi bằng nhánh và pull request để anh Hà duyệt. Agent không push thẳng lên `main`, không tự merge. Workflow 14:35 là ngoại lệ đã giao cho catalog.
+Cursor lo code, SEO kỹ thuật và script trong repo này. Mọi thay đổi code đi bằng nhánh và pull request để anh Hà duyệt. Agent không push thẳng lên `main`, không tự merge.
 
 Khi anh giao cho Cursor chạy sync, dùng script trong repo này (`scripts/sync_products_from_excel.py`, có đọc `data/ia.json`). Bản script cũ nằm ngoài repo, nếu không đọc `ia.json`, thì bỏ. Vẫn không đưa fileId cầu nối vào commit. Refresh cầu nối vẫn là việc của trợ lý ngoài, trừ khi anh giao rõ từng lần.
 
 ## Đường ống catalog
 
-Một chiều, một người được ghi `main`: anh, khi bấm merge. Trên GitHub, nhánh `main` nên bật bắt buộc pull request. Việc đó là cài đặt của repo, không nằm trong file.
+Một chiều. Người được ghi `main` là anh, khi bấm merge. Trên GitHub, nhánh `main` nên bật bắt buộc pull request. Việc đó là cài đặt của repo, không nằm trong file. Không có Action nào commit catalog lên `main`.
 
-1. 8:09, trợ lý ngoài đọc Drive và mở PR nếu có đổi. 14:35, workflow `sync-catalog` đọc metadata. Tên file sai thì dừng. `modifiedTime` không đổi thì dừng, không commit.
-2. Có đổi lúc 14:35 thì workflow chạy `scripts/sync_products_from_excel.py`. Script tự xếp nhóm có tên mới vào lĩnh vực khớp nhất, ghi vào `data/ia.json`, và phát hành. Ô Nhóm trống và nhãn `Khác` ở ngoài web. Lượt 8:09 vẫn mở PR, không push `main`.
-3. JSON của script có mã thêm, mã gỡ, giá đổi, slug đổi, giá trống hoặc bằng 0, nhóm mới đã xếp, nhóm giữ ngoài web. PR tay điền mẫu `.github/PULL_REQUEST_TEMPLATE.md`.
-4. `check-rules` và `check-seo` phải xanh trước khi workflow commit.
-5. Workflow push `main`. GitHub Pages build từ nhánh đó.
-6. Sau Pages, workflow làm mới cầu nối LIVE, đối soát số mã bằng số SKU nguồn, lệch 0. Id cầu nối chỉ nằm trong secret.
+1. Google Sheet `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM` là nguồn từ 18/10/2026.
+2. Apps Script `apps-script/dong-bo-2-chieu` ghi bản sao Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR`. Excel chỉ đọc đối với bot.
+3. Bot Bán hàng & Web, lúc 8:09 và 14:09, chạy `scripts/sync_products_from_excel.py`. Tên file Excel sai thì dừng. Script tự xếp nhóm có tên mới vào lĩnh vực khớp nhất, ghi vào `data/ia.json`, và phát hành. Ô Nhóm trống và nhãn `Khác` ở ngoài web. Có đổi thì bot mở PR, không push `main`.
+4. Cùng mỗi lượt đó, bot ghi `lastCheckAt` dù catalog không đổi, rồi đưa file state lên `main`. Bot đọc tab `SYNC_CanhBao` trên sổ `VanPhat SYNC Nhat Ky`, báo dòng `MỚI` trong chat, rồi ghi `ĐÃ BÁO`.
+5. JSON của script có mã thêm, mã gỡ, giá đổi, slug đổi, giá trống hoặc bằng 0, nhóm mới đã xếp, nhóm giữ ngoài web. PR điền mẫu `.github/PULL_REQUEST_TEMPLATE.md`.
+6. `check-rules` và `check-seo` phải xanh trước khi merge. GitHub Pages build từ `main` sau khi anh merge.
+7. Bot làm mới cầu nối LIVE, đối soát số mã bằng số SKU nguồn, lệch 0. Id cầu nối không vào repo.
 
 ## Codeword
 
@@ -77,12 +73,12 @@ Chi tiết nằm ở rule luôn áp dụng. Chỗ đã có file thì làm theo f
 
 1. Ba lĩnh vực, khách đi lĩnh vực → nhóm → sản phẩm, ô tìm chung: `.cursor/rules/ia-linh-vuc.mdc`. Văn phòng phẩm `vpp` (`group-images`), Nước uống & Bánh `nuoc-banh` (`product-images`), Điện gia dụng `dien-gia-dung` (`group-images`). Nguồn là `data/ia.json`, không hardcode số lượng trong HTML. Không mở lĩnh vực thứ tư. Không đổi slug cũ. Nhóm mới thì tự xếp vào lĩnh vực khớp nhất và ghi trong PR.
 2. Ảnh sản phẩm phía khách mở lightbox: `.cursor/rules/product-lightbox.mdc`. Ảnh lớn, số lượng, Thêm vào giỏ, đóng bằng nút X, phím Escape, hoặc click lớp phủ. Không gỡ số lượng và nút thêm giỏ trên thẻ. Sổ nhân viên không gắn lightbox khách.
-3. Nguồn giá và nhóm «Không đưa lên web»: `.cursor/rules/khong-dua-len-web.mdc` và mục «Nguồn dữ liệu duy nhất» ở trên. FileId Drive `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR`, sheet `Danh Mục Vật Tư`. Mã đang có trên web mà bị gán nhóm này thì gỡ trong cùng lượt. Form Đơn Đặt Hàng LIVE vẫn giữ đủ mọi mã. Không ghi fileId cầu nối LIVE hay sheet đơn nội bộ vào repo.
+3. Nguồn giá và nhóm «Không đưa lên web»: `.cursor/rules/khong-dua-len-web.mdc` và mục «Nguồn dữ liệu duy nhất» ở trên. Sheet nguồn `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM`. Bản Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR` là bản sao. Mã đang có trên web mà bị gán nhóm này thì gỡ trong cùng lượt. Form Đơn Đặt Hàng LIVE vẫn giữ đủ mọi mã. Không ghi fileId cầu nối LIVE hay sheet đơn nội bộ vào repo.
 4. Thông tin công ty (tên, địa chỉ Mỹ Gia, điện thoại 0335 652 832, tọa độ, LocalBusiness, Street View): `.cursor/rules/thong-tin-cong-ty.mdc`.
 5. Layout lọc: điện thoại là hàng chip cuộn ngang có nút thu gọn; PC là sidebar. `.cursor/rules/bo-loc-catalog.mdc`.
 6. SEO: đừng làm hỏng sitemap, schema ItemList, title và meta, thư mục noscript. `.cursor/rules/seo-ky-thuat.mdc`.
 7. Không ghi đè `CNAME`. Không commit bí mật, email cá nhân, tài khoản, fileId cầu nối hay đơn nội bộ, link hệ thống QLVB. Không thêm lại nút hoặc form «Đặt hàng online» / Apps Script đã gỡ. Giữ giỏ hàng, Zalo, hotline. Chi tiết: `.cursor/rules/ranh-gioi-repo.mdc`.
-8. Sửa code trên nhánh, mở PR, chờ anh duyệt. Agent không push thẳng `main`. Workflow `sync-catalog` lúc 14:35 là ngoại lệ commit catalog.
+8. Sửa code trên nhánh, mở PR, chờ anh duyệt. Agent không push thẳng `main`. Không có Action nào commit catalog.
 9. Mô tả sản phẩm, anh Hà chốt ngày 17/10/2026: `.cursor/rules/mo-ta-san-pham.mdc`. Văn tự viết, không chép nguyên văn web khác. Thông số, chất liệu, xuất xứ, công dụng và tiêu chuẩn chỉ lấy từ web chính hãng, bao bì hoặc catalog hãng, và Excel gốc hoặc KiotViet. Chưa có nguồn hãng thì chỉ hiện dữ liệu Excel hoặc Kiot, để trống mô tả dài và gắn cờ chờ xác minh. Cursor ghi nguồn từng mã trong mô tả PR; bot Web & SEO Vạn Phát đối chiếu trước khi merge.
 10. Widget chat: `.cursor/rules/chat-widget-cache.mdc`. Style nằm ở `css/chat-widget.css`, do `js/chat-widget.js` nạp. Sửa hai file đó không cần tăng `?v`. Service worker lấy cả hai network-first theo pathname.
 
