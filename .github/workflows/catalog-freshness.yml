@@ -1,0 +1,24 @@
+name: catalog-freshness
+
+on:
+  schedule:
+    # 09:15 Asia/Ho_Chi_Minh, sau lượt bot 8:09
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm lastCheckAt
+        run: python3 scripts/check_catalog_freshness.py
+      - name: Một issue catalog-stale
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/update_catalog_stale_issue.py

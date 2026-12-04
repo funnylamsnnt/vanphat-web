@@ -1,5 +1,5 @@
 /**
- * Hàm thuần: lịch 15 phút, guard xuất, gộp 3 bên.
+ * Hàm thuần: lịch 30 phút, guard xuất, gộp 3 bên.
  * Không gọi Drive, SpreadsheetApp hay UrlFetch.
  */
 
@@ -30,7 +30,7 @@ function trongKhungLoaiTru_(gio, phut) {
   return gio === 8 || gio === 14;
 }
 
-/** Trigger mỗi 15 phút. Chỉ dừng trong 8:05–8:40 và 14:05–14:40 (giờ Việt Nam). */
+/** Trigger mỗi 30 phút. Chỉ dừng trong 8:05–8:40 và 14:05–14:40 (giờ Việt Nam). */
 function quyetDinhLich15_(date) {
   if (!(date instanceof Date) || isNaN(date.getTime())) {
     return { chay: false, lyDo: 'mốc giờ không hợp lệ' };

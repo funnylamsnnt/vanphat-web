@@ -21,8 +21,9 @@
 6. Trang HTML không chứa «0đ» hay schema price 0.
 7. Mô tả dài trong data/descriptions.json chỉ khi trang_thai là da_xac_minh
    và nguon_url là http(s). Câu đệm không nguồn không được vào file hay trang SKU.
-8. Lịch sync 14:35 (`scripts/test_sync_schedule.py`): chỉ chạy khi modifiedTime
-   đổi, không commit Apps Script, không ghi id cầu nối.
+8. State catalog (`scripts/test_sync_state.py`) và độ tươi
+   (`scripts/test_catalog_freshness.py`): khối source, excel, web, bridge,
+   lastCheckAt. Kiểm tươi luôn thoát 0. Không còn Action sync-catalog.
 
 Sổ đơn nhân viên (js/staff-order.js) không dùng lightbox giỏ khách nên không
 nằm trong hạng mục 2. Chạy: python3 scripts/check_rules.py
@@ -43,6 +44,7 @@ from sync_products_from_excel import (  # noqa: E402
     exclude_group_folds,
     is_excluded_nhom,
     load_ia,
+    state_excluded_nhom,
 )
 
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
@@ -101,12 +103,9 @@ def load_excluded_skus() -> list[str]:
     if not path.is_file():
         fail([f"thiếu {path.relative_to(ROOT)}"])
     state = json.loads(path.read_text(encoding="utf-8"))
-    result = state.get("lastSyncResult")
-    if not isinstance(result, dict) or "excluded_nhom" not in result:
-        fail(["scripts/sync_state.json thiếu lastSyncResult.excluded_nhom"])
-    groups = result.get("excluded_nhom") or {}
+    groups = state_excluded_nhom(state)
     if not isinstance(groups, dict):
-        fail(["excluded_nhom phải là object nhóm → danh sách mã"])
+        fail(["scripts/sync_state.json thiếu lastSyncResult.excluded_nhom"])
     skus: list[str] = []
     for name, codes in groups.items():
         if not isinstance(codes, list):
@@ -586,8 +585,46 @@ def check_py_script(errors: list[str], name: str, label: str) -> None:
         errors.append(f"{label} lỗi:\n" + (detail or f"exit {proc.returncode}"))
 
 
-def check_sync_schedule(errors: list[str]) -> None:
-    check_py_script(errors, "test_sync_schedule.py", "test lịch sync")
+def check_apps_script_sync(errors: list[str]) -> None:
+    script = ROOT / "apps-script" / "dong-bo-2-chieu" / "test" / "chay_thu.js"
+    if not script.is_file():
+        errors.append("thiếu apps-script/dong-bo-2-chieu/test/chay_thu.js")
+        return
+    try:
+        proc = subprocess.run(
+            ["node", "--test", str(script)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+    except FileNotFoundError:
+        errors.append("không có node để chạy test đồng bộ hai chiều")
+        return
+    except subprocess.TimeoutExpired:
+        errors.append("test đồng bộ hai chiều quá thời gian")
+        return
+    if proc.returncode != 0:
+        detail = ((proc.stdout or "") + (proc.stderr or "")).strip()
+        errors.append("test đồng bộ hai chiều lỗi:\n" + (detail or f"exit {proc.returncode}"))
+
+
+def check_catalog_sync(errors: list[str]) -> None:
+    gone = [
+        ".github/workflows/sync-catalog.yml",
+        "scripts/run_scheduled_sync.py",
+        "scripts/sync_schedule.py",
+        "scripts/test_sync_schedule.py",
+    ]
+    for rel in gone:
+        if (ROOT / rel).exists():
+            errors.append(f"còn file lịch 14:35: {rel}")
+    if not (ROOT / "scripts" / "source_title_guard.py").is_file():
+        errors.append("thiếu scripts/source_title_guard.py")
+    check_py_script(errors, "test_sync_state.py", "test state catalog")
+    check_py_script(errors, "test_catalog_freshness.py", "test độ tươi catalog")
+    check_apps_script_sync(errors)
 
 
 BAN_CHAY_PUBLIC_KEYS = {"hang", "ma", "ten", "href", "gia"}
@@ -838,7 +875,7 @@ def main() -> None:
     check_zero_price_pages(errors)
     check_product_descriptions(errors)
     check_chat_search(errors)
-    check_sync_schedule(errors)
+    check_catalog_sync(errors)
     check_ban_chay(errors)
     check_chat_widget_cache(errors)
     redirects = check_redirects(errors)

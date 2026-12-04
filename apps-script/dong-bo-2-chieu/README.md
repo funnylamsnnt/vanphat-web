@@ -127,6 +127,8 @@ Dry-run vẫn tải và gộp. `LAST_RUN_JSON` có `muc` = `DRY_RUN` và số d�
 
 Không ghi Excel. Nếu Sheet đã được ghi trong lượt đó rồi mà file xuất trượt guard, script dừng trước `Drive.Files.update` và không đẩy mốc md5. Lượt sau chạy lại. `ketDung_` ghi một dòng `SYNC_Log` (`nguon` = `dung`, lý do ở cột ghi chú) khi không phải dry-run, để thấy vì sao Excel không được cập nhật. `LAST_GUARD_JSON` giữ lần dừng gần nhất.
 
+Cùng lúc, nếu không phải dry-run, script ghi một dòng tab `SYNC_CanhBao` trên sổ `VanPhat SYNC Nhat Ky` (không phải Sheet giá, để khỏi lệch 13 tab). Cột: `luc`, `ly_do`, `trang_thai`. Trạng thái lúc ghi là `MỚI`. Mỗi lý do (sau khi gom khoảng trắng) chỉ một dòng, nhớ trong Script Property `CANH_BAO_LY_DO`. Lượt chạy xong (`DA_GHI` hoặc Excel và Sheet không đổi) xóa danh sách đó, ghi giờ vào `LAN_CHAY_OK_GAN_NHAT` và thêm một dòng `SYNC_Log` (`nguon` = `ok`, ghi chú `lan chay OK gan nhat`). Lượt sau cùng lý do thì ghi dòng mới. Lượt ném lỗi cũng ghi một dòng `MỚI`, tiền tố `lỗi lượt chạy:`. Không gửi email.
+
 Guard trước khi ghi Excel, cùng câu chặn với phần xuất cũ:
 
 1. Đủ 13 sheet, đúng thứ tự.
@@ -153,10 +155,14 @@ Không có secret.
 | `LAST_BACKUP_JSON` | — | Không còn dùng. Khóa cũ nếu còn thì bỏ qua. Script không xóa file Drive |
 | `SYNC_LOG_ID` | Script | Id sổ `VanPhat SYNC Nhat Ky` |
 | `NGUONG_XOA_DONG` | Anh, nếu muốn | Số dòng xóa tối đa. Trống thì 10 |
+| `CANH_BAO_LY_DO` | Script | JSON các lý do đã ghi `SYNC_CanhBao` từ lần OK gần nhất. Xóa khi lượt chạy xong |
+| `LAN_CHAY_OK_GAN_NHAT` | Script | Giờ Việt Nam của lần chạy xong gần nhất |
 
 Tab `SYNC_Log`: `luc | tab | khoa | cot | o | nguon | gia_tri_cu | gia_tri_moi | ghi_chu`.
 
 Tab `SYNC_XungDot`: `luc | tab | khoa | cot | o | gia_tri_nen | gia_tri_excel | gia_tri_sheet | ket_luan | modified_excel | modified_sheet`.
+
+Tab `SYNC_CanhBao`: `luc | ly_do | trang_thai`. Script chỉ ghi `MỚI`. Bot đọc dòng `MỚI`, báo anh Hà trong chat, rồi sửa ô đó thành `ĐÃ BÁO`. Không gửi email.
 
 Giá trị bị cắt ngắn. Dòng của tab Gemini không được ghi.
 
@@ -181,7 +187,7 @@ Advanced service: **Drive API**, phiên bản **v3**, mã định danh `Drive`.
 4. **Dịch vụ (+)** → **Drive API** → phiên bản **v3** → mã định danh `Drive` → Thêm.
 5. **Cài đặt dự án → Thuộc tính tập lệnh**: `DRY_RUN` = `true`, `SNAPSHOT_FILE_ID` = `1FgWLfap4NZXWH-oyjRAIgLkgQNdDFVQP`. Không thêm token. Không điền `LAST_EXCEL_MD5`.
 6. Chọn hàm `chayDryRun` → **Chạy** → xem lại quyền → cho phép. Đọc `LAST_RUN_JSON` như mục lượt chạy đầu. Không có revision Excel mới, không có sổ nhật ký mới.
-7. Khi tóm tắt đúng và anh muốn ghi thật: `DRY_RUN` = `false`, chạy `chayDongBo` một lần. Kiểm tra Excel vẫn đúng id và tên. Sổ `VanPhat SYNC Nhat Ky` có dòng log.
+7. Khi tóm tắt đúng và anh muốn ghi thật: `DRY_RUN` = `false`, chạy `chayDongBo` một lần. Kiểm tra Excel vẫn đúng id và tên. Sổ `VanPhat SYNC Nhat Ky` có dòng log. Chạy `taoSoNhatKy` một lần để có sẵn tiêu đề tab `SYNC_CanhBao`.
 8. Mở project **VanPhat Xuat Excel**, chạy `goTriggerXuatBaoGia`.
 9. Quay lại project này, chạy `caiTriggerDongBo`. Trigger: một dòng `dongBoHaiChieu`, mỗi 30 phút.
 
