@@ -2944,8 +2944,8 @@ body.lightbox-open { overflow: hidden; }
   .vp-reach a.vp-reach-zalo { order: 2; flex: 0 0 auto; padding-inline: 1rem; }
   .vp-reach a.vp-reach-cskh {
     order: 3;
-    flex: 1 1 50%;
-    max-width: 50%;
+    flex: 1 1 100%;
+    max-width: 100%;
     min-height: 44px;
     padding: 0.3rem 0.45rem;
     font-size: 12px;
