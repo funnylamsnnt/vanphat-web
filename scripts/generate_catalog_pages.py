@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from sync_products_from_excel import web_image_url  # noqa: E402
 SITE = "https://vanphatcompany.vn"
 MARKER = "vp-generated-catalog"
-CSS_V = "2026102103"
+CSS_V = "20261205"
 LOGO_NAV_V = "20260925"
 JS_V = "20261202"
 # products.js passes thuongHieu / quyCach into the lightbox. Same cache key.
@@ -44,11 +44,7 @@ ADDRESS = "LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang"
 HOTLINE_DISPLAY = "033 5652 832"
 HOTLINE_TEL = "0335652832"
 HOTLINE_E164 = "+84335652832"
-# Hai số chăm sóc khách hàng. Hotline phía trên vẫn là số chính.
-CSKH_1_ROLE = "CSKH 1 · Trang"
-CSKH_1_DISPLAY = "0393 268 399"
-CSKH_1_TEL = "0393268399"
-CSKH_1_E164 = "+84393268399"
+# Số chăm sóc khách hàng còn dùng. Hotline phía trên vẫn là số chính.
 CSKH_2_ROLE = "CSKH 2 · Hoàng Anh"
 CSKH_2_DISPLAY = "0398 269 399"
 CSKH_2_TEL = "0398269399"
@@ -715,13 +711,6 @@ def ld_script(data) -> str:
 def cskh_rows() -> tuple[dict[str, str], ...]:
     return (
         {
-            "role": CSKH_1_ROLE,
-            "display": CSKH_1_DISPLAY,
-            "tel": CSKH_1_TEL,
-            "e164": CSKH_1_E164,
-            "name": "Trang",
-        },
-        {
             "role": CSKH_2_ROLE,
             "display": CSKH_2_DISPLAY,
             "tel": CSKH_2_TEL,
@@ -732,7 +721,7 @@ def cskh_rows() -> tuple[dict[str, str], ...]:
 
 
 def contact_points() -> list[dict]:
-    """Hotline giữ telephone gốc. Hai CSKH là contactPoint cùng loại chăm sóc khách."""
+    """Hotline giữ telephone gốc. CSKH còn dùng là contactPoint cùng loại chăm sóc khách."""
     points = [
         {
             "@type": "ContactPoint",
@@ -953,7 +942,7 @@ def font_links(prefix: str = "") -> str:
 
 
 def nav_cskh_html() -> str:
-    """Hai số CSKH trên thanh header, nhỏ hơn nút Gọi hotline."""
+    """Số CSKH trên thanh header, nhỏ hơn nút Gọi hotline."""
     links = []
     for row in cskh_rows():
         links.append(
@@ -2423,7 +2412,7 @@ NAV_HOTLINE_NEW = (
 
 
 def upsert_nav_cskh(text: str) -> str:
-    """Thanh header: hai số CSKH cạnh Zalo và nút Gọi hotline."""
+    """Thanh header: số CSKH cạnh Zalo và nút Gọi hotline."""
     block = nav_cskh_html()
     if NAV_CSKH_RE.search(text):
         text = NAV_CSKH_RE.sub(block, text, count=1)
@@ -2435,10 +2424,15 @@ def upsert_nav_cskh(text: str) -> str:
 
 
 def upsert_schema_cskh(text: str) -> str:
-    """Giữ telephone hotline. Thêm contactPoint nếu trang tĩnh chưa có."""
-    if "contactPoint" in text and CSKH_1_E164 in text and CSKH_2_E164 in text:
-        return text
+    """Giữ telephone hotline. contactPoint chỉ còn hotline và CSKH đang dùng."""
     payload = json.dumps(contact_points(), ensure_ascii=False, separators=(",", ":"))
+    if "contactPoint" in text:
+        return re.sub(
+            r'"contactPoint"\s*:\s*\[[^\]]*\]',
+            '"contactPoint":' + payload,
+            text,
+            count=1,
+        )
     for needle in (f'"telephone": "{HOTLINE_E164}"', f'"telephone":"{HOTLINE_E164}"'):
         if needle in text:
             return text.replace(needle, needle + ',"contactPoint":' + payload, 1)
@@ -2995,9 +2989,9 @@ def assert_generated_seo(products: list[dict]) -> None:
     sku_chrome = (ROOT / "san-pham" / by_ma["VP204"]["_file"]).read_text(encoding="utf-8")
     if f"tel:{HOTLINE_TEL}" not in sku_chrome or HOTLINE_DISPLAY not in sku_chrome:
         raise SystemExit("SKU chrome lost the hotline")
-    if CSKH_1_TEL not in sku_chrome or CSKH_2_TEL not in sku_chrome:
+    if CSKH_2_TEL not in sku_chrome:
         raise SystemExit("SKU chrome missing CSKH numbers")
-    if CSKH_1_E164 not in sku_chrome or CSKH_2_E164 not in sku_chrome:
+    if CSKH_2_E164 not in sku_chrome:
         raise SystemExit("SKU schema missing CSKH contactPoint")
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {SITE}/sitemap.xml" not in robots:
@@ -3097,7 +3091,7 @@ def assert_generated_seo(products: list[dict]) -> None:
         for row in cskh_rows():
             if row["role"] not in page or row["display"] not in page or f'tel:{row["tel"]}' not in page:
                 raise SystemExit(f"{rel} missing {row['role']}")
-    if CSKH_1_E164 not in contact or CSKH_2_E164 not in contact:
+    if CSKH_2_E164 not in contact:
         raise SystemExit("contact schema missing CSKH contactPoint")
     if f'"telephone": "{HOTLINE_E164}"' not in contact and f'"telephone":"{HOTLINE_E164}"' not in contact:
         raise SystemExit("contact schema lost the hotline telephone")
