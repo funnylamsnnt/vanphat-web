@@ -121,7 +121,7 @@ Trang nhân viên: http://localhost:8080/nhan-vien.html
 
 - **Tên:** Công ty TNHH Tư vấn Đầu tư Thương mại Vạn Phát
 - **Địa chỉ:** LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang
-- **Hotline:** 033 5652 832
+- **Hotline / CSKH:** 0398 269 399
 - **Đặt hàng:** thêm vào giỏ trên web, rồi chốt đơn bằng email. Hotline và Zalo vẫn dùng để báo giá.
 
 ## Thiết kế

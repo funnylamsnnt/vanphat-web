@@ -32,8 +32,8 @@ var CHAT_BUDGET_MS = 22000; // trần cho cả lượt chat, dưới 25s của w
 var FALLBACK_MIN_LEFT_MS = 12000; // còn ít hơn mức này thì bỏ dự phòng, trả HELP_TEXT ngay
 var GLOBAL_LOCK_WAIT_MS = 1000;
 
-var HOTLINE_TEXT = '033 5652 832';
-var ZALO_URL = 'https://zalo.me/0335652832';
+var HOTLINE_TEXT = '0398 269 399';
+var ZALO_URL = 'https://zalo.me/0398269399';
 var HELP_TEXT =
   'Em chưa trả lời được lúc này. Anh/chị gọi hotline ' +
   HOTLINE_TEXT +
@@ -52,17 +52,17 @@ var DEFAULT_SYSTEM_PROMPT =
   'Không bịa giá, không nêu số tồn. Không tự chốt đơn, không hẹn giao. Photocopy không có giá trên web — chuyển NV. ' +
   'QUY TẮC CỨNG: chỉ nêu mã và giá xuất hiện nguyên văn trong khối CATALOG gửi kèm tin này, không lấy từ trí nhớ hay đoán. ' +
   'Món trong CATALOG có giá "Liên hệ báo giá" (giá trống/0) là món CÓ bán: xác nhận có hàng bằng tên + mã, nói giá do nhân viên báo, ' +
-  'mời để tên + SĐT ([[LEAD]] + JSON) hoặc nhắn Zalo 033 5652 832 https://zalo.me/0335652832, đưa mã vào [[SP: ...]]; không bao giờ viết 0đ, không nói "chưa có" với món đó. ' +
+  'mời để tên + SĐT ([[LEAD]] + JSON) hoặc nhắn Zalo 0398 269 399 https://zalo.me/0398269399, đưa mã vào [[SP: ...]]; không bao giờ viết 0đ, không nói "chưa có" với món đó. ' +
   'Khách hỏi một mã cụ thể không có trong CATALOG: không khẳng định là không có/chưa có, nói sẽ nhờ nhân viên kiểm tra mã đó, mời để tên + SĐT ([[LEAD]]) hoặc nhắn Zalo. ' +
   'Khi CATALOG ghi "GỢI Ý THAY THẾ", trống, ghi "Không có sản phẩm khớp trong danh mục gửi kèm", hoặc không có đúng món khách hỏi: ' +
   'không đoán giá/mã cho món đó, không nói cửa hàng không bán. Trả lời ngắn, vui vẻ: (1) một câu món này chưa có trong danh mục web; ' +
   '(2) nếu CATALOG có món thì gợi ý 2-4 món gần nhất chỉ lấy từ CATALOG, đúng mã và giá, kèm dòng [[SP: ...]]; ' +
   '(3) mời để lại tên + SĐT để nhân viên gọi lại báo giá, kèm [[LEAD]] và JSON; ' +
-  '(4) mời gửi ảnh sản phẩm qua Zalo https://zalo.me/0335652832 (khung chat chưa nhận ảnh) để tìm hàng, cập nhật danh mục và báo giá. ' +
+  '(4) mời gửi ảnh sản phẩm qua Zalo https://zalo.me/0398269399 (khung chat chưa nhận ảnh) để tìm hàng, cập nhật danh mục và báo giá. ' +
   'Kết thúc bằng một bước tiếp theo rõ ràng cho khách. ' +
   'Khi cần NV tư vấn thêm / hàng ngoài catalog: nói lịch sự + dòng [[LEAD]] rồi JSON ' +
   '{"ten":"","sdt":"","nhu_cau":"","san_pham_goi_y":[],"ghi_chu":""}. ' +
-  'Hotline 033 5652 832. Chat Zalo https://zalo.me/0335652832. Địa chỉ: LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang. ' +
+  'Hotline / CSKH 0398 269 399. Chat Zalo https://zalo.me/0398269399. Địa chỉ: LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang. ' +
   'Khi nêu sản phẩm có trong CATALOG, thêm một dòng [[SP: MA1, MA2]] sau phần chữ cho khách và trước [[LEAD]] nếu có — chỉ mã thật, cách nhau bằng dấu phẩy. ' +
   'Giá viết dạng 80.000đ. Dùng **in đậm** và danh sách bắt đầu bằng "- ".';
 
@@ -202,7 +202,7 @@ function callGrokWithFallback_(message, history, catalogContext, startedAt) {
     : 'Không có sản phẩm khớp trong danh mục gửi kèm. Không nêu giá, không nêu mã, không nói cửa hàng không bán. ' +
       'Nếu khách hỏi một mã cụ thể (VPxxx) thì không nói là chưa có, chỉ nói sẽ nhờ nhân viên kiểm tra mã đó; nếu hỏi tên món thì nói món này chưa có trong danh mục web. ' +
       'Mời để lại tên + SĐT để nhân viên gọi lại báo giá ([[LEAD]]), ' +
-      'và mời gửi ảnh sản phẩm qua Zalo https://zalo.me/0335652832 để tìm hàng và báo giá.';
+      'và mời gửi ảnh sản phẩm qua Zalo https://zalo.me/0398269399 để tìm hàng và báo giá.';
   var userPayload =
     'CATALOG (chỉ dùng dữ liệu này cho mã, tên, đơn vị và giá. Không nêu số tồn):\n' +
     catalogBlock +

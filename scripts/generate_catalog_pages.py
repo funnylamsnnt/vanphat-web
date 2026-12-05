@@ -30,27 +30,23 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from sync_products_from_excel import web_image_url  # noqa: E402
 SITE = "https://vanphatcompany.vn"
 MARKER = "vp-generated-catalog"
-CSS_V = "20261205"
+CSS_V = "2026120501"
 LOGO_NAV_V = "20260925"
 JS_V = "20261202"
 # products.js passes thuongHieu / quyCach into the lightbox. Same cache key.
-SEARCH_V = "2026101721"
+SEARCH_V = "2026120501"
 # Widget chat và css/chat-widget.css trong sw.js là network-first theo pathname, bỏ qua query.
 # Sửa js/chat-widget.js hoặc css/chat-widget.css không cần tăng CHAT_V hay ?v trên HTML.
 CHAT_V = "2026101727"
 
 COMPANY = "CÔNG TY TNHH TƯ VẤN ĐẦU TƯ THƯƠNG MẠI VẠN PHÁT"
 ADDRESS = "LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang"
-HOTLINE_DISPLAY = "033 5652 832"
-HOTLINE_TEL = "0335652832"
-HOTLINE_E164 = "+84335652832"
-# Số chăm sóc khách hàng còn dùng. Hotline phía trên vẫn là số chính.
-CSKH_2_ROLE = "CSKH 2 · Hoàng Anh"
-CSKH_2_DISPLAY = "0398 269 399"
-CSKH_2_TEL = "0398269399"
-CSKH_2_E164 = "+84398269399"
+HOTLINE_DISPLAY = "0398 269 399"
+HOTLINE_TEL = "0398269399"
+HOTLINE_E164 = "+84398269399"
+HOTLINE_LABEL = "Hotline / CSKH"
 EMAIL = "congtytnhhvanphat999@gmail.com"
-ZALO_URL = "https://zalo.me/0335652832"
+ZALO_URL = "https://zalo.me/0398269399"
 BANK_LINE = "Agribank · STK 4703201014329"
 OG_IMAGE = f"{SITE}/assets/og.jpg"
 # Real storefront photo (portrait, long edge 1200). Logo stays assets/og.jpg.
@@ -709,25 +705,18 @@ def ld_script(data) -> str:
 
 
 def cskh_rows() -> tuple[dict[str, str], ...]:
-    return (
-        {
-            "role": CSKH_2_ROLE,
-            "display": CSKH_2_DISPLAY,
-            "tel": CSKH_2_TEL,
-            "e164": CSKH_2_E164,
-            "name": "Hoàng Anh",
-        },
-    )
+    """Một số công ty. Không in thêm dòng CSKH trùng hotline."""
+    return ()
 
 
 def contact_points() -> list[dict]:
-    """Hotline giữ telephone gốc. CSKH còn dùng là contactPoint cùng loại chăm sóc khách."""
+    """Một contactPoint. telephone LocalBusiness cùng số, không thêm điểm trùng."""
     points = [
         {
             "@type": "ContactPoint",
             "telephone": HOTLINE_E164,
             "contactType": "customer service",
-            "name": "Hotline",
+            "name": HOTLINE_LABEL,
             "areaServed": "VN",
             "availableLanguage": "Vietnamese",
         }
@@ -748,7 +737,7 @@ def contact_points() -> list[dict]:
 
 
 def cskh_links_html(kind: str) -> str:
-    """Khối bấm gọi. kind: top, foot, card, band. Không phải ô nhập liệu."""
+    """Khối bấm gọi. kind: top, foot, card, band. Rỗng khi không còn số riêng."""
     links = []
     for row in cskh_rows():
         links.append(
@@ -757,6 +746,8 @@ def cskh_links_html(kind: str) -> str:
             f'<span class="vp-cskh-num">{esc(row["display"])}</span>'
             "</a>"
         )
+    if not links:
+        return ""
     return (
         f"<!-- vp-cskh-{kind} -->"
         f'<div class="vp-cskh vp-cskh-{kind}" aria-label="Chăm sóc khách hàng">'
@@ -767,6 +758,8 @@ def cskh_links_html(kind: str) -> str:
 
 
 def contact_cskh_row() -> str:
+    if not cskh_rows():
+        return ""
     return f"""            <div class="contact-row vp-cskh-row">
               <div class="c-icon" aria-hidden="true">☎</div>
               <div>
@@ -858,7 +851,7 @@ def chrome_header(prefix: str) -> str:
     <div class="container">
       <span>📍 {esc(ADDRESS)}</span>
       <div class="topbar-phones">
-        <span class="topbar-hotline">☎ Hotline: <a href="tel:{HOTLINE_TEL}">{esc(HOTLINE_DISPLAY)}</a> · <a href="{ZALO_URL}" target="_blank" rel="noopener">Zalo</a></span>
+        <span class="topbar-hotline">☎ {esc(HOTLINE_LABEL)}: <a href="tel:{HOTLINE_TEL}">{esc(HOTLINE_DISPLAY)}</a> · <a href="{ZALO_URL}" target="_blank" rel="noopener">Zalo</a></span>
         {cskh_links_html("top")}
       </div>
     </div>
@@ -921,7 +914,7 @@ def chrome_footer(prefix: str) -> str:
           <h4>Liên hệ</h4>
           <p class="footer-nap-name">{esc(COMPANY)}</p>
           <p>{esc(ADDRESS)}</p>
-          <a class="footer-hotline" href="tel:{HOTLINE_TEL}">☎ {esc(HOTLINE_DISPLAY)}</a>
+          <a class="footer-hotline" href="tel:{HOTLINE_TEL}">☎ {esc(HOTLINE_LABEL)} {esc(HOTLINE_DISPLAY)}</a>
           {cskh_links_html("foot")}
           <a href="{ZALO_URL}" target="_blank" rel="noopener">Chat Zalo</a>
           <a href="mailto:{EMAIL}">✉ {esc(EMAIL)}</a>
@@ -930,7 +923,7 @@ def chrome_footer(prefix: str) -> str:
       </div>
       <div class="footer-bottom">
         <span>© 2026 {esc(COMPANY)}</span>
-        <span>Hotline: <a href="tel:{HOTLINE_TEL}">{esc(HOTLINE_DISPLAY)}</a></span>
+        <span>{esc(HOTLINE_LABEL)}: <a href="tel:{HOTLINE_TEL}">{esc(HOTLINE_DISPLAY)}</a></span>
       </div>
     </div>
   </footer>"""
@@ -942,7 +935,7 @@ def font_links(prefix: str = "") -> str:
 
 
 def nav_cskh_html() -> str:
-    """Số CSKH trên thanh header, nhỏ hơn nút Gọi hotline."""
+    """Số gọi riêng trên header. Rỗng khi hotline đã là số duy nhất."""
     links = []
     for row in cskh_rows():
         links.append(
@@ -951,11 +944,10 @@ def nav_cskh_html() -> str:
             f'<span class="nav-cskh-num">{esc(row["display"])}</span>'
             "</a>"
         )
+    if not links:
+        return ""
     return (
-        "<!-- vp-cskh-nav -->"
-        '<span class="nav-cskh-group" aria-label="Chăm sóc khách hàng">'
-        + "".join(links)
-        + "</span><!-- /vp-cskh-nav -->"
+        ""
     )
 
 
@@ -970,7 +962,7 @@ def reach_html() -> str:
         )
     return f"""<!-- vp-reach -->
   <nav class="vp-reach" aria-label="Liên hệ nhanh">
-    <a class="vp-reach-call" href="tel:{HOTLINE_TEL}">☎ Gọi {esc(HOTLINE_DISPLAY)}</a>
+    <a class="vp-reach-call" href="tel:{HOTLINE_TEL}">☎ {esc(HOTLINE_LABEL)} {esc(HOTLINE_DISPLAY)}</a>
     {"".join(pills)}
     <a class="vp-reach-zalo" href="{ZALO_URL}" target="_blank" rel="noopener">Zalo</a>
   </nav>
@@ -2323,21 +2315,21 @@ CSKH_KIND_RE = {
     for kind in ("top", "foot", "card", "band")
 }
 TOPBAR_HOTLINE_OLD = (
-    f'<span>☎ Hotline: <a href="tel:{HOTLINE_TEL}">{HOTLINE_DISPLAY}</a>'
+    f'<span>☎ {HOTLINE_LABEL}: <a href="tel:{HOTLINE_TEL}">{HOTLINE_DISPLAY}</a>'
     f' · <a href="{ZALO_URL}" target="_blank" rel="noopener">Zalo</a></span>'
 )
 TOPBAR_HOTLINE_NEW = (
-    f'<span class="topbar-hotline">☎ Hotline: <a href="tel:{HOTLINE_TEL}">{HOTLINE_DISPLAY}</a>'
+    f'<span class="topbar-hotline">☎ {HOTLINE_LABEL}: <a href="tel:{HOTLINE_TEL}">{HOTLINE_DISPLAY}</a>'
     f' · <a href="{ZALO_URL}" target="_blank" rel="noopener">Zalo</a></span>'
 )
-FOOTER_HOTLINE_OLD = f'<a href="tel:{HOTLINE_TEL}">☎ {HOTLINE_DISPLAY}</a>'
-FOOTER_HOTLINE_NEW = f'<a class="footer-hotline" href="tel:{HOTLINE_TEL}">☎ {HOTLINE_DISPLAY}</a>'
+FOOTER_HOTLINE_OLD = f'<a href="tel:{HOTLINE_TEL}">☎ {HOTLINE_LABEL} {HOTLINE_DISPLAY}</a>'
+FOOTER_HOTLINE_NEW = f'<a class="footer-hotline" href="tel:{HOTLINE_TEL}">☎ {HOTLINE_LABEL} {HOTLINE_DISPLAY}</a>'
 CONTACT_HOTLINE_OLD = (
-    "<h4>Hotline</h4>\n"
+    f"<h4>{HOTLINE_LABEL}</h4>\n"
     f'                <a href="tel:{HOTLINE_TEL}">{HOTLINE_DISPLAY}</a>'
 )
 CONTACT_HOTLINE_NEW = (
-    "<h4>Hotline</h4>\n"
+    f"<h4>{HOTLINE_LABEL}</h4>\n"
     f'                <a class="hotline-num" href="tel:{HOTLINE_TEL}">{HOTLINE_DISPLAY}</a>'
 )
 INDEX_BAND_ANCHOR = (
@@ -2386,7 +2378,7 @@ def upsert_cskh_chrome(text: str) -> str:
         elif INDEX_BAND_ANCHOR in text:
             text = text.replace(INDEX_BAND_ANCHOR, INDEX_BAND_ANCHOR + "\n        " + band, 1)
 
-    if "<h4>Hotline</h4>" in text:
+    if f"<h4>{HOTLINE_LABEL}</h4>" in text or "<h4>Hotline</h4>" in text:
         if CONTACT_HOTLINE_OLD in text:
             text = text.replace(CONTACT_HOTLINE_OLD, CONTACT_HOTLINE_NEW, 1)
         row = contact_cskh_row()
@@ -2399,7 +2391,7 @@ def upsert_cskh_chrome(text: str) -> str:
     return text
 
 
-NAV_CSKH_RE = re.compile(r"<!-- vp-cskh-nav -->.*?<!-- /vp-cskh-nav -->", re.S)
+NAV_CSKH_RE = re.compile(r"", re.S)
 NAV_ZALO_BTN = (
     f'<a class="btn btn-zalo btn-sm" href="{ZALO_URL}" target="_blank" rel="noopener">Zalo</a>'
 )
@@ -2987,12 +2979,8 @@ def assert_generated_seo(products: list[dict]) -> None:
     if GEO_LAT not in (ROOT / "san-pham" / by_ma["VP204"]["_file"]).read_text(encoding="utf-8"):
         raise SystemExit("LocalBusiness is missing the Mỹ Gia pin")
     sku_chrome = (ROOT / "san-pham" / by_ma["VP204"]["_file"]).read_text(encoding="utf-8")
-    if f"tel:{HOTLINE_TEL}" not in sku_chrome or HOTLINE_DISPLAY not in sku_chrome:
+    if f"tel:{HOTLINE_TEL}" not in sku_chrome or HOTLINE_DISPLAY not in sku_chrome or HOTLINE_LABEL not in sku_chrome:
         raise SystemExit("SKU chrome lost the hotline")
-    if CSKH_2_TEL not in sku_chrome:
-        raise SystemExit("SKU chrome missing CSKH numbers")
-    if CSKH_2_E164 not in sku_chrome:
-        raise SystemExit("SKU schema missing CSKH contactPoint")
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {SITE}/sitemap.xml" not in robots:
         raise SystemExit("robots.txt lost the sitemap line")
@@ -3086,13 +3074,13 @@ def assert_generated_seo(products: list[dict]) -> None:
         raise SystemExit("contact page lost the May 2025 Street View panorama")
     for rel in ("index.html", "lien-he.html", "app/index.html"):
         page = (ROOT / rel).read_text(encoding="utf-8")
-        if f"tel:{HOTLINE_TEL}" not in page or HOTLINE_DISPLAY not in page:
+        if f"tel:{HOTLINE_TEL}" not in page or HOTLINE_DISPLAY not in page or HOTLINE_LABEL not in page:
             raise SystemExit(f"{rel} lost the hotline")
         for row in cskh_rows():
             if row["role"] not in page or row["display"] not in page or f'tel:{row["tel"]}' not in page:
                 raise SystemExit(f"{rel} missing {row['role']}")
-    if CSKH_2_E164 not in contact:
-        raise SystemExit("contact schema missing CSKH contactPoint")
+    if contact.count('"@type":"ContactPoint"') + contact.count('"@type": "ContactPoint"') != 1:
+        raise SystemExit("contact schema must have one contactPoint")
     if f'"telephone": "{HOTLINE_E164}"' not in contact and f'"telephone":"{HOTLINE_E164}"' not in contact:
         raise SystemExit("contact schema lost the hotline telephone")
     if "output=embed" not in contact or MAPS_DIR_URL.replace("&", "&amp;") not in contact:

@@ -939,7 +939,7 @@
     const prefix = pagePrefix();
     const priced = hasListPrice(p.gia);
     const price = priced && window.VanPhat ? window.VanPhat.formatPrice(p.gia) : "Liên hệ báo giá";
-    const zalo = "https://zalo.me/" + String((window.VanPhat && window.VanPhat.HOTLINE_TEL) || "0335652832").replace(/\s+/g, "");
+    const zalo = "https://zalo.me/" + String((window.VanPhat && window.VanPhat.HOTLINE_TEL) || "0398269399").replace(/\s+/g, "");
     const cartBtn = priced
       ? '<button type="button" class="btn btn-add-cart" data-add-cart>Thêm vào giỏ</button>'
       : '<a class="btn btn-add-cart" data-add-cart href="' + escapeAttr(zalo) + '" target="_blank" rel="noopener">Chat Zalo</a>';
@@ -1171,8 +1171,8 @@
 
   function mount(cfg, catalog) {
     const catalogIndex = buildCatalogIndex(catalog);
-    const hotlineTel = cfg.hotlineTel || "0335652832";
-    const hotline = cfg.hotline || "033 5652 832";
+    const hotlineTel = cfg.hotlineTel || "0398269399";
+    const hotline = cfg.hotline || "0398 269 399";
     const welcome =
       cfg.welcome ||
       "Xin chào! Em là trợ lý AI Vạn Phát — tư vấn theo danh mục trên website.";
@@ -1489,7 +1489,7 @@
     addBubble("bot", welcome);
 
     function apologyText() {
-      const zalo = "https://zalo.me/" + String(hotlineTel || "0335652832").replace(/\s+/g, "");
+      const zalo = "https://zalo.me/" + String(hotlineTel || "0398269399").replace(/\s+/g, "");
       return (
         "Em xin lỗi, em chưa soạn kịp câu trả lời. Anh/chị gọi hotline " +
         hotline +

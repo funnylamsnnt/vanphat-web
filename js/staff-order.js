@@ -3,7 +3,7 @@
   const STORAGE_KEY = "vanphat_staff_cart";
   const ORDER_EMAIL = "congtytnhhvanphat999@gmail.com";
   const DATA_URL = "/data/products.json";
-  const HOTLINE = "033 5652 832";
+  const HOTLINE = "0398 269 399";
 
   // Optional: set after deploying gas/StaffOrderInbox.gs as Web app (Anyone).
   const STAFF_INBOX_GAS_URL = "";
@@ -387,7 +387,7 @@
       "<td style='border:1px solid #333;padding:4px;text-align:right'><b>" +
       totalLabel(meta.total) +
       "</b></td></tr></tfoot></table>" +
-      "<p style='font-size:12px;color:#333'><i>Phiếu PDF layout Excel «Đơn Đặt Hàng» là bản chính thức (nhân viên đã / sẽ Xuất PDF trên máy). Email này là tóm tắt bill — không kèm giá vốn.</i><br/>Hotline: " +
+      "<p style='font-size:12px;color:#333'><i>Phiếu PDF layout Excel «Đơn Đặt Hàng» là bản chính thức (nhân viên đã / sẽ Xuất PDF trên máy). Email này là tóm tắt bill — không kèm giá vốn.</i><br/>Hotline / CSKH: " +
       HOTLINE +
       "</p>" +
       "</div>"
@@ -446,7 +446,7 @@
             <div class="slip-company-name">CÔNG TY TNHH TƯ VẤN ĐẦU TƯ THƯƠNG MẠI VẠN PHÁT</div>
             <div>Địa chỉ: LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang</div>
             <div>Website: http://vanphatcompany.vn &nbsp;|&nbsp; Email: congtytnhhvanphat999@gmail.com</div>
-            <div>Hotline: ${HOTLINE} &nbsp;|&nbsp; STK Ngân hàng NN&PTNT (Agribank): 4703201014329</div>
+            <div>Hotline / CSKH: ${HOTLINE} &nbsp;|&nbsp; STK Ngân hàng NN&PTNT (Agribank): 4703201014329</div>
           </div>
         </header>
         <h1 class="slip-title">${escapeHtml(meta.title)}</h1>

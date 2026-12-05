@@ -1,7 +1,7 @@
 /* Vạn Phát — shared UI */
 (function () {
-  const HOTLINE = "033 5652 832";
-  const HOTLINE_TEL = "0335652832";
+  const HOTLINE = "0398 269 399";
+  const HOTLINE_TEL = "0398269399";
 
   window.VanPhat = {
     HOTLINE,
