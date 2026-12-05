@@ -583,7 +583,7 @@ def export(xlsx_path: Path, out_json: Path) -> dict:
         "DiaChi": "LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang",
         "Website": "http://vanphatcompany.vn",
         "Email": "congtytnhhvanphat999@gmail.com",
-        "Hotline": "033 5652 832",
+        "Hotline": "0398 269 399",
         "STK": "4703201014329",
         "NganHang": "Ngân hàng Nông nghiệp và PTNT (Agribank)",
     }
@@ -717,7 +717,7 @@ def export(xlsx_path: Path, out_json: Path) -> dict:
         "linh_vuc": linh_vuc,
         "nhom": nhom_cfg,
         "sanpham": products,
-        "hotline": "033 5652 832",
+        "hotline": "0398 269 399",
         "syncedFrom": xlsx_path.name,
     }
     if "orderUrl" in out:

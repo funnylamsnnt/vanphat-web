@@ -142,7 +142,7 @@
   function cardHTML(p, lvMap) {
     const priced = Number(p.gia) > 0;
     const price = priced ? window.VanPhat.formatPrice(p.gia) : "Liên hệ báo giá";
-    const zalo = "https://zalo.me/" + String(window.VanPhat.HOTLINE_TEL || "0335652832").replace(/\s+/g, "");
+    const zalo = "https://zalo.me/" + String(window.VanPhat.HOTLINE_TEL || "0398269399").replace(/\s+/g, "");
     const cartBtn = priced
       ? `<button type="button" class="btn btn-add-cart" data-add-cart>Thêm vào giỏ</button>`
       : `<a class="btn btn-add-cart" data-add-cart href="${escapeAttr(zalo)}" target="_blank" rel="noopener">Chat Zalo</a>`;
@@ -452,7 +452,7 @@
         grid.innerHTML = `
           <div class="empty-state" style="grid-column:1/-1">
             <h3>Không thấy “${q}”?</h3>
-            <p>Thử mã hoặc tên khác (có dấu hoặc không dấu). Gọi <a href="tel:0335652832">033 5652 832</a> hoặc <a href="https://zalo.me/0335652832" target="_blank" rel="noopener">chat Zalo</a>.</p>
+            <p>Thử mã hoặc tên khác (có dấu hoặc không dấu). Gọi <a href="tel:0398269399">0398 269 399</a> hoặc <a href="https://zalo.me/0398269399" target="_blank" rel="noopener">chat Zalo</a>.</p>
           </div>`;
         return;
       }

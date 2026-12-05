@@ -1,8 +1,8 @@
 /* Vạn Phát — lĩnh vực menu, homepage tiles, global search suggest.
    Renders from data/products.json linh_vuc[] (any length, not a fixed 3). */
 (function () {
-  const ZALO = "https://zalo.me/0335652832";
-  const HOTLINE_TEL = "0335652832";
+  const ZALO = "https://zalo.me/0398269399";
+  const HOTLINE_TEL = "0398269399";
 
   function load() {
     if (!window.VanPhatData) window.VanPhatData = {};
@@ -418,7 +418,7 @@
           .join("");
         const empty = hits.length
           ? ""
-          : `<p class="sg-empty">Không thấy “${esc(q)}”? Gọi <a href="tel:${HOTLINE_TEL}">033 5652 832</a> hoặc <a href="${ZALO}" target="_blank" rel="noopener">chat Zalo</a>.</p>`;
+          : `<p class="sg-empty">Không thấy “${esc(q)}”? Gọi <a href="tel:${HOTLINE_TEL}">0398 269 399</a> hoặc <a href="${ZALO}" target="_blank" rel="noopener">chat Zalo</a>.</p>`;
         active = -1;
         box.innerHTML =
           rows +
@@ -507,7 +507,7 @@
         const grid = document.getElementById("linh-vuc-grid");
         if (grid) {
           grid.innerHTML =
-            '<p class="empty-state">Không tải được danh mục. Gọi hotline 033 5652 832.</p>';
+            '<p class="empty-state">Không tải được danh mục. Gọi hotline 0398 269 399.</p>';
         }
       });
   });

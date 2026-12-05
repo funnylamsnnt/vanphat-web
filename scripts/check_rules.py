@@ -8,7 +8,7 @@
    js/products.js, card_html trong generator) có data-product-zoom.
 3. CNAME đúng vanphatcompany.vn và chữ «Đặt hàng online» không trở lại HTML/JS.
 4. Hằng công ty trong generator: tên, địa chỉ Mỹ Gia (không Phước Hải),
-   hotline 0335652832, số CSKH 0398269399 trên bề mặt
+   hotline duy nhất 0398269399, nhãn Hotline / CSKH, trên bề mặt
    liên hệ, tọa độ 12.237790 / 109.166378, Street View đã chốt.
 5. Tìm chat (`scripts/test_chat_search.js`) lọc từ hỏi còn dấu, không
    gợi ý món giá 0 (kể cả món đầu nhóm), và không báo khách 0đ.
@@ -306,7 +306,7 @@ def check_company(errors: list[str]) -> None:
     text = gen.read_text(encoding="utf-8")
     expect = {
         "COMPANY": "CÔNG TY TNHH TƯ VẤN ĐẦU TƯ THƯƠNG MẠI VẠN PHÁT",
-        "HOTLINE_TEL": "0335652832",
+        "HOTLINE_TEL": "0398269399",
         "STREETVIEW_PANO": "g-5g616SRGZtJMjpFNK1Jg",
         "STREETVIEW_HEADING": "67.85",
         "STREETVIEW_PITCH": "-2.16",
@@ -327,8 +327,16 @@ def check_company(errors: list[str]) -> None:
         if "phuoc hai" in fold_vn(address):
             errors.append("ADDRESS đang dùng Phước Hải")
     display = assigned(text, "HOTLINE_DISPLAY") or ""
-    if re.sub(r"\D", "", display) != "0335652832":
-        errors.append(f"HOTLINE_DISPLAY không còn số 0335 652 832: {display or 'trống'}")
+    if re.sub(r"\D", "", display) != "0398269399":
+        errors.append(f"HOTLINE_DISPLAY không còn số 0398 269 399: {display or 'trống'}")
+    if assigned(text, "HOTLINE_TEL") != "0398269399":
+        errors.append("HOTLINE_TEL không còn 0398269399")
+    if assigned(text, "HOTLINE_E164") != "+84398269399":
+        errors.append("HOTLINE_E164 không còn +84398269399")
+    if assigned(text, "ZALO_URL") != "https://zalo.me/0398269399":
+        errors.append("ZALO_URL không còn zalo.me/0398269399")
+    if assigned(text, "HOTLINE_LABEL") != "Hotline / CSKH":
+        errors.append("HOTLINE_LABEL phải là Hotline / CSKH")
     lat = assigned(text, "GEO_LAT") or ""
     lng = assigned(text, "GEO_LNG") or ""
     if not lat.startswith("12.237790"):
@@ -337,18 +345,8 @@ def check_company(errors: list[str]) -> None:
         errors.append(f"GEO_LNG sai: {lng or 'trống'}")
     if "LocalBusiness" not in text:
         errors.append("generator thiếu schema LocalBusiness")
-    cskh = {
-        "CSKH_2_ROLE": "CSKH 2 · Hoàng Anh",
-        "CSKH_2_DISPLAY": "0398 269 399",
-        "CSKH_2_TEL": "0398269399",
-        "CSKH_2_E164": "+84398269399",
-    }
-    for name, wanted in cskh.items():
-        got = assigned(text, name)
-        if got is None:
-            errors.append(f"generate_catalog_pages.py thiếu hằng {name}")
-        elif got != wanted:
-            errors.append(f"{name} sai: {got}")
+    if "CSKH_2_" in text or "Hoàng Anh" in text:
+        errors.append("generator còn số CSKH riêng hoặc tên cá nhân trên hotline")
     if ' "telephone": HOTLINE_E164' not in text and '"telephone": HOTLINE_E164' not in text:
         errors.append("schema LocalBusiness phải giữ telephone hotline")
     if "contact_points()" not in text and "contactPoint" not in text:
@@ -356,11 +354,14 @@ def check_company(errors: list[str]) -> None:
 
 
 def check_retired_cskh(errors: list[str]) -> None:
-    """Số CSKH đã ngừng không được còn trong repo. Kim ghép bằng mã ký tự để file này không chứa dãy số."""
+    """Số đã ngừng không được còn trong repo. Kim ghép bằng mã ký tự để file này không chứa dãy số."""
     needles = (
         "".join(chr(n) for n in (48, 51, 57, 51, 50, 54, 56, 51, 57, 57)),
         "".join(chr(n) for n in (56, 52, 51, 57, 51, 50, 54, 56, 51, 57, 57)),
         "".join(chr(n) for n in (51, 57, 51, 50, 54, 56, 51, 57, 57)),
+        "".join(chr(n) for n in (48, 51, 51, 53, 54, 53, 50, 56, 51, 50)),
+        "".join(chr(n) for n in (56, 52, 51, 51, 53, 54, 53, 50, 56, 51, 50)),
+        "".join(chr(n) for n in (51, 51, 53, 54, 53, 50, 56, 51, 50)),
     )
     suffixes = {".html", ".js", ".css", ".json", ".py", ".md", ".mdc", ".txt", ".xml", ".yml", ".yaml"}
     for path in ROOT.rglob("*"):
@@ -376,47 +377,36 @@ def check_retired_cskh(errors: list[str]) -> None:
 
 
 def check_cskh_surfaces(errors: list[str]) -> None:
-    """Hotline cũ vẫn bắt buộc. Số CSKH còn dùng phải có ở trang khách đang in hotline."""
-    required = (
-        ("CSKH 2 · Hoàng Anh", "0398 269 399", "tel:0398269399"),
-    )
-    hotline_bits = ("tel:0335652832", "033 5652 832")
+    """Một số Hotline / CSKH trên trang khách có cụm gọi."""
+    hotline_bits = ("tel:0398269399", "0398 269 399", "Hotline / CSKH")
     for path in iter_html():
         rel = path.relative_to(ROOT).as_posix()
         if rel in STAFF_HTML:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
-        if "tel:0335652832" not in text:
+        if "vp-reach" not in text:
             continue
         for bit in hotline_bits:
             if bit not in text:
                 errors.append(f"{rel}: mất hotline ({bit})")
                 break
-        for role, display, tel in required:
-            if role not in text or display not in text or tel not in text:
-                errors.append(f"{rel}: thiếu {role} ({display}, {tel})")
-                break
+        if "CSKH 2" in text or "Hoàng Anh" in text:
+            errors.append(f"{rel}: còn nhãn CSKH riêng hoặc tên cá nhân")
+        if text.count('"@type":"ContactPoint"') + text.count('"@type": "ContactPoint"') > 1:
+            errors.append(f"{rel}: schema có hơn một contactPoint")
     for rel in ("index.html", "lien-he.html"):
         text = (ROOT / rel).read_text(encoding="utf-8")
-        if '"telephone": "+84335652832"' not in text and '"telephone":"+84335652832"' not in text:
+        if '"telephone": "+84398269399"' not in text and '"telephone":"+84398269399"' not in text:
             errors.append(f"{rel}: schema mất telephone hotline")
-        if "+84398269399" not in text:
-            errors.append(f"{rel}: schema thiếu contactPoint CSKH")
         if "phuoc hai" in fold_vn(text):
             errors.append(f"{rel}: còn địa chỉ Phước Hải")
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     reach = re.search(r"<!-- vp-reach -->.*?<!-- /vp-reach -->", home, re.S)
     reach_text = reach.group(0) if reach else ""
-    if (
-        "tel:0335652832" not in reach_text
-        or "tel:0398269399" not in reach_text
-        or "CSKH 2 · Hoàng Anh" not in reach_text
-    ):
-        errors.append("index.html: cụm gọi nổi thiếu hotline hoặc số CSKH")
-    nav = re.search(r"<!-- vp-cskh-nav -->.*?<!-- /vp-cskh-nav -->", home, re.S)
-    nav_text = nav.group(0) if nav else ""
-    if "tel:0398269399" not in nav_text or "CSKH 2 · Hoàng Anh" not in nav_text:
-        errors.append("index.html: thanh header thiếu số CSKH")
+    if "tel:0398269399" not in reach_text or "Hotline / CSKH" not in reach_text or "vp-reach-cskh" in reach_text:
+        errors.append("index.html: cụm gọi nổi chưa gộp một số Hotline / CSKH")
+    if "vp-cskh-nav" in home or "vp-cskh-top" in home:
+        errors.append("index.html: còn khối CSKH trùng hotline")
     check_retired_cskh(errors)
     if "Gọi hotline" not in home or "btn-zalo" not in home:
         errors.append("index.html: mất nút Gọi hotline hoặc Zalo")
