@@ -5,7 +5,7 @@
    chat-widget.js và css/chat-widget.css khớp theo pathname, bỏ qua ?v,
    network-first (timeout 3 giây). Sửa hai file đó không cần tăng ?v trên HTML.
    css/styles.css dùng chung vẫn cache-first. */
-const VERSION = "2026102103";
+const VERSION = "2026120501";
 const SHELL = "vp-shell-" + VERSION;
 const PAGES = "vp-pages-" + VERSION;
 const IMAGES = "vp-img-" + VERSION;
@@ -20,8 +20,8 @@ const SHELL_URLS = [
   "/js/main.js?v=" + VERSION,
   "/js/cart.js",
   "/js/catalog-paths.js?v=" + VERSION,
-  "/js/ia.js?v=2026101721",
-  "/js/products.js?v=2026101721",
+  "/js/ia.js?v=2026120501",
+  "/js/products.js?v=2026120501",
   "/js/product-lightbox.js?v=20261202",
   "/js/chat-widget.js?v=2026101727",
   "/assets/icons/icon-192.png",

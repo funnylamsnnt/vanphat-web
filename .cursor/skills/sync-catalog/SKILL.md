@@ -1,24 +1,24 @@
 ---
 name: sync-catalog
 description: >-
-  Dùng khi đồng bộ giá và danh mục Vạn Phát từ Drive fileId
-  1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR (sheet Danh Mục Vật Tư) lên
-  vanphatcompany.vn, hoặc khi sửa script sync. Chốt tên file nguồn trước,
-  không đăng nhóm Không đưa lên web, giữ ba lĩnh vực trong data/ia.json.
+  Dùng khi đồng bộ giá và danh mục Vạn Phát lên vanphatcompany.vn, hoặc khi
+  sửa script sync. Nguồn là Google Sheet 1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM.
+  Script đọc bản Excel sao 1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR. Chốt tên file
+  trước, không đăng nhóm Không đưa lên web, giữ ba lĩnh vực trong data/ia.json.
 ---
 
-# Đồng bộ catalog Excel → web
+# Đồng bộ catalog Sheet → Excel → web
 
-Nguồn duy nhất (anh Hà khóa 27/09/2026):
+Một đường, anh Hà chốt 04/12/2026. Sheet là nguồn từ 18/10/2026. Excel là bản sao chỉ đọc, chỉ Apps Script `apps-script/dong-bo-2-chieu` được ghi.
 
-- https://docs.google.com/spreadsheets/d/1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR/edit
-- fileId `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR`
+- Sheet nguồn: `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM`, tab `Danh Mục Vật Tư`
+- Excel bản sao: https://docs.google.com/spreadsheets/d/1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR/edit
+- fileId Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR`
 - tên chuẩn `PHIEU BAO GIA VAN PHAT - 2026.xlsx`
-- sheet `Danh Mục Vật Tư`
 
-Không dùng catalog Drive khác, kể cả file tên `VanPhat_Web_Catalog_SOURCE.xlsx`. Không ghi fileId nguồn cũ vào repo.
+Không dùng catalog Drive khác, kể cả file tên `VanPhat_Web_Catalog_SOURCE.xlsx`. Không ghi fileId nguồn cũ vào repo. Không có GitHub Action đẩy `main`.
 
-Lịch 8:09 (Asia/Bangkok) vẫn là trợ lý ngoài: có đổi thì mở PR, không push `main`. Lịch 14:35 là workflow `.github/workflows/sync-catalog.yml` (cron UTC `35 7 * * *`): service account `GDRIVE_SA_JSON` tải file nguồn, chỉ sync khi `modifiedTime` đổi so với `scripts/sync_state.json`, commit catalog lên `main`, đợi GitHub Pages, rồi làm mới cầu nối LIVE. Id cầu nối nằm ở secret `LIVE_BRIDGE_SHEET_ID`, không commit. Khi anh nói `sync giá` cho Cursor làm tay, vẫn mở PR trong repo này, không push `main` bằng tay.
+Bot Bán hàng & Web chạy 8:09 và 14:09 (Asia/Bangkok): có đổi thì mở PR, không push `main`. Mỗi lượt ghi `lastCheckAt` trong `scripts/sync_state.json` dù catalog không đổi. Bot làm mới cầu nối LIVE. Id cầu nối không commit. Khi anh nói `sync giá` cho Cursor làm tay, vẫn mở PR trong repo này, không push `main` bằng tay.
 
 Trong repo này:
 
@@ -39,7 +39,7 @@ Giữ cây `data/ia.json`. `autoPlaceNewGroups` đang bật: script tự xếp n
 
 ## Các bước khi anh giao sync
 
-0. Đọc metadata Drive của fileId nguồn (title). Nếu title kết thúc bằng `.tmp`, là file tạm `~$...`, hoặc sau khi chuẩn hóa không phải `PHIEU BAO GIA VAN PHAT - 2026.xlsx`, thì dừng. Không ghi web, không nhờ refresh cầu nối, báo anh. Cách gỡ phía Drive: Manage versions, tải bản đúng lên thành version mới, đổi lại tên, giữ nguyên fileId. Chạy thử chốt tên:
+0. Đọc metadata Drive của bản Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR` (title). Nếu title kết thúc bằng `.tmp`, là file tạm `~$...`, hoặc sau khi chuẩn hóa không phải `PHIEU BAO GIA VAN PHAT - 2026.xlsx`, thì dừng. Không ghi web, không nhờ refresh cầu nối, báo anh. Cách gỡ phía Drive: Manage versions, tải bản đúng lên thành version mới, đổi lại tên, giữ nguyên fileId. Chạy thử chốt tên:
 
 ```bash
 python3 scripts/source_title_guard.py "PHIEU BAO GIA VAN PHAT - 2026.xlsx"
@@ -53,12 +53,12 @@ python3 scripts/sync_products_from_excel.py <file.xlsx> --drive-title "<title v�
 
 Thiếu `--drive-title` hoặc title sai thì script thoát 3, chưa ghi gì.
 
-1. So `modifiedTime` của nguồn với `scripts/sync_state.json`. Không đổi thì dừng, không báo rỗng.
+1. So `modifiedTime` của bản Excel với `scripts/sync_state.json`. Không đổi thì dừng, không báo rỗng. Vẫn ghi `lastCheckAt`.
 2. Đọc sheet `Danh Mục Vật Tư`. Đối chiếu thêm, xóa, đổi tên, giá, ảnh, tồn.
 3. Loại nhóm cấm. Nhóm tên mới do script xếp và ghi vào `ia.json`. Script tự gọi generator: `products.json`, trang lĩnh vực, nhóm, SKU, sitemap, `js/catalog-paths.js`.
-4. Khi làm tay: mở PR, không push `main`. Điền mẫu `.github/PULL_REQUEST_TEMPLATE.md` từ JSON script in ra (`added`, `removed`, `priceChanges`, `slugChanges`, `zeroPrice`, `autoPlacedGroups`, `heldUnmappedGroups`, `excludedGroups`). Không tự sửa file nguồn trên Drive. Lịch 14:35 không mở PR: workflow commit catalog lên `main`.
-5. Khi làm tay: nhờ trợ lý ngoài refresh cầu nối sau khi web đúng, trừ khi anh giao riêng. Lịch 14:35 tự làm mới cầu nối sau khi Pages xanh. Vẫn không ghi fileId vào commit.
-6. Cập nhật `scripts/sync_state.json` trong cùng PR khi lượt này do Cursor chạy. Chạy `python3 scripts/check_rules.py`.
+4. Khi làm tay: mở PR, không push `main`. Điền mẫu `.github/PULL_REQUEST_TEMPLATE.md` từ JSON script in ra (`added`, `removed`, `priceChanges`, `slugChanges`, `zeroPrice`, `autoPlacedGroups`, `heldUnmappedGroups`, `excludedGroups`). Không tự sửa Sheet nguồn hay file Excel trên Drive.
+5. Nhờ bot Bán hàng & Web refresh cầu nối sau khi web đúng, trừ khi anh giao riêng. Vẫn không ghi fileId cầu nối vào commit.
+6. Cập nhật `scripts/sync_state.json` trong cùng PR khi lượt này do Cursor chạy, gồm `lastCheckAt`. Chạy `python3 scripts/check_rules.py`.
 
 ## Giữ nguyên
 

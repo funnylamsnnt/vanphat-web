@@ -82,7 +82,7 @@ function loadScript(file, storage, extra) {
           return "";
         },
         onImgError() {},
-        HOTLINE_TEL: "0335652832",
+        HOTLINE_TEL: "0398269399",
       },
       addEventListener() {},
       open() {

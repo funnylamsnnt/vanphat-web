@@ -2918,7 +2918,7 @@ body.lightbox-open { overflow: hidden; }
 .vp-reach-role { font-weight: 600; }
 .vp-reach-num { font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {
-  :root { --header-h: 124px; }
+  :root { --header-h: 100px; }
 }
 @media (max-width: 860px) {
   .vp-reach {
@@ -2940,12 +2940,20 @@ body.lightbox-open { overflow: hidden; }
     font-size: 14px;
     line-height: 1.2;
   }
-  .vp-reach a.vp-reach-call { order: 1; flex: 1 1 auto; font-size: 14px; font-weight: 800; min-height: 48px; }
+  .vp-reach a.vp-reach-call {
+    order: 1;
+    flex: 1 1 auto;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 48px;
+    white-space: normal;
+    line-height: 1.15;
+  }
   .vp-reach a.vp-reach-zalo { order: 2; flex: 0 0 auto; padding-inline: 1rem; }
   .vp-reach a.vp-reach-cskh {
     order: 3;
-    flex: 1 1 50%;
-    max-width: 50%;
+    flex: 1 1 100%;
+    max-width: 100%;
     min-height: 44px;
     padding: 0.3rem 0.45rem;
     font-size: 12px;
@@ -2957,8 +2965,8 @@ body.lightbox-open { overflow: hidden; }
   }
   .vp-reach-role { font-size: 11px; font-weight: 600; }
   .vp-reach-num { font-size: 13px; font-weight: 700; }
-  body { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
-  .cart-toast { bottom: calc(116px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .cart-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 861px) {
   .vp-reach {

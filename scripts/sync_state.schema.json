@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sync_state.schema.json",
+  "title": "Trạng thái đồng bộ catalog Vạn Phát",
+  "description": "Một đường: Google Sheet nguồn -> Apps Script dong-bo-2-chieu -> Excel bản sao chỉ đọc -> bot Bán hàng & Web -> data/products.json. Không có GitHub Action đẩy main. Khóa lastSyncResult ở gốc là gương tương thích; bản chuẩn nằm ở web.lastSyncResult. Khóa webSync_* ở gốc, nếu bot còn ghi, vẫn được script đọc.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["source", "excel", "web", "bridge", "lastCheckAt"],
+  "properties": {
+    "source": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["kind", "fileId", "since", "sheet"],
+      "properties": {
+        "kind": { "const": "google_sheet" },
+        "fileId": { "const": "1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM" },
+        "since": { "const": "2026-10-18" },
+        "sheet": { "const": "Danh Mục Vật Tư" }
+      }
+    },
+    "excel": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["fileId", "role", "title"],
+      "properties": {
+        "fileId": { "const": "1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR" },
+        "role": { "type": "string", "minLength": 1 },
+        "title": { "const": "PHIEU BAO GIA VAN PHAT - 2026.xlsx" }
+      }
+    },
+    "web": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["lastSyncResult", "runs"],
+      "properties": {
+        "lastSyncResult": { "type": "object" },
+        "runs": { "type": "object" }
+      }
+    },
+    "bridge": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "lastCheckAt": {
+      "type": "string",
+      "minLength": 20,
+      "description": "ISO 8601, mốc bot kiểm gần nhất. Bot ghi mỗi lượt 8:09 và 14:09 kể cả khi không đổi catalog."
+    },
+    "lastSyncResult": {
+      "type": "object",
+      "description": "Gương của web.lastSyncResult để script và bot cũ vẫn đọc được."
+    }
+  }
+}

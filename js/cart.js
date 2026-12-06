@@ -1,7 +1,7 @@
 /* Vạn Phát — shopping cart (localStorage + drawer checkout) */
 (function () {
   const STORAGE_KEY = "vanphat_cart";
-  const WA_NUMBER = "84335652832";
+  const WA_NUMBER = "84398269399";
   const ORDER_EMAIL = "congtytnhhvanphat999@gmail.com";
 
   function escapeHtml(s) {
@@ -65,7 +65,7 @@
   }
 
   function openZalo() {
-    const tel = String((window.VanPhat && window.VanPhat.HOTLINE_TEL) || "0335652832").replace(/\s+/g, "");
+    const tel = String((window.VanPhat && window.VanPhat.HOTLINE_TEL) || "0398269399").replace(/\s+/g, "");
     window.open("https://zalo.me/" + tel, "_blank", "noopener");
   }
 
@@ -298,7 +298,7 @@
       );
     });
     lines.push("", "*Tổng: " + totalLabel() + "*");
-    lines.push("", "Hotline: 033 5652 832");
+    lines.push("", "Hotline: 0398 269 399");
     return lines.join("\n");
   }
 

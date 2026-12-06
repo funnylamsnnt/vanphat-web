@@ -8,6 +8,9 @@ even when Excel has zero SKUs.
 Images already stored for a mã are kept when the Excel cell is empty.
 A cell that is not an image URL (for example «Không có hàng») is stored as no image.
 Each sync writes lastSyncResult.excluded_nhom from excludeGroups plus the mã dropped.
+The Excel file is the read-only copy. Canonical state is scripts/sync_state.json
+({source, excel, web, bridge, lastCheckAt}). Older files may still keep
+lastSyncResult and webSync_* at the top level; readers accept both.
 Customer order-form / Apps Script links are not written.
 
 After a successful export this script regenerates indexable category, lĩnh vực,
@@ -193,18 +196,81 @@ def excluded_nhom_state(found: dict | None = None, ia: dict | None = None) -> di
     return buckets
 
 
+def _sync_result_candidates(state: dict) -> list[dict]:
+    """Bản mới nằm trong web.lastSyncResult. Bản cũ vẫn ở gốc lastSyncResult."""
+    found: list[dict] = []
+    web = state.get("web")
+    if isinstance(web, dict) and isinstance(web.get("lastSyncResult"), dict):
+        found.append(web["lastSyncResult"])
+    legacy = state.get("lastSyncResult")
+    if isinstance(legacy, dict):
+        found.append(legacy)
+    return found
+
+
+def state_excluded_nhom(state: dict) -> dict | None:
+    """Nhóm loại trừ của lần sync gần nhất. Thiếu thì None."""
+    if not isinstance(state, dict):
+        return None
+    for result in _sync_result_candidates(state):
+        groups = result.get("excluded_nhom")
+        if isinstance(groups, dict):
+            return groups
+    return None
+
+
+def state_last_check_at(state: dict) -> str:
+    """Mốc bot kiểm gần nhất. Ưu tiên khóa gốc, rồi web.lastCheckAt."""
+    if not isinstance(state, dict):
+        return ""
+    raw = state.get("lastCheckAt")
+    if not str(raw or "").strip():
+        web = state.get("web")
+        if isinstance(web, dict):
+            raw = web.get("lastCheckAt")
+    return str(raw or "").strip()
+
+
+def state_web_runs(state: dict) -> dict:
+    """Các lượt web. web.runs thắng. Khóa gốc webSync_* vẫn được đọc."""
+    runs: dict = {}
+    if not isinstance(state, dict):
+        return runs
+    web = state.get("web")
+    nested = web.get("runs") if isinstance(web, dict) else None
+    if isinstance(nested, dict):
+        for key, value in nested.items():
+            if isinstance(value, dict):
+                runs[str(key)] = value
+    for key, value in state.items():
+        if key.startswith("webSync_") and isinstance(value, dict):
+            runs.setdefault(key[len("webSync_") :], value)
+    return runs
+
+
 def persist_excluded_nhom(found: dict | None) -> None:
-    """Ghi lastSyncResult.excluded_nhom sau mỗi lượt sync, không đụng các trường khác."""
+    """Ghi excluded_nhom vào web.lastSyncResult và bản gương ở gốc. Không đụng trường khác."""
     path = ROOT / "scripts" / "sync_state.json"
     if not path.is_file():
         return
     state = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(state, dict):
         return
-    result = state.get("lastSyncResult")
-    result = dict(result) if isinstance(result, dict) else {}
-    result["excluded_nhom"] = excluded_nhom_state(found)
-    state["lastSyncResult"] = result
+    groups = excluded_nhom_state(found)
+    legacy = state.get("lastSyncResult")
+    legacy = dict(legacy) if isinstance(legacy, dict) else {}
+    web = state.get("web")
+    web = dict(web) if isinstance(web, dict) else {}
+    web_result = web.get("lastSyncResult")
+    if isinstance(web_result, dict):
+        web_result = dict(web_result)
+    else:
+        web_result = dict(legacy)
+    legacy["excluded_nhom"] = groups
+    web_result["excluded_nhom"] = groups
+    web["lastSyncResult"] = web_result
+    state["web"] = web
+    state["lastSyncResult"] = legacy
     path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
@@ -448,8 +514,7 @@ def excluded_codes_from_state(path: Path | None = None) -> set[str]:
         state = json.loads(state_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return set()
-    result = state.get("lastSyncResult") if isinstance(state, dict) else None
-    groups = result.get("excluded_nhom") if isinstance(result, dict) else None
+    groups = state_excluded_nhom(state) if isinstance(state, dict) else None
     if not isinstance(groups, dict):
         return set()
     codes: set[str] = set()
@@ -518,7 +583,7 @@ def export(xlsx_path: Path, out_json: Path) -> dict:
         "DiaChi": "LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang",
         "Website": "http://vanphatcompany.vn",
         "Email": "congtytnhhvanphat999@gmail.com",
-        "Hotline": "033 5652 832",
+        "Hotline": "0398 269 399",
         "STK": "4703201014329",
         "NganHang": "Ngân hàng Nông nghiệp và PTNT (Agribank)",
     }
@@ -652,7 +717,7 @@ def export(xlsx_path: Path, out_json: Path) -> dict:
         "linh_vuc": linh_vuc,
         "nhom": nhom_cfg,
         "sanpham": products,
-        "hotline": "033 5652 832",
+        "hotline": "0398 269 399",
         "syncedFrom": xlsx_path.name,
     }
     if "orderUrl" in out:

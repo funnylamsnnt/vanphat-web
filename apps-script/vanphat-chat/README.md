@@ -14,14 +14,14 @@
 - AI chỉ tư vấn theo dữ liệu web/catalog.
 - Không tự chốt đơn với khách.
 - Nhu cầu thêm/khác → form SĐT → `action: lead` → sheet **Bills** để nhân viên gọi lại.
-- Thiếu `XAI_API_KEY`, lỗi API, hoặc quá giới hạn lượt: trả lời có hotline `033 5652 832` và Chat Zalo `https://zalo.me/0335652832`.
+- Thiếu `XAI_API_KEY`, lỗi API, hoặc quá giới hạn lượt: trả lời có hotline `0398 269 399` và Chat Zalo `https://zalo.me/0398269399`.
 
 ## Giới hạn
 
 - Mỗi phiên trình duyệt: khoảng 10 tin/phút và 60 tin/ngày. Phiên là `sessionId` widget lưu trong `sessionStorage`. Apps Script không nhận IP khách.
 - Bộ nhớ CacheService giữ bộ đếm phiên tối đa 6 giờ. Khóa có ngày Bangkok, nên sang ngày mới thì đếm lại. Nếu khách im hơn 6 giờ, bộ đếm phiên trong ngày có thể đếm lại từ đầu.
 - Cả site: Script Property `DAILY_CAP`, mặc định `2000` tin/ngày theo giờ Bangkok. Bộ đếm này nằm trong Script Properties, không phụ thuộc cache 6 giờ.
-- Widget chờ tối đa 25 giây. Hết giờ hoặc lỗi mạng: câu xin lỗi, hotline `033 5652 832`, link Chat Zalo, rồi mở lại ô nhập.
+- Widget chờ tối đa 25 giây. Hết giờ hoặc lỗi mạng: câu xin lỗi, hotline `0398 269 399`, link Chat Zalo, rồi mở lại ô nhập.
 
 ## Deploy
 
