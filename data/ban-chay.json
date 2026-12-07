@@ -9,66 +9,66 @@
     },
     {
       "hang": 2,
-      "ma": "VP206",
-      "ten": "Giấy A4 70 gsm IK plus",
-      "href": "san-pham/vp206-giay-a4-70-gsm-ik-plus.html",
-      "gia": 69000
+      "ma": "VP336",
+      "ten": "Nước suối Vikoda (350ml)",
+      "href": "san-pham/vp336-nuoc-suoi-vikoda-350ml.html",
+      "gia": 5000
     },
     {
       "hang": 3,
-      "ma": "VP072",
-      "ten": "Bìa còng 9F Plus",
-      "href": "san-pham/vp072-bia-cong-9f-plus.html",
-      "gia": 64000
-    },
-    {
-      "hang": 4,
-      "ma": "VP327",
-      "ten": "Note nhựa 5 màu (Pronoti)",
-      "href": "san-pham/vp327-note-nhua-5-mau-pronoti.html",
-      "gia": 13000
-    },
-    {
-      "hang": 5,
       "ma": "VP209",
       "ten": "Giấy A4 70 gsm Quality",
       "href": "san-pham/vp209-giay-a4-70-gsm-quality.html",
       "gia": 66000
     },
     {
-      "hang": 6,
+      "hang": 4,
       "ma": "VP203",
       "ten": "Giấy A3 70 gsm Supreme",
       "href": "san-pham/vp203-giay-a3-70-gsm-supreme.html",
       "gia": 138000
     },
     {
+      "hang": 5,
+      "ma": "VP327",
+      "ten": "Note nhựa 5 màu (Pronoti)",
+      "href": "san-pham/vp327-note-nhua-5-mau-pronoti.html",
+      "gia": 13000
+    },
+    {
+      "hang": 6,
+      "ma": "VP160",
+      "ten": "Bút xóa TL-CP02 (hộp 10c)",
+      "href": "san-pham/vp160-but-xoa-tl-cp02-hop-10c.html",
+      "gia": 22000
+    },
+    {
       "hang": 7,
-      "ma": "VP282",
-      "ten": "Kẹp bướm 25mm (G-Star)",
-      "href": "san-pham/vp282-kep-buom-25mm-g-star.html",
+      "ma": "VP130",
+      "ten": "Bút dạ quang FO-HL02/VN",
+      "href": "san-pham/vp130-but-da-quang-fo-hl02-vn.html",
       "gia": 10000
     },
     {
       "hang": 8,
-      "ma": "VP098",
-      "ten": "Bìa nút F4 (My Clear A4)",
-      "href": "san-pham/vp098-bia-nut-f4-my-clear-a4.html",
-      "gia": 3500
+      "ma": "VP301",
+      "ten": "Kim bấm 23/23 (TriO - 200 tờ)",
+      "href": "san-pham/vp301-kim-bam-23-23-trio-200-to.html",
+      "gia": 36000
     },
     {
       "hang": 9,
-      "ma": "VP089",
-      "ten": "Bìa lỗ 380g (100 cái/xấp)",
-      "href": "san-pham/vp089-bia-lo-380g-100-cai-xap.html",
-      "gia": 39000
+      "ma": "VP070",
+      "ten": "Bìa còng 7F Plus",
+      "href": "san-pham/vp070-bia-cong-7f-plus.html",
+      "gia": 48000
     },
     {
       "hang": 10,
-      "ma": "VP210",
-      "ten": "Giấy A4 70 gsm Smartis",
-      "href": "san-pham/vp210-giay-a4-70-gsm-smartis.html",
-      "gia": 63000
+      "ma": "VP028",
+      "ten": "Băng keo 2 mặt 2.4F",
+      "href": "san-pham/vp028-bang-keo-2-mat-2-4f.html",
+      "gia": 6500
     }
   ]
 }
