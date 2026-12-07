@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Trang nhóm dài không vượt 500 KB và không bỏ SKU.
 
-Catalog đang phát hành phải ra đúng file HTML hiện có. Thêm VP630–VP635
-vào Dụng cụ VP phải vẫn dưới ngưỡng. Nhóm nhân bản phải được tách trang,
-mỗi trang còn lightbox và mục lục đủ mã.
+Catalog đang phát hành phải ra đúng file HTML hiện có. Thêm sáu mã giả
+vào Dụng cụ VP phải vẫn dưới ngưỡng. Mã giả có tiền tố VPTEST để không
+trùng mã thật khi sheet thêm VP630–VP635. Nhóm nhân bản phải được tách
+trang, mỗi trang còn lightbox và mục lục đủ mã.
 """
 from __future__ import annotations
 
@@ -18,6 +19,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from generate_catalog_pages import (  # noqa: E402
     HTML_PAGE_MAX,
+    REACH_RE,
+    STATIC_HTML,
     annotate_product,
     build_group_pages,
     build_ia,
@@ -25,9 +28,9 @@ from generate_catalog_pages import (  # noqa: E402
     group_names,
     index_products,
     product_filename,
+    refresh_static_chrome,
 )
 
-NEW_CODES = ["VP630", "VP631", "VP632", "VP633", "VP634", "VP635"]
 CARD_RE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
 MA_RE = re.compile(r'data-ma="([^"]+)"')
 
@@ -44,6 +47,25 @@ def load_catalog() -> tuple[dict, dict, dict[str, list[dict]], dict[str, str]]:
         by_group.setdefault(name, [])
     files = {name: category_filename(name) for name in groups}
     return data, ia, by_group, files
+
+
+def unused_tool_codes(existing: set[str], count: int = 6) -> list[str]:
+    """Sáu mã giả không nằm trong catalog đang phát hành.
+
+    VP630–VP635 từng là mã giả. Khi sheet thêm đúng các mã đó, trang nhóm
+    in mỗi mã hai lần và test đếm 2 thay vì 1. Tiền tố VPTEST không trùng
+    dạng mã phát hành VP cộng số.
+    """
+    codes: list[str] = []
+    n = 900001
+    while len(codes) < count:
+        code = f"VPTEST{n}"
+        if code not in existing:
+            codes.append(code)
+        n += 1
+        if n > 910000:
+            raise AssertionError("hết dải mã giả")
+    return codes
 
 
 def pages_for(nhom: str, products: list[dict], ia: dict, groups: list[str], files: dict) -> list[tuple[str, str]]:
@@ -99,8 +121,12 @@ class GroupPageBudgetTest(unittest.TestCase):
     def test_six_new_tools_stay_on_one_page(self) -> None:
         nhom = "Dụng cụ VP"
         products = [dict(item) for item in self.by_group[nhom]]
+        published = {str(item.get("ma") or "") for item in self.data["sanpham"]}
+        new_codes = unused_tool_codes(published)
+        self.assertTrue(all(code.startswith("VPTEST") for code in new_codes))
+        self.assertTrue(all(code not in published for code in new_codes))
         template = products[0]
-        for offset, code in enumerate(NEW_CODES):
+        for offset, code in enumerate(new_codes):
             item = dict(template)
             item["ma"] = code
             item["ten"] = f"Dụng cụ thử {code} cho văn phòng Mỹ Gia"
@@ -115,7 +141,7 @@ class GroupPageBudgetTest(unittest.TestCase):
         self.assertNotIn('class="group-pager"', html)
         assert_lightbox(self, html)
         found = MA_RE.findall(html)
-        for code in NEW_CODES:
+        for code in new_codes:
             self.assertEqual(found.count(code), 1)
         for product in products:
             self.assertIn(f'href="{product["_file"]}"', html)
@@ -157,6 +183,25 @@ class GroupPageBudgetTest(unittest.TestCase):
             self.assertIn(f'href="{item["_file"]}"', nav)
         self.assertIn('href="nhom-dung-cu-vp-2.html"', first)
         self.assertNotIn("Không đưa lên web", first)
+
+
+class CskhChromeIdempotentTest(unittest.TestCase):
+    def test_refresh_does_not_nest_topbar_or_grow_blank_lines(self) -> None:
+        from generate_catalog_pages import assert_cskh_chrome_idempotent
+
+        assert_cskh_chrome_idempotent()
+        for rel in STATIC_HTML:
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            prefix = "../" if "/" in rel else ""
+            once = refresh_static_chrome(text, prefix)
+            if 'http-equiv="refresh"' in once:
+                once = REACH_RE.sub("", once)
+            twice = refresh_static_chrome(once, prefix)
+            if 'http-equiv="refresh"' in twice:
+                twice = REACH_RE.sub("", twice)
+            self.assertEqual(once.count('class="topbar-phones"'), text.count('class="topbar-phones"'), rel)
+            self.assertEqual(twice, once, rel)
+            self.assertEqual(once, text, rel)
 
 
 if __name__ == "__main__":

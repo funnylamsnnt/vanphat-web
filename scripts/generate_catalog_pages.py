@@ -949,7 +949,10 @@ def nav_cskh_html() -> str:
     if not links:
         return ""
     return (
-        ""
+        "<!-- vp-cskh-nav -->"
+        '<span class="nav-cskh-group" aria-label="Chăm sóc khách hàng">'
+        + "".join(links)
+        + "</span><!-- /vp-cskh-nav -->"
     )
 
 
@@ -2539,52 +2542,79 @@ def upsert_marked_block(text: str, kind: str, block: str) -> str:
 
 
 def topbar_phones_html() -> str:
+    top = cskh_links_html("top")
+    extra = f"\n        {top}" if top else ""
     return (
         '<div class="topbar-phones">\n        '
         + TOPBAR_HOTLINE_NEW
-        + "\n        "
-        + cskh_links_html("top")
+        + extra
         + "\n      </div>"
     )
 
 
 def upsert_cskh_chrome(text: str) -> str:
-    """Gắn khối CSKH vào topbar và cột liên hệ footer. Thanh gọi nhanh vẫn chỉ hotline."""
+    """Gắn số CSKH riêng nếu còn. Số đã gộp thì không bọc lại topbar và không chèn dòng trống."""
     top = cskh_links_html("top")
     foot = cskh_links_html("foot")
-    if CSKH_KIND_RE["top"].search(text):
-        text = upsert_marked_block(text, "top", top)
-    elif TOPBAR_HOTLINE_OLD in text:
-        text = text.replace(TOPBAR_HOTLINE_OLD, topbar_phones_html(), 1)
-    elif TOPBAR_HOTLINE_NEW in text and "vp-cskh-top" not in text:
-        text = text.replace(TOPBAR_HOTLINE_NEW, topbar_phones_html(), 1)
+    if top:
+        if CSKH_KIND_RE["top"].search(text):
+            text = upsert_marked_block(text, "top", top)
+        elif TOPBAR_HOTLINE_OLD in text:
+            text = text.replace(TOPBAR_HOTLINE_OLD, topbar_phones_html(), 1)
+        elif TOPBAR_HOTLINE_NEW in text and "vp-cskh-top" not in text:
+            if 'class="topbar-phones"' in text:
+                text = text.replace(TOPBAR_HOTLINE_NEW, TOPBAR_HOTLINE_NEW + "\n        " + top, 1)
+            else:
+                text = text.replace(TOPBAR_HOTLINE_NEW, topbar_phones_html(), 1)
+    else:
+        if CSKH_KIND_RE["top"].search(text):
+            text = CSKH_KIND_RE["top"].sub("", text, count=1)
+        if TOPBAR_HOTLINE_OLD in text:
+            if 'class="topbar-phones"' in text:
+                text = text.replace(TOPBAR_HOTLINE_OLD, TOPBAR_HOTLINE_NEW, 1)
+            else:
+                text = text.replace(TOPBAR_HOTLINE_OLD, topbar_phones_html(), 1)
 
-    if CSKH_KIND_RE["foot"].search(text):
-        text = upsert_marked_block(text, "foot", foot)
-    elif FOOTER_HOTLINE_OLD in text:
-        text = text.replace(FOOTER_HOTLINE_OLD, FOOTER_HOTLINE_NEW + "\n          " + foot, 1)
+    if foot:
+        if CSKH_KIND_RE["foot"].search(text):
+            text = upsert_marked_block(text, "foot", foot)
+        elif FOOTER_HOTLINE_OLD in text:
+            text = text.replace(FOOTER_HOTLINE_OLD, FOOTER_HOTLINE_NEW + "\n          " + foot, 1)
+        elif FOOTER_HOTLINE_NEW in text and "vp-cskh-foot" not in text:
+            text = text.replace(FOOTER_HOTLINE_NEW, FOOTER_HOTLINE_NEW + "\n          " + foot, 1)
+    else:
+        if CSKH_KIND_RE["foot"].search(text):
+            text = CSKH_KIND_RE["foot"].sub("", text, count=1)
+        elif FOOTER_HOTLINE_OLD in text:
+            text = text.replace(FOOTER_HOTLINE_OLD, FOOTER_HOTLINE_NEW, 1)
 
     if 'class="cta-band"' in text:
         band = cskh_links_html("band")
-        if CSKH_KIND_RE["band"].search(text):
-            text = upsert_marked_block(text, "band", band)
-        elif INDEX_BAND_ANCHOR in text:
-            text = text.replace(INDEX_BAND_ANCHOR, INDEX_BAND_ANCHOR + "\n        " + band, 1)
+        if band:
+            if CSKH_KIND_RE["band"].search(text):
+                text = upsert_marked_block(text, "band", band)
+            elif INDEX_BAND_ANCHOR in text and "vp-cskh-band" not in text:
+                text = text.replace(INDEX_BAND_ANCHOR, INDEX_BAND_ANCHOR + "\n        " + band, 1)
+        elif CSKH_KIND_RE["band"].search(text):
+            text = CSKH_KIND_RE["band"].sub("", text, count=1)
 
     if f"<h4>{HOTLINE_LABEL}</h4>" in text or "<h4>Hotline</h4>" in text:
         if CONTACT_HOTLINE_OLD in text:
             text = text.replace(CONTACT_HOTLINE_OLD, CONTACT_HOTLINE_NEW, 1)
         row = contact_cskh_row()
-        if CSKH_KIND_RE["card"].search(text):
-            text = upsert_marked_block(text, "card", cskh_links_html("card"))
-        elif "vp-cskh-card" not in text:
-            email_row = '            <div class="contact-row">\n              <div class="c-icon">✉</div>'
-            if email_row in text:
-                text = text.replace(email_row, row + "\n\n" + email_row, 1)
+        if row:
+            if CSKH_KIND_RE["card"].search(text):
+                text = upsert_marked_block(text, "card", cskh_links_html("card"))
+            elif "vp-cskh-card" not in text:
+                email_row = '            <div class="contact-row">\n              <div class="c-icon">✉</div>'
+                if email_row in text:
+                    text = text.replace(email_row, row + "\n\n" + email_row, 1)
+        elif CSKH_KIND_RE["card"].search(text):
+            text = CSKH_KIND_RE["card"].sub("", text, count=1)
     return text
 
 
-NAV_CSKH_RE = re.compile(r"", re.S)
+NAV_CSKH_RE = re.compile(r"<!-- vp-cskh-nav -->.*?<!-- /vp-cskh-nav -->", re.S)
 NAV_ZALO_BTN = (
     f'<a class="btn btn-zalo btn-sm" href="{ZALO_URL}" target="_blank" rel="noopener">Zalo</a>'
 )
@@ -2597,15 +2627,54 @@ NAV_HOTLINE_NEW = (
 
 
 def upsert_nav_cskh(text: str) -> str:
-    """Thanh header: số CSKH cạnh Zalo và nút Gọi hotline."""
+    """Thanh header: số CSKH cạnh Zalo và nút Gọi hotline. Khối rỗng thì không chèn dòng."""
     block = nav_cskh_html()
-    if NAV_CSKH_RE.search(text):
-        text = NAV_CSKH_RE.sub(block, text, count=1)
-    elif NAV_ZALO_BTN in text:
-        text = text.replace(NAV_ZALO_BTN, block + "\n        " + NAV_ZALO_BTN, 1)
+    if block:
+        if NAV_CSKH_RE.search(text):
+            text = NAV_CSKH_RE.sub(block, text, count=1)
+        elif NAV_ZALO_BTN in text:
+            text = text.replace(NAV_ZALO_BTN, block + "\n        " + NAV_ZALO_BTN, 1)
+    elif NAV_CSKH_RE.search(text):
+        text = NAV_CSKH_RE.sub("", text, count=1)
     if NAV_HOTLINE_OLD in text:
         text = text.replace(NAV_HOTLINE_OLD, NAV_HOTLINE_NEW, 1)
     return text
+
+
+def assert_cskh_chrome_idempotent() -> None:
+    """Một số Hotline / CSKH: sinh lại trang không được lồng topbar hay thêm dòng trống."""
+    if cskh_rows() or cskh_links_html("top") or nav_cskh_html():
+        raise SystemExit("cskh_rows must stay empty while hotline is the only number")
+    sample = (
+        '<div class="topbar">\n'
+        '      <div class="topbar-phones">\n'
+        f"        {TOPBAR_HOTLINE_NEW}\n"
+        "      </div>\n"
+        "    </div>\n"
+        '    <div class="nav-cta">\n'
+        f"        {NAV_ZALO_BTN}\n"
+        f"        {NAV_HOTLINE_NEW}\n"
+        "      </div>\n"
+        '    <section class="cta-band">\n'
+        f"        {INDEX_BAND_ANCHOR}\n"
+        "      </div>\n"
+        f"            <h4>{HOTLINE_LABEL}</h4>\n"
+        '            <div class="contact-row">\n'
+        '              <div class="c-icon">✉</div>\n'
+        "            </div>\n"
+    )
+    once = upsert_nav_cskh(upsert_cskh_chrome(sample))
+    twice = upsert_nav_cskh(upsert_cskh_chrome(once))
+    if once != sample or twice != once:
+        raise SystemExit("CSKH chrome refresh is not idempotent on a merged hotline page")
+    if once.count('class="topbar-phones"') != 1:
+        raise SystemExit("CSKH chrome nested topbar-phones")
+    bare = f"<div>{TOPBAR_HOTLINE_OLD}</div>"
+    wrapped = upsert_cskh_chrome(bare)
+    if wrapped.count('class="topbar-phones"') != 1 or TOPBAR_HOTLINE_NEW not in wrapped:
+        raise SystemExit("old hotline span was not wrapped once")
+    if upsert_cskh_chrome(wrapped) != wrapped:
+        raise SystemExit("wrapping an old hotline span is not idempotent")
 
 
 def upsert_schema_cskh(text: str) -> str:
@@ -2963,6 +3032,7 @@ def assert_seo_helpers() -> None:
     if display_unit("cái") != "Cái" or display_unit("Ram") != "Ram" or display_unit("  ") != "":
         raise SystemExit("display unit mismatch")
     assert_local_titles_do_not_collide()
+    assert_cskh_chrome_idempotent()
 
 
 def assert_local_titles_do_not_collide() -> None:
