@@ -5610,6 +5610,18 @@
       "ton": 0
     },
     {
+      "nhom": "Dụng cụ VP",
+      "nhomId": "dung-cu-vp",
+      "linhVucId": "vpp",
+      "linhVucTen": "Văn phòng phẩm",
+      "ma": "VP674",
+      "ten": "Kệ 3 tầng trượt mica Xukiva 169.3",
+      "dvt": "Cái",
+      "gia": 196000,
+      "anh": "https://lh3.googleusercontent.com/d/18EQNVyalRCBS0sP7vS-bj5nUqagcuXll",
+      "ton": 0
+    },
+    {
       "nhom": "Điện",
       "nhomId": "dien",
       "linhVucId": "dien-gia-dung",
@@ -7889,5 +7901,5 @@
     }
   ],
   "hotline": "0398 269 399",
-  "syncedFrom": "source_sheet_20261208.xlsx"
+  "syncedFrom": "source_sheet_20261209.xlsx"
 }
