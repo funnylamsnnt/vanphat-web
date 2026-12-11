@@ -2490,6 +2490,66 @@
       "ton": 0
     },
     {
+      "nhom": "Bút & Mực",
+      "nhomId": "but-muc",
+      "linhVucId": "vpp",
+      "linhVucTen": "Văn phòng phẩm",
+      "ma": "VP675",
+      "ten": "Gel Thiên Long GEL-129/PLUS",
+      "dvt": "Cây",
+      "gia": 8500,
+      "anh": "https://lh3.googleusercontent.com/d/1lSF0anLPKkLyXyLOZrYtuhvoi10eqNKh",
+      "ton": 0
+    },
+    {
+      "nhom": "Bút & Mực",
+      "nhomId": "but-muc",
+      "linhVucId": "vpp",
+      "linhVucTen": "Văn phòng phẩm",
+      "ma": "VP676",
+      "ten": "Bút Baoke 0.5 Signature",
+      "dvt": "Cây",
+      "gia": 10000,
+      "anh": "https://lh3.googleusercontent.com/d/19zxKo8y8sssC6CDxAyXEDTgJSVTrIWZ1",
+      "ton": 0
+    },
+    {
+      "nhom": "Bút & Mực",
+      "nhomId": "but-muc",
+      "linhVucId": "vpp",
+      "linhVucTen": "Văn phòng phẩm",
+      "ma": "VP677",
+      "ten": "Bút Bi Thiên Long TL-025",
+      "dvt": "Cây",
+      "gia": 6000,
+      "anh": "https://lh3.googleusercontent.com/d/1Aaq4-JwW9eNuj1qU6GxMtBxbdaBfYZX6",
+      "ton": 0
+    },
+    {
+      "nhom": "Bút & Mực",
+      "nhomId": "but-muc",
+      "linhVucId": "vpp",
+      "linhVucTen": "Văn phòng phẩm",
+      "ma": "VP678",
+      "ten": "Bút ký Pentel BL57 nét 0.7mm",
+      "dvt": "Cây",
+      "gia": 49000,
+      "anh": "https://lh3.googleusercontent.com/d/1AUDSAKgwGcIpklaAblUSb_vK1EVGCpjj",
+      "ton": 0
+    },
+    {
+      "nhom": "Bút & Mực",
+      "nhomId": "but-muc",
+      "linhVucId": "vpp",
+      "linhVucTen": "Văn phòng phẩm",
+      "ma": "VP679",
+      "ten": "Bút TL-105 PRO-027",
+      "dvt": "Cây",
+      "gia": 5500,
+      "anh": "https://lh3.googleusercontent.com/d/1mw45Qv0CwBuAQOwHd7G66h7qbIcLK5xM",
+      "ton": 0
+    },
+    {
       "nhom": "Băng Keo",
       "nhomId": "bang-keo",
       "linhVucId": "vpp",
@@ -3577,11 +3637,11 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP179",
-      "ten": "Dao rọc giấy lớn 18mm",
+      "ten": "Dao rọc giấy lớn",
       "dvt": "Cái",
       "gia": 35000,
       "anh": "https://lh3.googleusercontent.com/d/1GWT4PrdsyvvfYGPMK7ADTYSHEvjkCpYc",
-      "ton": 5
+      "ton": 0
     },
     {
       "nhom": "Dụng cụ VP",
@@ -3602,11 +3662,11 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP181",
-      "ten": "Dao rọc giấy nhỏ 9mm",
+      "ten": "Dao rọc giấy nhỏ",
       "dvt": "Cái",
       "gia": 25000,
       "anh": "https://lh3.googleusercontent.com/d/1-GKHejrD3u8N3DystCxA0Kvbi4tWI2eM",
-      "ton": 5
+      "ton": 0
     },
     {
       "nhom": "Dụng cụ VP",
@@ -7901,5 +7961,5 @@
     }
   ],
   "hotline": "0398 269 399",
-  "syncedFrom": "source_sheet_20261209.xlsx"
+  "syncedFrom": "source_sheet_20261211.xlsx"
 }
