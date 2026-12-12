@@ -493,6 +493,22 @@ def description_has_filler(text: str) -> bool:
     return any(phrase in str(text or "") for phrase in DESCRIPTION_FILLER)
 
 
+def assert_long_text_has_source(ma: str, rec) -> None:
+    """Chưa có nguồn thì mô tả dài để trống. Có URL và đã xác minh thì được viết.
+
+    Chỉ báo lỗi khi đã có chữ mà thiếu URL hoặc trạng thái chưa phải da_xac_minh.
+    """
+    if not isinstance(rec, dict):
+        raise SystemExit(f"{ma} long description record is invalid: {rec!r}")
+    text = re.sub(r"\s+", " ", str(rec.get("mo_ta") or "")).strip()
+    if not text:
+        return
+    url = str(rec.get("nguon_url") or "").strip()
+    if url and rec.get("trang_thai") == "da_xac_minh":
+        return
+    raise SystemExit(f"{ma} long description must stay empty until a source exists: {rec!r}")
+
+
 def verified_long_text(ma: str) -> str:
     """Mô tả dài chỉ khi đã xác minh và có URL nguồn. Không thì chuỗi rỗng."""
     rec = _DESCRIPTION_BY_MA.get(str(ma or ""))
@@ -3404,14 +3420,7 @@ def assert_generated_seo(products: list[dict]) -> None:
         paper_page = sku_page_text(paper)
         if not paper_page:
             raise SystemExit("VP204 page is missing")
-        paper_rec = _DESCRIPTION_BY_MA.get("VP204") or {}
-        if (
-            not isinstance(paper_rec, dict)
-            or str(paper_rec.get("mo_ta") or "").strip()
-            or paper_rec.get("trang_thai") != "cho_xac_minh"
-            or str(paper_rec.get("nguon_url") or "").strip()
-        ):
-            raise SystemExit(f"VP204 long description must stay empty until a source exists: {paper_rec!r}")
+        assert_long_text_has_source("VP204", _DESCRIPTION_BY_MA.get("VP204") or {})
         if 'class="product-specs"' not in paper_page:
             raise SystemExit("VP204 page is missing specs")
         paper_specs = paper_page.split('class="product-specs"', 1)[1].split("</dl>", 1)[0]

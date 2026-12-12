@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from generate_catalog_pages import (  # noqa: E402
     annotate_product,
+    assert_long_text_has_source,
     assert_priced_markup,
     assert_unpriced_markup,
     build_ia,
@@ -61,6 +62,26 @@ class PriceMarkupTests(unittest.TestCase):
         assert_priced_markup(product, html)
         self.assertIn("18.000 ₫ / Ram", html)
         self.assertNotIn('"price":"0"', html)
+
+    def test_long_text_stays_empty_until_a_source_then_is_allowed(self):
+        waiting = {"mo_ta": "", "nguon_url": "", "trang_thai": "cho_xac_minh"}
+        assert_long_text_has_source("VP204", waiting)
+        sourced = {
+            "mo_ta": "Giấy A4 70 gsm Double A, 500 tờ một ram.",
+            "nguon_url": "https://www.doubleapaper.com/a4",
+            "trang_thai": "da_xac_minh",
+        }
+        assert_long_text_has_source("VP204", sourced)
+        unsourced = {"mo_ta": "Giấy A4.", "nguon_url": "", "trang_thai": "cho_xac_minh"}
+        unverified = {
+            "mo_ta": "Giấy A4.",
+            "nguon_url": "https://www.doubleapaper.com/a4",
+            "trang_thai": "cho_xac_minh",
+        }
+        with self.assertRaises(SystemExit):
+            assert_long_text_has_source("VP204", unsourced)
+        with self.assertRaises(SystemExit):
+            assert_long_text_has_source("VP204", unverified)
 
 
 if __name__ == "__main__":
