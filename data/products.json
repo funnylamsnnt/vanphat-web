@@ -261,7 +261,7 @@
       "ma": "VP204",
       "ten": "Giấy A4 70 gsm Double A",
       "dvt": "Ram",
-      "gia": 80000,
+      "gia": 82000,
       "anh": "https://lh3.googleusercontent.com/d/1VzuqsIYMA2S1A9wgCGKLJ-ylIRskMR18",
       "ton": 75,
       "thuongHieu": "Double A"
@@ -363,8 +363,8 @@
       "ma": "VP212",
       "ten": "Giấy A4 80 gsm Double A",
       "dvt": "Ram",
-      "gia": 110000,
-      "anh": "https://lh3.googleusercontent.com/d/1vsIDCEj61jrF9kPogWSWMB8x-RERE9_P",
+      "gia": 98000,
+      "anh": "https://lh3.googleusercontent.com/d/1vJ9reCQ-4Nj4cCKR9YA1t85IOI7Qh6UH",
       "ton": 0,
       "thuongHieu": "Double A"
     },
@@ -374,10 +374,10 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP213",
-      "ten": "Giấy A4 80 gsm Excel",
+      "ten": "Giấy A4 80 gsm IK Plus",
       "dvt": "Ram",
-      "gia": 60000,
-      "anh": "",
+      "gia": 84000,
+      "anh": "https://lh3.googleusercontent.com/d/1AV8_97ai0FbLothttyMEUdM-jhhblxH5",
       "ton": 0,
       "thuongHieu": "Excel"
     },
@@ -389,8 +389,8 @@
       "ma": "VP214",
       "ten": "Giấy A4 80 gsm Paper One",
       "dvt": "Ram",
-      "gia": 80000,
-      "anh": "",
+      "gia": 86000,
+      "anh": "https://lh3.googleusercontent.com/d/1vJ9reCQ-4Nj4cCKR9YA1t85IOI7Qh6UH",
       "ton": 0,
       "thuongHieu": "PaperOne"
     },
@@ -402,8 +402,8 @@
       "ma": "VP215",
       "ten": "Giấy A4 80 gsm Supreme",
       "dvt": "Ram",
-      "gia": 75000,
-      "anh": "",
+      "gia": 84000,
+      "anh": "https://lh3.googleusercontent.com/d/1obw3y59rVdRlHfsZ6EYzAetU9yF54Ahg",
       "ton": 0,
       "thuongHieu": "Supreme"
     },
@@ -5682,6 +5682,30 @@
       "ton": 0
     },
     {
+      "nhom": "Dụng cụ VP",
+      "nhomId": "dung-cu-vp",
+      "linhVucId": "vpp",
+      "linhVucTen": "Văn phòng phẩm",
+      "ma": "VP680",
+      "ten": "Tampon lăn tay",
+      "dvt": "Hộp",
+      "gia": 78000,
+      "anh": "https://lh3.googleusercontent.com/d/1oh8XNFXqS5ThrT2XUi4FmeoKv5wrlZN3",
+      "ton": 0
+    },
+    {
+      "nhom": "Dụng cụ VP",
+      "nhomId": "dung-cu-vp",
+      "linhVucId": "vpp",
+      "linhVucTen": "Văn phòng phẩm",
+      "ma": "VP681",
+      "ten": "Sơn Xịt 400ml",
+      "dvt": "Chai",
+      "gia": 40000,
+      "anh": "https://lh3.googleusercontent.com/d/1HKDXSteI9LLViw8HmQFp4n0MwuSNp9iA",
+      "ton": 0
+    },
+    {
       "nhom": "Điện",
       "nhomId": "dien",
       "linhVucId": "dien-gia-dung",
@@ -7958,8 +7982,44 @@
       "gia": 38000,
       "anh": "https://lh3.googleusercontent.com/d/1LhR5JpA6WFwqh3PK_M34FtPaoT1sItYm",
       "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP682",
+      "ten": "Nước rửa tay Lifebuoy (450g)",
+      "dvt": "Chai",
+      "gia": 64000,
+      "anh": "https://lh3.googleusercontent.com/d/1A1kSAvf8SeCPTLqESRh5mEUv5dwRpMgW",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP683",
+      "ten": "Nước lau sàn Sunlight 3,6Kg",
+      "dvt": "Bình",
+      "gia": 98000,
+      "anh": "https://lh3.googleusercontent.com/d/19JN4CM2CfaUjvk0DQzAbstKCwFrYhWd2",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP684",
+      "ten": "Khăn tay 30*30cm",
+      "dvt": "Cái",
+      "gia": 11000,
+      "anh": "https://lh3.googleusercontent.com/d/1fXCH7bKqAMZJb6IswnrfhMSszHthPYD9",
+      "ton": 0
     }
   ],
   "hotline": "0398 269 399",
-  "syncedFrom": "source_sheet_20261211.xlsx"
+  "syncedFrom": "source_sheet_20261212.xlsx"
 }
