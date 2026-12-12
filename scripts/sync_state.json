@@ -8,7 +8,7 @@
     "since": "2026-10-18",
     "role": "Nguồn từ 18/10/2026. Apps Script dong-bo-2-chieu là chỗ duy nhất ghi bản Excel.",
     "modifiedTime": "2026-11-19T07:28:04.448Z",
-    "sheetModifiedTime": "2026-12-12T02:46:38Z",
+    "sheetModifiedTime": "2026-12-12T04:06:59.062Z",
     "lastSource": {
       "type": "google_sheet",
       "fileId": "1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM",
@@ -32,16 +32,92 @@
   },
   "web": {
     "repo": "funnylamsnnt/vanphat-web",
-    "lastSyncAt": "2026-12-12T02:48:00Z",
-    "lastSyncNote": "12/12 09:5x ICT: đổi ảnh VP215 (VP214 đã đổi ở PR #116); không đổi mã/giá; check_rules + unittest + check_seo xanh.",
+    "lastSyncAt": "2026-12-12T07:25:00Z",
+    "lastSyncNote": "12/12 14:2x ICT (chạy lại lượt 14:00 sau PR #121): +VP685-VP687; đổi giá băng keo VP033-VP035, VP037-VP044; đổi tên/slug VP035, VP036 (không thêm chuyển hướng); 633 SP; check_rules + unittest + check_seo xanh.",
     "lastSyncResult": {
       "changed": true,
-      "count": 630,
-      "added": [],
+      "count": 633,
+      "with_img": 502,
+      "added": [
+        "VP685",
+        "VP686",
+        "VP687"
+      ],
       "removed": [],
-      "priceChanges": [],
-      "slugChanges": [],
-      "zeroPriceCount": 46,
+      "priceChanges": [
+        {
+          "ma": "VP033",
+          "old": 12000,
+          "new": 17000
+        },
+        {
+          "ma": "VP034",
+          "old": 15000,
+          "new": 19500
+        },
+        {
+          "ma": "VP035",
+          "old": 0,
+          "new": 18000
+        },
+        {
+          "ma": "VP037",
+          "old": 12000,
+          "new": 17000
+        },
+        {
+          "ma": "VP038",
+          "old": 15000,
+          "new": 19500
+        },
+        {
+          "ma": "VP039",
+          "old": 12000,
+          "new": 17000
+        },
+        {
+          "ma": "VP040",
+          "old": 15000,
+          "new": 19500
+        },
+        {
+          "ma": "VP041",
+          "old": 12000,
+          "new": 17000
+        },
+        {
+          "ma": "VP042",
+          "old": 15000,
+          "new": 19500
+        },
+        {
+          "ma": "VP043",
+          "old": 12000,
+          "new": 17000
+        },
+        {
+          "ma": "VP044",
+          "old": 15000,
+          "new": 19500
+        }
+      ],
+      "slugChanges": [
+        {
+          "ma": "VP035",
+          "old": "Băng keo ống nước (B-117)",
+          "new": "Băng keo bóng 48mm (6 cuộn/cây)",
+          "oldSlug": "san-pham/vp035-bang-keo-ong-nuoc-b-117.html",
+          "newSlug": "san-pham/vp035-bang-keo-bong-48mm-6-cuon-cay.html"
+        },
+        {
+          "ma": "VP036",
+          "old": "Băng keo PVC 36mm (8 cuộn/cây)",
+          "new": "Băng keo bóng 36mm (8 cuộn/cây)",
+          "oldSlug": "san-pham/vp036-bang-keo-pvc-36mm-8-cuon-cay.html",
+          "newSlug": "san-pham/vp036-bang-keo-bong-36mm-8-cuon-cay.html"
+        }
+      ],
+      "zeroPriceCount": 45,
       "excludedCount": 54,
       "excluded_nhom": {
         "Không đưa lên web": [
@@ -102,21 +178,10 @@
         ]
       },
       "zeroPriceNew": [],
-      "imageChanges": [
-        {
-          "ma": "VP214",
-          "old": "https://lh3.googleusercontent.com/d/1vJ9reCQ-4Nj4cCKR9YA1t85IOI7Qh6UH",
-          "new": "https://lh3.googleusercontent.com/d/1obw3y59rVdRlHfsZ6EYzAetU9yF54Ahg",
-          "note": "PR #116"
-        },
-        {
-          "ma": "VP215",
-          "old": "https://lh3.googleusercontent.com/d/1obw3y59rVdRlHfsZ6EYzAetU9yF54Ahg",
-          "new": "https://lh3.googleusercontent.com/d/1FGo0x3TljNbjw-SsnH4T0OwJEPJrcjOO"
-        }
-      ],
-      "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư) modified 2026-12-12T02:46:38Z; xlsx cục bộ source_sheet_20261212c.xlsx từ connector Sheets read_range, không đọc/ghi Excel",
-      "pages": "success"
+      "imageChanges": [],
+      "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư + Chính Sách Đối Tác) modified 2026-12-12T04:06:59.062Z; đọc trực tiếp qua connector Sheets → /tmp/phieu-bao-gia.json, sync --from-sheet (không dùng Excel)",
+      "note": "Chạy lại lượt 14:00 sau khi PR #121 bỏ tự kiểm VP035. Slug cũ VP035/VP036 không thêm chuyển hướng (chờ anh Hà quyết).",
+      "pages": "pending"
     },
     "runs": {
       "20261016_1414": {
@@ -1197,16 +1262,92 @@
     "fileBuiltAt": "2026-11-19T07:37:00Z",
     "importPending": true
   },
-  "lastCheckAt": "2026-12-12T02:48:00Z",
-  "lastCheckResult": "12/12 09:51 ICT: web đổi ảnh VP214 (#116) và VP215 (#118), Pages OK (aa9408c1); bridge LIVE đã cập nhật, 684/684 khớp.",
+  "lastCheckAt": "2026-12-12T07:25:00Z",
+  "lastCheckResult": "12/12 14:2x ICT: chạy lại sync từ Sheet trực tiếp, +3 mã, 11 đổi giá, 2 đổi tên; bridge chờ làm mới.",
   "lastSyncResult": {
     "changed": true,
-    "count": 630,
-    "added": [],
+    "count": 633,
+    "with_img": 502,
+    "added": [
+      "VP685",
+      "VP686",
+      "VP687"
+    ],
     "removed": [],
-    "priceChanges": [],
-    "slugChanges": [],
-    "zeroPriceCount": 46,
+    "priceChanges": [
+      {
+        "ma": "VP033",
+        "old": 12000,
+        "new": 17000
+      },
+      {
+        "ma": "VP034",
+        "old": 15000,
+        "new": 19500
+      },
+      {
+        "ma": "VP035",
+        "old": 0,
+        "new": 18000
+      },
+      {
+        "ma": "VP037",
+        "old": 12000,
+        "new": 17000
+      },
+      {
+        "ma": "VP038",
+        "old": 15000,
+        "new": 19500
+      },
+      {
+        "ma": "VP039",
+        "old": 12000,
+        "new": 17000
+      },
+      {
+        "ma": "VP040",
+        "old": 15000,
+        "new": 19500
+      },
+      {
+        "ma": "VP041",
+        "old": 12000,
+        "new": 17000
+      },
+      {
+        "ma": "VP042",
+        "old": 15000,
+        "new": 19500
+      },
+      {
+        "ma": "VP043",
+        "old": 12000,
+        "new": 17000
+      },
+      {
+        "ma": "VP044",
+        "old": 15000,
+        "new": 19500
+      }
+    ],
+    "slugChanges": [
+      {
+        "ma": "VP035",
+        "old": "Băng keo ống nước (B-117)",
+        "new": "Băng keo bóng 48mm (6 cuộn/cây)",
+        "oldSlug": "san-pham/vp035-bang-keo-ong-nuoc-b-117.html",
+        "newSlug": "san-pham/vp035-bang-keo-bong-48mm-6-cuon-cay.html"
+      },
+      {
+        "ma": "VP036",
+        "old": "Băng keo PVC 36mm (8 cuộn/cây)",
+        "new": "Băng keo bóng 36mm (8 cuộn/cây)",
+        "oldSlug": "san-pham/vp036-bang-keo-pvc-36mm-8-cuon-cay.html",
+        "newSlug": "san-pham/vp036-bang-keo-bong-36mm-8-cuon-cay.html"
+      }
+    ],
+    "zeroPriceCount": 45,
     "excludedCount": 54,
     "excluded_nhom": {
       "Không đưa lên web": [
@@ -1267,20 +1408,9 @@
       ]
     },
     "zeroPriceNew": [],
-    "imageChanges": [
-      {
-        "ma": "VP214",
-        "old": "https://lh3.googleusercontent.com/d/1vJ9reCQ-4Nj4cCKR9YA1t85IOI7Qh6UH",
-        "new": "https://lh3.googleusercontent.com/d/1obw3y59rVdRlHfsZ6EYzAetU9yF54Ahg",
-        "note": "PR #116"
-      },
-      {
-        "ma": "VP215",
-        "old": "https://lh3.googleusercontent.com/d/1obw3y59rVdRlHfsZ6EYzAetU9yF54Ahg",
-        "new": "https://lh3.googleusercontent.com/d/1FGo0x3TljNbjw-SsnH4T0OwJEPJrcjOO"
-      }
-    ],
-    "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư) modified 2026-12-12T02:46:38Z; xlsx cục bộ source_sheet_20261212c.xlsx từ connector Sheets read_range, không đọc/ghi Excel",
-    "pages": "success"
+    "imageChanges": [],
+    "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư + Chính Sách Đối Tác) modified 2026-12-12T04:06:59.062Z; đọc trực tiếp qua connector Sheets → /tmp/phieu-bao-gia.json, sync --from-sheet (không dùng Excel)",
+    "note": "Chạy lại lượt 14:00 sau khi PR #121 bỏ tự kiểm VP035. Slug cũ VP035/VP036 không thêm chuyển hướng (chờ anh Hà quyết).",
+    "pages": "pending"
   }
 }
