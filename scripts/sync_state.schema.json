@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "sync_state.schema.json",
   "title": "Trạng thái đồng bộ catalog Vạn Phát",
-  "description": "Một đường: Google Sheet nguồn -> Apps Script dong-bo-2-chieu -> Excel bản sao chỉ đọc -> bot Bán hàng & Web -> data/products.json. Không có GitHub Action đẩy main. Khóa lastSyncResult ở gốc là gương tương thích; bản chuẩn nằm ở web.lastSyncResult. Khóa webSync_* ở gốc, nếu bot còn ghi, vẫn được script đọc.",
+  "description": "Một đường từ 12/12/2026: bot đọc Google Sheet nguồn trực tiếp rồi ghi data/products.json. File Excel bản sao không còn là nguồn web. Không có GitHub Action đẩy main. Khóa lastSyncResult ở gốc là gương tương thích; bản chuẩn nằm ở web.lastSyncResult. Khóa webSync_* ở gốc, nếu bot còn ghi, vẫn được script đọc.",
   "type": "object",
   "additionalProperties": true,
   "required": ["source", "excel", "web", "bridge", "lastCheckAt"],
@@ -44,7 +44,7 @@
     "lastCheckAt": {
       "type": "string",
       "minLength": 20,
-      "description": "ISO 8601, mốc bot kiểm gần nhất. Bot ghi mỗi lượt 8:09 và 14:09 kể cả khi không đổi catalog."
+      "description": "ISO 8601, mốc bot kiểm gần nhất. Bot ghi mỗi lượt 07:30, 14:00 và 21:00 ICT kể cả khi không đổi catalog."
     },
     "lastSyncResult": {
       "type": "object",

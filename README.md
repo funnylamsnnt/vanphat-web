@@ -40,31 +40,31 @@ Catalog trên `san-pham.html` vẫn lọc bằng JavaScript. Google đọc thêm
 
 Slug lấy từ mã (`VP063` → `vp063`) và tên đã bỏ dấu. Thẻ trên trang chủ và catalog trỏ tới các URL này; lightbox và thêm vào giỏ giữ nguyên.
 
-### Chốt an toàn tên file Excel (từ 10/10/2026)
+### Đồng bộ trực tiếp từ Google Sheet (từ 12/12/2026)
 
-Bản Excel là bản sao chỉ đọc. Trước mỗi lượt sync, đọc metadata Drive của file `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR` (connector Drive `get_file_metadata` → `title`) và truyền vào:
+Nguồn web là Sheet `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM`. Bot lấy `values.get` của tab `Danh Mục Vật Tư` và `Chính Sách Đối Tác`, ghi một file JSON, rồi:
 
 ```bash
-python3 scripts/sync_products_from_excel.py /workspace/vanphat-sync/PHIEU_BAO_GIA_VAN_PHAT_2026.xlsx \
-  --drive-title "PHIEU BAO GIA VAN PHAT - 2026.xlsx"
+python3 scripts/sync_products_from_excel.py \
+  --from-sheet /tmp/phieu-bao-gia.json \
+  --sheet-modified 2026-12-12T02:46:38Z
 ```
 
-Nếu tên kết thúc bằng `.tmp` (lỗi lưu Excel/Drive for desktop, như `FB1DA4E5.tmp` ngày 10/10/2026) hoặc khác `PHIEU BAO GIA VAN PHAT - 2026.xlsx` (đã chuẩn hóa hoa/thường, dấu, khoảng trắng, đuôi), script thoát mã **3** trước khi ghi gì: không deploy web, không refresh cầu nối LIVE, báo anh Hà. Logic nằm ở `scripts/source_title_guard.py`.
+Đường này không kiểm tên file Excel. `--sheet-modified` là mốc ISO của Sheet. Script ghi `sourceFileId` và `sheetModifiedTime`. Kết quả catalog giống đường xlsx dựng từ cùng các hàng.
+
+Đường xlsx còn lại chỉ khi có file Excel trong tay. Lúc đó vẫn bắt `--drive-title` và thoát mã 3 nếu tên sai (`scripts/source_title_guard.py`). Web hàng ngày không đi đường đó. File Excel bản sao không còn là nguồn.
 
 ### Đường ống catalog một chiều
 
-Anh Hà chốt 04/12/2026: một đường, không còn GitHub Action đẩy `main`.
+1. Google Sheet `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM` là nguồn duy nhất, tab `Danh Mục Vật Tư`.
+2. Bot đọc Sheet qua connector lúc 07:30, 14:00 và 21:00 (Asia/Bangkok), chạy `--from-sheet`, rồi làm mới cầu nối LIVE. Id cầu nối không ghi vào repo.
+3. Kết quả phát hành là `data/products.json` và các trang sinh tự động, qua pull request. CI xanh thì bot merge. Không có Action nào commit catalog lên `main`. Workflow lịch `sync-catalog` đã gỡ.
 
-1. Google Sheet `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM` là nguồn từ 18/10/2026, sheet `Danh Mục Vật Tư`.
-2. Apps Script `apps-script/dong-bo-2-chieu` (project **VanPhat Dong Bo 2 Chieu**) ghi bản sao Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR`. Excel là bản chỉ đọc đối với bot. Không có chỗ nào khác được ghi file này.
-3. Bot Bán hàng & Web chạy `scripts/sync_products_from_excel.py` trên bản Excel đó, rồi làm mới cầu nối LIVE. Id cầu nối không ghi vào repo.
-4. Kết quả phát hành là `data/products.json` và các trang sinh tự động, qua pull request. Không có Action nào commit catalog lên `main`.
-
-Bot ghi `lastCheckAt` (ISO) trong `scripts/sync_state.json` mỗi lượt 8:09 và 14:09, kể cả khi không đổi mã hay giá, và đưa mốc đó lên `main`. `scripts/check_catalog_freshness.py` đọc mốc này, in `OK` hoặc `STALE > 24h`, luôn thoát 0. Workflow `catalog-freshness` chạy mỗi ngày, mở hoặc cập nhật một issue nhãn `catalog-stale` khi cũ và đóng issue đó khi tươi. Workflow không cần secret.
+Bot ghi `lastCheckAt` (ISO) trong `scripts/sync_state.json` mỗi lượt, kể cả khi không đổi mã hay giá, và đưa mốc đó lên `main`. `scripts/check_catalog_freshness.py` đọc mốc này, in `OK` hoặc `STALE > 24h`, luôn thoát 0. Workflow `catalog-freshness` chạy mỗi ngày, mở hoặc cập nhật một issue nhãn `catalog-stale` khi cũ và đóng issue đó khi tươi. Workflow không cần secret.
 
 Khi guard Apps Script chặn xuất hoặc một lượt lỗi, script ghi một dòng `MỚI` vào tab `SYNC_CanhBao` trên sổ `VanPhat SYNC Nhat Ky`. Bot đọc dòng `MỚI`, báo trong chat, rồi đổi trạng thái thành `ĐÃ BÁO`. Không gửi email.
 
-Sau khi Excel cập nhật `data/products.json`, `scripts/sync_products_from_excel.py` tự gọi generator. Nếu chỉ sửa JSON:
+Sau khi Sheet cập nhật `data/products.json`, `scripts/sync_products_from_excel.py` tự gọi generator. Nếu chỉ sửa JSON:
 
 ```bash
 python3 scripts/generate_catalog_pages.py

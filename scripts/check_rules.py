@@ -622,6 +622,7 @@ def check_catalog_sync(errors: list[str]) -> None:
     if not (ROOT / "scripts" / "source_title_guard.py").is_file():
         errors.append("thiếu scripts/source_title_guard.py")
     check_py_script(errors, "test_sync_state.py", "test state catalog")
+    check_py_script(errors, "test_sync_from_sheet.py", "test sync từ Sheet")
     check_py_script(errors, "test_catalog_freshness.py", "test độ tươi catalog")
     check_py_script(errors, "test_group_page_budget.py", "test trang nhóm")
     check_apps_script_sync(errors)
