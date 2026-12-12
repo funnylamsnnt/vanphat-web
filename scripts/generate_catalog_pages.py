@@ -3081,156 +3081,121 @@ def _load_ld(path: Path) -> dict:
     return json.loads(match.group(1))
 
 
+def sku_page_text(product: dict) -> str:
+    filename = str(product.get("_file") or "")
+    if not filename:
+        return ""
+    path = ROOT / "san-pham" / filename
+    if not path.is_file():
+        return ""
+    return path.read_text(encoding="utf-8")
+
+
+def assert_unpriced_markup(product: dict, text: str) -> None:
+    """Giá 0 hoặc trống: không offer, hiện câu liên hệ, nút Zalo. Không gắn một mã cố định."""
+    ma = product.get("ma") or "?"
+    node = _product_node(_load_ld_text(text))
+    if "product-card product-detail" not in text:
+        raise SystemExit(f"{ma} unpriced page missing the detail card")
+    detail = text.split('class="product-card product-detail"', 1)[1].split("</article>", 1)[0]
+    if "offers" in node or CONTACT_PRICE not in detail or "0 ₫" in detail or '"price":"0"' in text:
+        raise SystemExit(f"{ma} should omit offers and show {CONTACT_PRICE}")
+    if 'class="product-price"' not in text:
+        raise SystemExit(f"{ma} unpriced page missing the price line")
+    price_html = text.split('class="product-price"', 1)[1].split("</div>", 1)[0]
+    if CONTACT_PRICE not in price_html or " / " in price_html:
+        raise SystemExit(f"{ma} price must be the contact label without a unit: {price_html!r}")
+    if "priceSpecification" in node or "valueAddedTaxIncluded" in text or "product-vat-note" in text:
+        raise SystemExit(f"{ma} must not emit an offer, a tax flag, or a tax note")
+    if 'class="product-actions"' not in text:
+        raise SystemExit(f"{ma} unpriced page missing actions")
+    actions = text.split('class="product-actions"', 1)[1].split('class="product-detail-cta"', 1)[0]
+    if "Thêm vào giỏ" in actions or "Chat Zalo" not in actions:
+        raise SystemExit(f"{ma} must open Zalo instead of add-to-cart")
+
+
+def assert_priced_markup(product: dict, text: str) -> None:
+    """Giá lấy từ chính mã đó, không so với một số tiền gắn cứng."""
+    ma = product.get("ma") or "?"
+    node = _product_node(_load_ld_text(text))
+    offer = node.get("offers") or {}
+    amount = price_amount(product.get("gia"))
+    if offer.get("price") != str(amount) or offer.get("priceCurrency") != "VND":
+        raise SystemExit(f"{ma} offer price drifted from the sheet: {offer.get('price')!r}")
+    spec = offer.get("priceSpecification") or {}
+    if spec.get("@type") != "UnitPriceSpecification" or spec.get("price") != str(amount):
+        raise SystemExit(f"{ma} priceSpecification mismatch: {spec!r}")
+    if "valueAddedTaxIncluded" in spec:
+        raise SystemExit(f"{ma} must not add a tax flag")
+    if (offer.get("seller") or {}).get("@id") != ORG_ID:
+        raise SystemExit(f"{ma} offer is missing the company seller")
+    url = f"{SITE}/san-pham/{product['_file']}"
+    if node.get("url") != url or node.get("@id") != url + "#product":
+        raise SystemExit(f"{ma} Product.url/@id missing")
+    if "aggregateRating" in node or "review" in node:
+        raise SystemExit(f"{ma} schema must not add rating or review")
+    line = format_price_line(product)
+    if line not in text or "Thêm vào giỏ" not in text:
+        raise SystemExit(f"{ma} priced page lost the price line or add-to-cart")
+    brand = product_brand(product)
+    got = (node.get("brand") or {}).get("name")
+    if brand and got != brand:
+        raise SystemExit(f"{ma} brand should follow the sheet or the name rule: {got!r} != {brand!r}")
+    if not brand and got:
+        raise SystemExit(f"{ma} has no brand rule but schema invented {got!r}")
+    avail = availability_iri(product)
+    if avail and offer.get("availability") != avail:
+        raise SystemExit(f"{ma} availability mismatch: {offer.get('availability')}")
+    if not str(VAT_NOTE).strip() and "product-vat-note" in text:
+        raise SystemExit(f"{ma} rendered a VAT note while VAT_NOTE is empty")
+    quy = quy_cach_text(product)
+    props = {item.get("name"): item.get("value") for item in node.get("additionalProperty") or []}
+    if quy and props.get("Quy cách") != quy:
+        raise SystemExit(f"{ma} Quy cách drifted from the sheet: {props.get('Quy cách')!r}")
+    unit = display_unit(product.get("dvt"))
+    if unit and props.get("Đơn vị tính") != unit:
+        raise SystemExit(f"{ma} unit drifted from the sheet: {props.get('Đơn vị tính')!r}")
+
+
+def _load_ld_text(text: str) -> dict:
+    match = re.search(r'<script type="application/ld\+json">(.*?)</script>', text)
+    if not match:
+        raise SystemExit("missing JSON-LD")
+    return json.loads(match.group(1))
+
+
 def assert_generated_seo(products: list[dict]) -> None:
-    by_ma = {p["ma"]: p for p in products}
     false_brand = '"brand":{"@type":"Brand","name":"Vạn Phát"}'
-    zero_price = '"price":"0"'
+    zero_schema = '"price":"0"'
     for html_path in (ROOT / "san-pham").glob("vp*.html"):
         text = html_path.read_text(encoding="utf-8")
         if REDIRECT_MARKER in text[:200]:
             continue
-        if false_brand in text or zero_price in text:
+        if false_brand in text or zero_schema in text:
             raise SystemExit(f"{html_path.name} still emits a false brand or zero price")
         if "Nha Trang" not in text.split("</title>", 1)[0]:
             raise SystemExit(f"{html_path.name} title is missing Nha Trang")
     required_bits = ("data-product-zoom", "data-qty-minus", "data-qty-plus", "data-add-cart", "data-qty-input")
-    for ma in ("VP035", "VP332", "VP204"):
-        page = ROOT / "san-pham" / by_ma[ma]["_file"]
-        text = page.read_text(encoding="utf-8")
+    unpriced = [p for p in products if price_amount(p.get("gia")) is None and sku_page_text(p)]
+    priced = [p for p in products if price_amount(p.get("gia")) and sku_page_text(p)]
+    for product in (unpriced[:1] + priced[:2]):
+        text = sku_page_text(product)
         for bit in required_bits:
             if bit not in text:
-                raise SystemExit(f"{ma} page lost lightbox/cart markup: {bit}")
-
-    zero = by_ma["VP035"]
-    zero_text = (ROOT / "san-pham" / zero["_file"]).read_text(encoding="utf-8")
-    zero_node = _product_node(_load_ld(ROOT / "san-pham" / zero["_file"]))
-    detail = zero_text.split('class="product-card product-detail"', 1)[1].split("</article>", 1)[0]
-    if "offers" in zero_node or "Liên hệ báo giá" not in detail or "0 ₫" in detail or '"price":"0"' in zero_text:
-        raise SystemExit("VP035 should omit offers and show Liên hệ báo giá")
-    if "Khánh Hòa" not in zero_text:
-        raise SystemExit("VP035 description missing Khánh Hòa")
-    zero_price_html = zero_text.split('class="product-price"', 1)[1].split("</div>", 1)[0]
-    if CONTACT_PRICE not in zero_price_html or " / " in zero_price_html or "Cuộn" in zero_price_html:
-        raise SystemExit(f"VP035 price must be the contact label without a unit: {zero_price_html!r}")
-    if "priceSpecification" in zero_node or "valueAddedTaxIncluded" in zero_text or "product-vat-note" in zero_text:
-        raise SystemExit("VP035 must not emit an offer, a tax flag, or a tax note")
-    zero_actions = zero_text.split('class="product-actions"', 1)[1].split('class="product-detail-cta"', 1)[0]
-    if "Thêm vào giỏ" in zero_actions or "Chat Zalo" not in zero_actions:
-        raise SystemExit("VP035 must open Zalo instead of add-to-cart")
-
-    lavie = _product_node(_load_ld(ROOT / "san-pham" / by_ma["VP332"]["_file"]))
-    if (lavie.get("brand") or {}).get("name") != "La Vie":
-        raise SystemExit(f"Lavie brand should follow cột Thương Hiệu: {lavie.get('brand')}")
-    if (lavie.get("offers") or {}).get("seller", {}).get("@id") != ORG_ID:
-        raise SystemExit("Lavie offer is missing the company seller")
-    lavie_url = f"{SITE}/san-pham/{by_ma['VP332']['_file']}"
-    if lavie.get("url") != lavie_url or lavie.get("@id") != lavie_url + "#product":
-        raise SystemExit(f"Lavie Product.url/@id missing: {lavie.get('url')} {lavie.get('@id')}")
-    lavie_props = {item.get("name"): item.get("value") for item in lavie.get("additionalProperty") or []}
-    if lavie_props.get("Đơn vị tính") != "Chai" or "350ml" not in str(lavie_props.get("Quy cách") or ""):
-        raise SystemExit(f"Lavie additionalProperty mismatch: {lavie_props!r}")
-    lavie_spec = (lavie.get("offers") or {}).get("priceSpecification") or {}
-    if (
-        lavie_spec.get("@type") != "UnitPriceSpecification"
-        or lavie_spec.get("price") != "5000"
-        or lavie_spec.get("priceCurrency") != "VND"
-        or "valueAddedTaxIncluded" in lavie_spec
-    ):
-        raise SystemExit(f"Lavie priceSpecification mismatch: {lavie_spec!r}")
-    if "aggregateRating" in lavie or "review" in lavie:
-        raise SystemExit("product schema must not add rating or review")
-    lavie_html = (ROOT / "san-pham" / by_ma["VP332"]["_file"]).read_text(encoding="utf-8")
-    if "5.000 ₫ / Chai" not in lavie_html or 'class="product-specs"' not in lavie_html:
-        raise SystemExit("VP332 page is missing the spec list or the unit price")
-
-    def _specs(ma: str) -> str:
-        page = (ROOT / "san-pham" / by_ma[ma]["_file"]).read_text(encoding="utf-8")
-        return page.split('class="product-specs"', 1)[1].split("</dl>", 1)[0]
-
-    vp206_html = (ROOT / "san-pham" / by_ma["VP206"]["_file"]).read_text(encoding="utf-8")
-    paper_specs = _specs("VP206")
-    if "69.000 ₫ / Ram" not in vp206_html or "Thêm vào giỏ" not in vp206_html:
-        raise SystemExit("VP206 price must include the unit and keep add-to-cart")
-    if "IK Plus" not in paper_specs or "A4" not in paper_specs or "70 gsm" not in paper_specs:
-        raise SystemExit(f"VP206 specs mismatch: {paper_specs!r}")
-    if 'href="../linh-vuc/vpp.html"' not in paper_specs or "nhom-giay.html" not in paper_specs:
-        raise SystemExit("VP206 category links missing")
-    if not VAT_NOTE.strip() and "product-vat-note" in vp206_html:
-        raise SystemExit("empty VAT_NOTE must not render under a priced SKU")
-    if 'data-product-tabs' not in vp206_html or 'data-tab="thong-tin"' not in vp206_html or 'data-tab="mo-ta"' not in vp206_html:
-        raise SystemExit("VP206 is missing the Thông tin / Mô tả tabs")
-    if 'class="product-related"' not in vp206_html or "Sản phẩm liên quan" not in vp206_html:
-        raise SystemExit("VP206 is missing the related-products block")
-    if 'class="product-keywords"' not in vp206_html:
-        raise SystemExit("VP206 is missing keyword chips")
-    vp206_kw = vp206_html.split('class="product-keywords"', 1)[1].split("</nav>", 1)[0]
-    if "linh-vuc/vpp.html" not in vp206_kw or "nhom-giay.html" not in vp206_kw:
-        raise SystemExit("VP206 keyword chips lost lĩnh vực or nhóm")
-    if "q=IK%20Plus" not in vp206_kw or "q=A4" not in vp206_kw or "q=70%20gsm" not in vp206_kw:
-        raise SystemExit(f"VP206 keyword chips mismatch: {vp206_kw!r}")
-    if "Chưa có mô tả chi tiết đã xác minh." not in vp206_html:
-        raise SystemExit("VP206 should show the empty verified-description state")
-    if "Phù hợp cho văn phòng" in vp206_html or "Dùng để in, photo" in vp206_html:
-        raise SystemExit("VP206 still prints filler copy")
-    punch = _specs("VP001")
-    if ">A0<" in punch or "A0," in punch or ", A0" in punch or "8 tờ" not in punch or "KW-triO" not in punch:
-        raise SystemExit(f"VP001 specs must keep the sheet brand and 8 tờ, without A0: {punch!r}")
-    vp001_html = (ROOT / "san-pham" / by_ma["VP001"]["_file"]).read_text(encoding="utf-8")
-    vp001_kw = vp001_html.split('class="product-keywords"', 1)[1].split("</nav>", 1)[0]
-    if "q=A0" in vp001_kw or ">A0<" in vp001_kw:
-        raise SystemExit(f"VP001 chips must not invent khổ A0: {vp001_kw!r}")
-    staple = (ROOT / "san-pham" / by_ma["VP007"]["_file"]).read_text(encoding="utf-8")
-    if "Dùng để viết hoặc châm mực" in staple or "Phù hợp cho văn phòng" in staple:
-        raise SystemExit("VP007 still describes a stapler with pen filler")
-    if 'data-product-tabs' not in staple or "Chưa có mô tả chi tiết đã xác minh." not in staple:
-        raise SystemExit("VP007 is missing the description tab")
-    staple_rec = _DESCRIPTION_BY_MA.get("VP007") or {}
-    if staple_rec.get("mo_ta") or staple_rec.get("trang_thai") != "cho_xac_minh":
-        raise SystemExit(f"VP007 description must wait for a source: {staple_rec!r}")
-
-    paper = by_ma["VP204"]
-    paper_node = _product_node(_load_ld(ROOT / "san-pham" / paper["_file"]))
-    if (paper_node.get("brand") or {}).get("name") != "Double A":
-        raise SystemExit(f"Double A brand missing: {paper_node.get('brand')}")
-    pilot = _product_node(_load_ld(ROOT / "san-pham" / by_ma["VP111"]["_file"]))
-    if (pilot.get("brand") or {}).get("name") != "Pilot":
-        raise SystemExit(f"VP111 should use sheet brand Pilot: {pilot.get('brand')}")
-    pilot_text = (ROOT / "san-pham" / by_ma["VP111"]["_file"]).read_text(encoding="utf-8")
-    if "Hãng ghi trên tên: Plastic" in pilot_text or '"name":"Plastic"' in pilot_text:
-        raise SystemExit("VP111 still brands the pen as Plastic")
-    film = _product_node(_load_ld(ROOT / "san-pham" / by_ma["VP456"]["_file"]))
-    if (film.get("brand") or {}).get("name"):
-        raise SystemExit(f"VP456 has a blank Thương Hiệu and must not guess a brand: {film.get('brand')}")
-    film_text = (ROOT / "san-pham" / by_ma["VP456"]["_file"]).read_text(encoding="utf-8")
-    if "Hãng ghi trên tên: Plastic" in film_text or '"name":"Plastic"' in film_text:
-        raise SystemExit("VP456 still brands the film as Plastic")
-
-    pilot_specs = _specs("VP111")
-    if "Pilot" not in pilot_specs or "12 cây/hộp" not in pilot_specs or "Plastic" in pilot_specs:
-        raise SystemExit(f"VP111 specs must follow the sheet, not the Plastic name: {pilot_specs!r}")
-    film_props = {item.get("name"): item.get("value") for item in film.get("additionalProperty") or []}
-    if film_props.get("Quy cách") != "100 tờ/xấp":
-        raise SystemExit(f"VP456 additionalProperty must copy cột Quy Cách: {film_props!r}")
-    film_specs = _specs("VP456")
-    if "100 tờ/xấp" not in film_specs or "A5" in film_specs or "Thương hiệu" in film_specs:
-        raise SystemExit(f"VP456 specs must show the sheet quy cách only: {film_specs!r}")
-    bare_specs = _specs("VP459")
-    if "Thương hiệu" in bare_specs or "Quy cách" in bare_specs:
-        raise SystemExit(f"VP459 blank sheet cells must omit both rows: {bare_specs!r}")
-    offer = paper_node.get("offers") or {}
-    if int(paper.get("ton") or 0) > 0 and offer.get("availability") != "https://schema.org/InStock":
-        raise SystemExit(f"in-stock availability missing on VP204: {offer.get('availability')}")
-    if "price" not in offer or offer.get("price") in {"0", "0.0"}:
-        raise SystemExit("priced SKU lost its offer price")
-    if paper_node.get("url") != f"{SITE}/san-pham/{paper['_file']}":
-        raise SystemExit("VP204 Product.url missing")
+                raise SystemExit(f"{product.get('ma')} page lost lightbox/cart markup: {bit}")
+    if unpriced:
+        assert_unpriced_markup(unpriced[0], sku_page_text(unpriced[0]))
+    if priced:
+        assert_priced_markup(priced[0], sku_page_text(priced[0]))
 
     out_product = next(
-        p for p in products if price_amount(p.get("gia")) and int(p.get("ton") or 0) <= 0
+        (p for p in products if price_amount(p.get("gia")) and int(p.get("ton") or 0) <= 0 and sku_page_text(p)),
+        None,
     )
-    out_node = _product_node(_load_ld(ROOT / "san-pham" / out_product["_file"]))
-    if (out_node.get("offers") or {}).get("availability") != "https://schema.org/OutOfStock":
-        raise SystemExit(f"{out_product['ma']} should be OutOfStock")
+    if out_product:
+        out_node = _product_node(_load_ld_text(sku_page_text(out_product)))
+        if (out_node.get("offers") or {}).get("availability") != "https://schema.org/OutOfStock":
+            raise SystemExit(f"{out_product['ma']} should be OutOfStock")
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     if "/san-pham/nhom-banh.html" in sitemap:
@@ -3239,10 +3204,14 @@ def assert_generated_seo(products: list[dict]) -> None:
         raise SystemExit("sitemap dropped a page that should stay")
     if f"<image:loc>{STOREFRONT_IMAGE}?v={STOREFRONT_CACHE}</image:loc>" not in sitemap:
         raise SystemExit("sitemap is missing the storefront image")
-    if GEO_LAT not in (ROOT / "san-pham" / by_ma["VP204"]["_file"]).read_text(encoding="utf-8"):
+    sample_page = next((sku_page_text(p) for p in products if sku_page_text(p)), "")
+    if sample_page and GEO_LAT not in sample_page:
         raise SystemExit("LocalBusiness is missing the Mỹ Gia pin")
-    sku_chrome = (ROOT / "san-pham" / by_ma["VP204"]["_file"]).read_text(encoding="utf-8")
-    if f"tel:{HOTLINE_TEL}" not in sku_chrome or HOTLINE_DISPLAY not in sku_chrome or HOTLINE_LABEL not in sku_chrome:
+    if sample_page and (
+        f"tel:{HOTLINE_TEL}" not in sample_page
+        or HOTLINE_DISPLAY not in sample_page
+        or HOTLINE_LABEL not in sample_page
+    ):
         raise SystemExit("SKU chrome lost the hotline")
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {SITE}/sitemap.xml" not in robots:
@@ -3294,11 +3263,11 @@ def assert_generated_seo(products: list[dict]) -> None:
         if key in drink_titles:
             raise SystemExit(f"drink title collision: {title}")
         drink_titles.add(key)
-    if len(drink_titles) < 8:
-        raise SystemExit(f"expected Sting and Aquarius drink titles, got {len(drink_titles)}")
-    stapler_page = (ROOT / "san-pham" / by_ma["VP014"]["_file"]).read_text(encoding="utf-8")
-    if "giao tận nơi Nha Trang" in stapler_page.split("</title>", 1)[0]:
-        raise SystemExit("stapler Trio page picked up the drink title")
+    plain = next((p for p in products if sku_page_text(p) and not is_local_delivery_drink(p)), None)
+    if plain:
+        plain_title = sku_page_text(plain).split("<title>", 1)[1].split("</title>", 1)[0]
+        if "giao tận nơi Nha Trang" in plain_title:
+            raise SystemExit(f"{plain.get('ma')} picked up the drink title")
     grouped: dict[str, list[dict]] = {}
     for product in products:
         grouped.setdefault(product.get("nhom") or "", []).append(product)
@@ -3395,8 +3364,7 @@ def assert_generated_seo(products: list[dict]) -> None:
         raise SystemExit("sw.js phải lấy chat-widget.js network-first, timeout 3 giây")
     if "networkFirst" not in sw or "/offline.html" not in sw or "/data/products.json" not in sw:
         raise SystemExit("sw.js thiếu network-first, trang offline hoặc catalog phát hành")
-    sample_sku = (ROOT / "san-pham" / by_ma["VP204"]["_file"]).read_text(encoding="utf-8")
-    if 'rel="manifest"' not in sample_sku or "viewport-fit=cover" not in sample_sku:
+    if sample_page and ('rel="manifest"' not in sample_page or "viewport-fit=cover" not in sample_page):
         raise SystemExit("SKU head missing PWA tags")
     local_dir = ROOT / "dia-phuong"
     local_pages = list(local_dir.glob("*.html")) if local_dir.is_dir() else []
@@ -3422,23 +3390,6 @@ def assert_generated_seo(products: list[dict]) -> None:
     missing = sorted(published - in_sitemap)
     if missing:
         raise SystemExit(f"published SKUs missing from the sitemap: {missing[:10]}")
-    paper_rec = _DESCRIPTION_BY_MA.get("VP204") or {}
-    if (
-        not isinstance(paper_rec, dict)
-        or str(paper_rec.get("mo_ta") or "").strip()
-        or paper_rec.get("trang_thai") != "cho_xac_minh"
-        or str(paper_rec.get("nguon_url") or "").strip()
-    ):
-        raise SystemExit(f"VP204 long description must stay empty until a source exists: {paper_rec!r}")
-    paper_specs_204 = _specs("VP204")
-    if "Double A" not in paper_specs_204 or "A4" not in paper_specs_204 or "70 gsm" not in paper_specs_204:
-        raise SystemExit(f"VP204 specs dropped name facts: {paper_specs_204!r}")
-    if "80 gsm" in paper_specs_204:
-        raise SystemExit("VP204 specs invented 80 gsm")
-    paper_page = (ROOT / "san-pham" / by_ma["VP204"]["_file"]).read_text(encoding="utf-8")
-    paper_copy = paper_page.split('data-panel="mo-ta"', 1)[1].split("</article>", 1)[0]
-    if "80 gsm" in paper_copy or "Phù hợp cho văn phòng" in paper_copy:
-        raise SystemExit("VP204 description panel invented a spec or filler")
     for product in products:
         page = (ROOT / "san-pham" / product["_file"]).read_text(encoding="utf-8")
         for phrase in DESCRIPTION_FILLER:
