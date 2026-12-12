@@ -103,8 +103,7 @@
       },
       "zeroPriceNew": [],
       "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư) modified 2026-12-12T02:24:37Z; xlsx cục bộ source_sheet_20261212.xlsx từ connector Sheets read_range (cột A-F,K,S,T + tab Chính Sách Đối Tác), không đọc/ghi Excel",
-      "pages": "pending",
-      "bridgeImportPending": true
+      "pages": "success"
     },
     "runs": {
       "20261016_1414": {
@@ -1165,31 +1164,28 @@
     }
   },
   "bridge": {
-    "lastRefreshAt": "2026-11-15 08:44 ICT",
-    "sourceModifiedTime": "2026-11-12T16:35:36Z",
+    "lastRefreshAt": "2026-12-12 09:40 ICT",
+    "sourceModifiedTime": "2026-12-12T02:24:37Z",
     "bridgeLiveModifiedTime": "2026-11-15T01:44:43Z",
-    "rows_verified": "626 rows (625 SKU), B626=VP625",
+    "rows_verified": "685 rows (684 SKU), B685=VP684; 0 lệch tên/giá so với Sheet",
     "uploadFile": "/workspace/vanphat-sync/_UPLOAD_BRIDGE.xlsx",
-    "lastVerifiedAt": "2026-11-15 08:44 ICT",
+    "lastVerifiedAt": "2026-12-12 09:40 ICT",
     "note": "Ghi bằng Google Sheets connector (user-Google-sheets, parseInput/USER_ENTERED), không dùng trình duyệt Import→Replace. Tab Danh Mục Vật Tư A1:F626; không tạo tab/bản sao Drive. Đối chiếu _Live_DanhMuc IMPORTRANGE: VP270=16200, VP606 giá trống, có VP610–VP625. Không mã nào bị giữ giá cũ (file không đè giá thật bằng 0/trống).",
     "refresh": {
       "status": "done",
-      "at": "2026-11-22T14:55:00+07:00",
-      "rows": 632,
-      "skus": 631,
-      "lastMa": "VP644",
-      "verified": "A629:F632 = VP641,VP642,VP643,VP644; không đụng tab Chính Sách Đối Tác",
-      "method": "Google Sheets connector write_range parseInput=true (chỉ 4 dòng cuối)",
-      "added": 1,
-      "removed": 1,
-      "priceChanges": 0
+      "at": "2026-12-12T09:40:00+07:00",
+      "rows": 685,
+      "skus": 684,
+      "lastMa": "VP684",
+      "verified": "Đọc lại toàn bộ A1:F685: 684/684 mã khớp tên và giá với Sheet; không đụng tab Chính Sách Đối Tác",
+      "method": "Google Sheets connector write_range: thêm VP675–VP684 (A676:F685), cập nhật VP179/VP181 (tên), VP204/212/213/214/215 (giá, ảnh)"
     },
     "lastRefreshAtIso": "2026-12-01T07:35:00Z",
     "fileBuiltAt": "2026-11-19T07:37:00Z",
     "importPending": true
   },
   "lastCheckAt": "2026-12-12T02:29:00Z",
-  "lastCheckResult": "12/12 09:29 ICT: sync web +5 mã (VP680-684), 5 đổi giá; bridge LIVE chờ làm mới.",
+  "lastCheckResult": "12/12 09:40 ICT: web +VP680-684, 5 đổi giá, Pages OK (cc2ff589); bridge LIVE đã làm mới, 684/684 khớp.",
   "lastSyncResult": {
     "changed": false,
     "count": 630,
@@ -1259,7 +1255,6 @@
     },
     "zeroPriceNew": [],
     "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư) modified 2026-12-12T02:24:37Z; xlsx cục bộ source_sheet_20261212.xlsx từ connector Sheets read_range (cột A-F,K,S,T + tab Chính Sách Đối Tác), không đọc/ghi Excel",
-    "pages": "pending",
-    "bridgeImportPending": true
+    "pages": "success"
   }
 }
