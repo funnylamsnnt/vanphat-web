@@ -2641,7 +2641,7 @@
       "ma": "VP033",
       "ten": "Băng Keo màu Simili 3.6F (35mm - 8 cuộn/cây)",
       "dvt": "Cuộn",
-      "gia": 12000,
+      "gia": 17000,
       "anh": "https://lh3.googleusercontent.com/d/1YqzD-E3sq6-OhatElnlHCqKUq5M1yker",
       "ton": 99,
       "quyCach": "8 cuộn/cây"
@@ -2654,7 +2654,7 @@
       "ma": "VP034",
       "ten": "Băng Keo màu Simili 4.8F (6 cuộn/cây)",
       "dvt": "Cuộn",
-      "gia": 15000,
+      "gia": 19500,
       "anh": "https://lh3.googleusercontent.com/d/1YqzD-E3sq6-OhatElnlHCqKUq5M1yker",
       "ton": 72,
       "quyCach": "6 cuộn/cây"
@@ -2665,9 +2665,9 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP035",
-      "ten": "Băng keo ống nước (B-117)",
+      "ten": "Băng keo bóng 48mm (6 cuộn/cây)",
       "dvt": "Cuộn",
-      "gia": 0,
+      "gia": 18000,
       "anh": "https://lh3.googleusercontent.com/d/1iJr9YesWsAxZvLcX0Yl1KYaHam2V2adM",
       "ton": 0
     },
@@ -2677,11 +2677,11 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP036",
-      "ten": "Băng keo PVC 36mm (8 cuộn/cây)",
+      "ten": "Băng keo bóng 36mm (8 cuộn/cây)",
       "dvt": "Cuộn",
       "gia": 15000,
       "anh": "https://lh3.googleusercontent.com/d/1ePGemScJvBcWYEivvC78iWebfPfhav2w",
-      "ton": 13,
+      "ton": 0,
       "quyCach": "8 cuộn/cây"
     },
     {
@@ -2690,9 +2690,9 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP037",
-      "ten": "Băng keo si đỏ 36mm",
+      "ten": "Băng keo Si đỏ 36mm",
       "dvt": "Cuộn",
-      "gia": 12000,
+      "gia": 17000,
       "anh": "https://lh3.googleusercontent.com/d/1SCukmwHv2aBuBQK7bbwWme3nyVWh5nz8",
       "ton": 0
     },
@@ -2702,9 +2702,9 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP038",
-      "ten": "Băng keo si đỏ 48mm",
+      "ten": "Băng keo Si đỏ 48mm",
       "dvt": "Cuộn",
-      "gia": 15000,
+      "gia": 19500,
       "anh": "https://lh3.googleusercontent.com/d/1oMIHHTKOcuuVboxNxbM_Bs9IIfV_PtRB",
       "ton": 0
     },
@@ -2714,9 +2714,9 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP039",
-      "ten": "Băng keo si vàng 36mm",
+      "ten": "Băng keo Si vàng 36mm",
       "dvt": "Cuộn",
-      "gia": 12000,
+      "gia": 17000,
       "anh": "https://lh3.googleusercontent.com/d/1ro23cBZYOxYHE2BCLW2FjwdbdSW32s1p",
       "ton": 0
     },
@@ -2726,9 +2726,9 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP040",
-      "ten": "Băng keo si vàng 48mm",
+      "ten": "Băng keo Si vàng 48mm",
       "dvt": "Cuộn",
-      "gia": 15000,
+      "gia": 19500,
       "anh": "https://lh3.googleusercontent.com/d/1h6TVxRd36winn9lucjIJT19FP8tmfc4r",
       "ton": 0
     },
@@ -2738,9 +2738,9 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP041",
-      "ten": "Băng keo si xanh dương 36mm",
+      "ten": "Băng keo Si xanh dương 36mm",
       "dvt": "Cuộn",
-      "gia": 12000,
+      "gia": 17000,
       "anh": "https://lh3.googleusercontent.com/d/1Lms6i7iN-3aL274pUcvjuDB85vwX1MnG",
       "ton": 8
     },
@@ -2750,9 +2750,9 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP042",
-      "ten": "Băng keo si xanh dương 48mm",
+      "ten": "Băng keo Si xanh dương 48mm",
       "dvt": "Cuộn",
-      "gia": 15000,
+      "gia": 19500,
       "anh": "https://lh3.googleusercontent.com/d/1wjP3jg81_bEyJeLtQwWxZD-5gqur6MLF",
       "ton": 0
     },
@@ -2762,9 +2762,9 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP043",
-      "ten": "Băng keo si xanh lá 36mm",
+      "ten": "Băng keo Si xanh lá 36mm",
       "dvt": "Cuộn",
-      "gia": 12000,
+      "gia": 17000,
       "anh": "https://lh3.googleusercontent.com/d/1i4tjRiZCHJG-IMN1CHZIuk-sNAjfPiea",
       "ton": 0
     },
@@ -2774,9 +2774,9 @@
       "linhVucId": "vpp",
       "linhVucTen": "Văn phòng phẩm",
       "ma": "VP044",
-      "ten": "Băng keo si xanh lá 48mm",
+      "ten": "Băng keo Si xanh lá 48mm",
       "dvt": "Cuộn",
-      "gia": 15000,
+      "gia": 19500,
       "anh": "https://lh3.googleusercontent.com/d/15eLLSGxgUpQlPhyq02E9SDE806Bz_gRU",
       "ton": 0
     },
@@ -8018,8 +8018,44 @@
       "gia": 11000,
       "anh": "https://lh3.googleusercontent.com/d/1fXCH7bKqAMZJb6IswnrfhMSszHthPYD9",
       "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP685",
+      "ten": "Thau nhựa",
+      "dvt": "Cái",
+      "gia": 26000,
+      "anh": "https://lh3.googleusercontent.com/d/1EoBev6a9hdGH89BNMW1SIpBqU4-ETRm-",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP686",
+      "ten": "Rổ nhựa chữ nhật",
+      "dvt": "Cái",
+      "gia": 19000,
+      "anh": "https://lh3.googleusercontent.com/d/11UQg8SZpY8BR7cGVHDgZv2PCfAwLrcrY",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP687",
+      "ten": "Xô nhựa 20 lít (không nắp)",
+      "dvt": "Cái",
+      "gia": 76000,
+      "anh": "https://lh3.googleusercontent.com/d/1HcEbal7S-6adnvqE9Z4p5HwgUljzmTAO",
+      "ton": 0
     }
   ],
   "hotline": "0398 269 399",
-  "syncedFrom": "source_sheet_20261212c.xlsx"
+  "syncedFrom": "google-sheet:1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM"
 }
