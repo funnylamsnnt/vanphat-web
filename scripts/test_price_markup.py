@@ -50,6 +50,7 @@ class PriceMarkupTests(unittest.TestCase):
     def test_zero_price_omits_offer_and_uses_contact_label(self):
         product, html = page(0)
         assert_unpriced_markup(product, html)
+        self.assertIn("Khánh Hòa", html)
 
     def test_blank_price_matches_zero(self):
         product, html = page("")
