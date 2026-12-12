@@ -8,7 +8,7 @@
     "since": "2026-10-18",
     "role": "Nguồn từ 18/10/2026. Apps Script dong-bo-2-chieu là chỗ duy nhất ghi bản Excel.",
     "modifiedTime": "2026-11-19T07:28:04.448Z",
-    "sheetModifiedTime": "2026-12-12T02:24:37Z",
+    "sheetModifiedTime": "2026-12-12T02:41:59Z",
     "lastSource": {
       "type": "google_sheet",
       "fileId": "1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM",
@@ -32,10 +32,10 @@
   },
   "web": {
     "repo": "funnylamsnnt/vanphat-web",
-    "lastSyncAt": "2026-12-12T02:29:00Z",
-    "lastSyncNote": "12/12 09:29 ICT: +VP680-VP684; đổi giá VP204/VP212/VP213/VP214/VP215; đổi tên/slug VP213 (Excel→IK Plus); check_rules + unittest + check_seo xanh.",
+    "lastSyncAt": "2026-12-12T02:44:00Z",
+    "lastSyncNote": "12/12 ~09:45 ICT: đổi ảnh VP214 theo Sheet; không đổi mã/giá; check_rules + unittest + check_seo xanh.",
     "lastSyncResult": {
-      "changed": false,
+      "changed": true,
       "count": 630,
       "added": [],
       "removed": [],
@@ -102,8 +102,15 @@
         ]
       },
       "zeroPriceNew": [],
-      "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư) modified 2026-12-12T02:24:37Z; xlsx cục bộ source_sheet_20261212.xlsx từ connector Sheets read_range (cột A-F,K,S,T + tab Chính Sách Đối Tác), không đọc/ghi Excel",
-      "pages": "success"
+      "imageChanges": [
+        {
+          "ma": "VP214",
+          "old": "https://lh3.googleusercontent.com/d/1vJ9reCQ-4Nj4cCKR9YA1t85IOI7Qh6UH",
+          "new": "https://lh3.googleusercontent.com/d/1obw3y59rVdRlHfsZ6EYzAetU9yF54Ahg"
+        }
+      ],
+      "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư) modified 2026-12-12T02:41:59Z; xlsx cục bộ source_sheet_20261212b.xlsx từ connector Sheets read_range, không đọc/ghi Excel",
+      "pages": "pending"
     },
     "runs": {
       "20261016_1414": {
@@ -1184,10 +1191,10 @@
     "fileBuiltAt": "2026-11-19T07:37:00Z",
     "importPending": true
   },
-  "lastCheckAt": "2026-12-12T02:29:00Z",
-  "lastCheckResult": "12/12 09:40 ICT: web +VP680-684, 5 đổi giá, Pages OK (cc2ff589); bridge LIVE đã làm mới, 684/684 khớp.",
+  "lastCheckAt": "2026-12-12T02:44:00Z",
+  "lastCheckResult": "12/12 ~09:45 ICT: sync web đổi ảnh VP214; bridge chờ cập nhật dòng VP214.",
   "lastSyncResult": {
-    "changed": false,
+    "changed": true,
     "count": 630,
     "added": [],
     "removed": [],
@@ -1254,7 +1261,14 @@
       ]
     },
     "zeroPriceNew": [],
-    "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư) modified 2026-12-12T02:24:37Z; xlsx cục bộ source_sheet_20261212.xlsx từ connector Sheets read_range (cột A-F,K,S,T + tab Chính Sách Đối Tác), không đọc/ghi Excel",
-    "pages": "success"
+    "imageChanges": [
+      {
+        "ma": "VP214",
+        "old": "https://lh3.googleusercontent.com/d/1vJ9reCQ-4Nj4cCKR9YA1t85IOI7Qh6UH",
+        "new": "https://lh3.googleusercontent.com/d/1obw3y59rVdRlHfsZ6EYzAetU9yF54Ahg"
+      }
+    ],
+    "source": "Google Sheet 1Hwslun… (Danh Mục Vật Tư) modified 2026-12-12T02:41:59Z; xlsx cục bộ source_sheet_20261212b.xlsx từ connector Sheets read_range, không đọc/ghi Excel",
+    "pages": "pending"
   }
 }
