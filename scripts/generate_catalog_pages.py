@@ -3092,9 +3092,15 @@ def sku_page_text(product: dict) -> str:
 
 
 def assert_unpriced_markup(product: dict, text: str) -> None:
-    """Giá 0 hoặc trống: không offer, hiện câu liên hệ, nút Zalo. Không gắn một mã cố định."""
+    """Giá 0 hoặc trống: không offer, hiện câu liên hệ, nút Zalo. Không gắn một mã cố định.
+
+    «Khánh Hòa» phải còn trên trang giá 0 (schema địa chỉ) để SEO địa phương không rơi
+    khi mã mẫu đổi.
+    """
     ma = product.get("ma") or "?"
     node = _product_node(_load_ld_text(text))
+    if "Khánh Hòa" not in text:
+        raise SystemExit(f"{ma} description missing Khánh Hòa")
     if "product-card product-detail" not in text:
         raise SystemExit(f"{ma} unpriced page missing the detail card")
     detail = text.split('class="product-card product-detail"', 1)[1].split("</article>", 1)[0]
@@ -3165,6 +3171,7 @@ def _load_ld_text(text: str) -> dict:
 
 
 def assert_generated_seo(products: list[dict]) -> None:
+    by_ma = {p["ma"]: p for p in products if p.get("ma")}
     false_brand = '"brand":{"@type":"Brand","name":"Vạn Phát"}'
     zero_schema = '"price":"0"'
     for html_path in (ROOT / "san-pham").glob("vp*.html"):
@@ -3390,6 +3397,33 @@ def assert_generated_seo(products: list[dict]) -> None:
     missing = sorted(published - in_sitemap)
     if missing:
         raise SystemExit(f"published SKUs missing from the sitemap: {missing[:10]}")
+    # VP204 chặn bịa thông số (80 gsm, câu độn). Không dính giá 0.
+    # Bỏ qua khi mã không còn trên catalog, để sync không dừng vì mã đã đổi.
+    if "VP204" in by_ma:
+        paper = by_ma["VP204"]
+        paper_page = sku_page_text(paper)
+        if not paper_page:
+            raise SystemExit("VP204 page is missing")
+        paper_rec = _DESCRIPTION_BY_MA.get("VP204") or {}
+        if (
+            not isinstance(paper_rec, dict)
+            or str(paper_rec.get("mo_ta") or "").strip()
+            or paper_rec.get("trang_thai") != "cho_xac_minh"
+            or str(paper_rec.get("nguon_url") or "").strip()
+        ):
+            raise SystemExit(f"VP204 long description must stay empty until a source exists: {paper_rec!r}")
+        if 'class="product-specs"' not in paper_page:
+            raise SystemExit("VP204 page is missing specs")
+        paper_specs = paper_page.split('class="product-specs"', 1)[1].split("</dl>", 1)[0]
+        if "Double A" not in paper_specs or "A4" not in paper_specs or "70 gsm" not in paper_specs:
+            raise SystemExit(f"VP204 specs dropped name facts: {paper_specs!r}")
+        if "80 gsm" in paper_specs:
+            raise SystemExit("VP204 specs invented 80 gsm")
+        if 'data-panel="mo-ta"' not in paper_page:
+            raise SystemExit("VP204 page is missing the description panel")
+        paper_copy = paper_page.split('data-panel="mo-ta"', 1)[1].split("</article>", 1)[0]
+        if "80 gsm" in paper_copy or "Phù hợp cho văn phòng" in paper_copy:
+            raise SystemExit("VP204 description panel invented a spec or filler")
     for product in products:
         page = (ROOT / "san-pham" / product["_file"]).read_text(encoding="utf-8")
         for phrase in DESCRIPTION_FILLER:
