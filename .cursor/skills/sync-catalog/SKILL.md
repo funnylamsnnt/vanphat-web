@@ -2,28 +2,27 @@
 name: sync-catalog
 description: >-
   Dùng khi đồng bộ giá và danh mục Vạn Phát lên vanphatcompany.vn, hoặc khi
-  sửa script sync. Nguồn là Google Sheet 1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM.
-  Script đọc bản Excel sao 1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR. Chốt tên file
-  trước, không đăng nhóm Không đưa lên web, giữ ba lĩnh vực trong data/ia.json.
+  sửa script sync. Nguồn duy nhất là Google Sheet
+  1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM, đọc trực tiếp. Không đăng nhóm
+  Không đưa lên web, giữ ba lĩnh vực trong data/ia.json.
 ---
 
-# Đồng bộ catalog Sheet → Excel → web
+# Đồng bộ catalog Sheet → web
 
-Một đường, anh Hà chốt 04/12/2026. Sheet là nguồn từ 18/10/2026. Excel là bản sao chỉ đọc, chỉ Apps Script `apps-script/dong-bo-2-chieu` được ghi.
+Anh Hà chốt 12/12/2026: web đọc thẳng Google Sheet, không qua file Excel bản sao.
 
-- Sheet nguồn: `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM`, tab `Danh Mục Vật Tư`
-- Excel bản sao: https://docs.google.com/spreadsheets/d/1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR/edit
-- fileId Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR`
-- tên chuẩn `PHIEU BAO GIA VAN PHAT - 2026.xlsx`
+- Sheet: `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM`, tên `PHIEU BAO GIA VAN PHAT - 2026`
+- Tab catalog: `Danh Mục Vật Tư`. Tab kèm theo: `Chính Sách Đối Tác` (không sinh SKU)
+- Lệnh: `scripts/sync_products_from_excel.py --from-sheet <json> --sheet-modified <iso>`
 
-Không dùng catalog Drive khác, kể cả file tên `VanPhat_Web_Catalog_SOURCE.xlsx`. Không ghi fileId nguồn cũ vào repo. Không có GitHub Action đẩy `main`.
+File Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR` không còn là nguồn web. Không dùng `export_sheet_to_excel`. Không dùng catalog Drive khác. Không có GitHub Action đẩy `main`. Workflow `sync-catalog` đã gỡ và không được bật lại; `scripts/check_rules.py` chặn các file lịch 14:35.
 
-Bot Bán hàng & Web chạy 8:09 và 14:09 (Asia/Bangkok): có đổi thì mở PR, không push `main`. Mỗi lượt ghi `lastCheckAt` trong `scripts/sync_state.json` dù catalog không đổi. Bot làm mới cầu nối LIVE. Id cầu nối không commit. Khi anh nói `sync giá` cho Cursor làm tay, vẫn mở PR trong repo này, không push `main` bằng tay.
+Bot Bán hàng & Web chạy 07:30, 14:00 và 21:00 (Asia/Bangkok). Bot đọc Sheet qua connector, ghi JSON hai tab, chạy lệnh trên, mở PR. CI xanh thì bot merge. Mỗi lượt ghi `lastCheckAt` dù catalog không đổi. Bot làm mới cầu nối LIVE. Id cầu nối không commit. Khi anh nói `sync giá` cho Cursor làm tay, vẫn mở PR, không push `main`.
 
 Trong repo này:
 
-- Script đúng: `scripts/sync_products_from_excel.py` (đọc `data/ia.json`, bắt buộc `--drive-title`)
-- Chốt tên file: `scripts/source_title_guard.py`
+- Script: `scripts/sync_products_from_excel.py` (đọc `data/ia.json`)
+- Đường xlsx cũ vẫn có, và vẫn bắt `--drive-title`. Đường Sheet không dùng guard tên file
 - Sinh trang: `scripts/generate_catalog_pages.py`
 - State: `scripts/sync_state.json`
 
@@ -39,22 +38,18 @@ Giữ cây `data/ia.json`. `autoPlaceNewGroups` đang bật: script tự xếp n
 
 ## Các bước khi anh giao sync
 
-0. Đọc metadata Drive của bản Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR` (title). Nếu title kết thúc bằng `.tmp`, là file tạm `~$...`, hoặc sau khi chuẩn hóa không phải `PHIEU BAO GIA VAN PHAT - 2026.xlsx`, thì dừng. Không ghi web, không nhờ refresh cầu nối, báo anh. Cách gỡ phía Drive: Manage versions, tải bản đúng lên thành version mới, đổi lại tên, giữ nguyên fileId. Chạy thử chốt tên:
+0. Bot đọc hai tab bằng connector Google Sheets (`values.get`), ghi một file JSON. Hàng 1 là tiêu đề. So `modifiedTime` của Sheet với `scripts/sync_state.json`. Không đổi thì dừng, không báo rỗng. Vẫn ghi `lastCheckAt`.
 
 ```bash
-python3 scripts/source_title_guard.py "PHIEU BAO GIA VAN PHAT - 2026.xlsx"
+python3 scripts/sync_products_from_excel.py \
+  --from-sheet /tmp/phieu-bao-gia.json \
+  --sheet-modified 2026-12-12T02:46:38Z
 ```
 
-Thoát 0 là được, thoát 3 là dừng. Sync thật:
+`--sheet-modified` là ISO 8601. Script ghi `sourceFileId` và `sheetModifiedTime`, không kiểm tên file Excel. JSON có dạng `{"Danh Mục Vật Tư": [[...]], "Chính Sách Đối Tác": [[...]]}`.
 
-```bash
-python3 scripts/sync_products_from_excel.py <file.xlsx> --drive-title "<title vừa đọc>"
-```
-
-Thiếu `--drive-title` hoặc title sai thì script thoát 3, chưa ghi gì.
-
-1. So `modifiedTime` của bản Excel với `scripts/sync_state.json`. Không đổi thì dừng, không báo rỗng. Vẫn ghi `lastCheckAt`.
-2. Đọc sheet `Danh Mục Vật Tư`. Đối chiếu thêm, xóa, đổi tên, giá, ảnh, tồn.
+1. Đường xlsx chỉ còn khi có file Excel thật trong tay. Lúc đó vẫn bắt `--drive-title` và `scripts/source_title_guard.py`. Web hàng ngày không đi đường này.
+2. Đọc tab `Danh Mục Vật Tư`. Đối chiếu thêm, xóa, đổi tên, giá, ảnh, tồn. Tab `Chính Sách Đối Tác` đi cùng payload, không tạo SKU.
 3. Loại nhóm cấm. Nhóm tên mới do script xếp và ghi vào `ia.json`. Script tự gọi generator: `products.json`, trang lĩnh vực, nhóm, SKU, sitemap, `js/catalog-paths.js`.
 4. Khi làm tay: mở PR, không push `main`. Điền mẫu `.github/PULL_REQUEST_TEMPLATE.md` từ JSON script in ra (`added`, `removed`, `priceChanges`, `slugChanges`, `zeroPrice`, `autoPlacedGroups`, `heldUnmappedGroups`, `excludedGroups`). Không tự sửa Sheet nguồn hay file Excel trên Drive.
 5. Nhờ bot Bán hàng & Web refresh cầu nối sau khi web đúng, trừ khi anh giao riêng. Vẫn không ghi fileId cầu nối vào commit.

@@ -2,7 +2,7 @@ name: catalog-freshness
 
 on:
   schedule:
-    # 09:15 Asia/Ho_Chi_Minh, sau lượt bot 8:09
+    # 09:15 Asia/Ho_Chi_Minh, sau lượt bot 07:30
     - cron: "15 2 * * *"
   workflow_dispatch:
 

@@ -22,7 +22,7 @@ Bot vận hành chỉ chạy script, không tự sửa code. Cursor nhận việ
 
 ## Dữ liệu sản phẩm
 
-`data/products.json` đi một đường, anh Hà chốt 04/12/2026: Google Sheet nguồn `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM` → Apps Script `apps-script/dong-bo-2-chieu` → bản Excel sao `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR` → bot Bán hàng & Web chạy `scripts/sync_products_from_excel.py` và làm mới cầu nối LIVE. Excel là bản sao chỉ đọc. Cách giữ nhóm «Không đưa lên web»: `.cursor/rules/khong-dua-len-web.mdc`.
+`data/products.json` đi một đường, anh Hà chốt 12/12/2026: Google Sheet `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM` (tab `Danh Mục Vật Tư`, kèm tab `Chính Sách Đối Tác`) → bot đọc Sheet qua connector → `scripts/sync_products_from_excel.py --from-sheet` → PR. Bot chạy 07:30, 14:00 và 21:00 giờ Bangkok. File Excel bản sao không còn là nguồn web. Cách giữ nhóm «Không đưa lên web»: `.cursor/rules/khong-dua-len-web.mdc`.
 
 Mỗi loại dữ liệu một nguồn chuẩn, mỗi nguồn chỉ một bot được ghi. Bot khác thấy sai thì nhắn bot chủ, không tự sửa. Ktra Seo Catolog thấy web lệch Excel thì báo QL Kiot, kèm mã VP, giá web và giá Excel.
 

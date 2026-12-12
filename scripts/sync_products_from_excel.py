@@ -19,15 +19,24 @@ and product HTML plus sitemap.xml and js/catalog-paths.js.
     python3 scripts/sync_products_from_excel.py path/to.xlsx \
         --drive-title "<title from Drive get_file_metadata of 1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR>"
 
-SOURCE TITLE GUARD (10/10/2026): --drive-title is required. If the Drive title
-ends with .tmp or is not "PHIEU BAO GIA VAN PHAT - 2026.xlsx" (normalised), the
-script exits 3 before writing anything — do not deploy, do not refresh the LIVE
-bridge, notify anh Hà. See scripts/source_title_guard.py.
+    python3 scripts/sync_products_from_excel.py \
+        --from-sheet /tmp/sheet.json \
+        --sheet-modified 2026-12-12T02:46:38Z
+
+SOURCE TITLE GUARD chỉ áp cho đường xlsx. Đường --from-sheet đọc JSON
+{"Danh Mục Vật Tư": [[...]], "Chính Sách Đối Tác": [[...]]} như values.get,
+không kiểm tên file Excel. sourceFileId là Sheet nguồn
+1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM; --sheet-modified ghi mốc sheet.
 """
 import argparse, json, re, hashlib, subprocess, sys, unicodedata
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCE_SHEET_ID = "1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM"
+SHEET_CATALOG = "Danh Mục Vật Tư"
+SHEET_PARTNER = "Chính Sách Đối Tác"
+SHEET_ORDER = "Đơn Đặt Hàng"
 IA_PATH = ROOT / "data" / "ia.json"
 
 # Default (legacy) layout: A nhóm, B mã, C tên, D ĐVT, E giá, F link ảnh, K tồn.
@@ -558,9 +567,125 @@ def load_previous(out_json: Path) -> dict:
         return {}
 
 
+def sheets_from_workbook(wb) -> dict[str, list[list]]:
+    """Mỗi tab thành mảng hàng, ô trống là None, giống values.get."""
+    sheets: dict[str, list[list]] = {}
+    for name in wb.sheetnames:
+        sheets[name] = [list(row) for row in wb[name].iter_rows(values_only=True)]
+    return sheets
+
+
+def load_sheet_payload(path: Path) -> dict[str, list[list]]:
+    """JSON bot lấy từ connector Sheets. Hàng 1 của mỗi tab là tiêu đề."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get(SHEET_CATALOG), list):
+        raise SystemExit(f"JSON Sheet thiếu tab {SHEET_CATALOG}")
+    sheets: dict[str, list[list]] = {}
+    for name, rows in data.items():
+        if not isinstance(rows, list):
+            raise SystemExit(f"Tab {name} phải là mảng hàng")
+        parsed = []
+        for row in rows:
+            if isinstance(row, list):
+                parsed.append(list(row))
+            else:
+                parsed.append([row])
+        sheets[name] = parsed
+    return sheets
+
+
+def parse_sheet_modified(value: str) -> str:
+    text = str(value or "").strip()
+    probe = text[:-1] + "+00:00" if text.endswith("Z") else text
+    try:
+        datetime.fromisoformat(probe)
+    except ValueError as exc:
+        raise SystemExit(f"--sheet-modified không phải ISO 8601: {value}") from exc
+    return text
+
+
+def company_defaults() -> dict:
+    return {
+        "Ten": "CÔNG TY TNHH TƯ VẤN ĐẦU TƯ THƯƠNG MẠI VẠN PHÁT",
+        "DiaChi": "LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang",
+        "Website": "http://vanphatcompany.vn",
+        "Email": "congtytnhhvanphat999@gmail.com",
+        "Hotline": "0398 269 399",
+        "STK": "4703201014329",
+        "NganHang": "Ngân hàng Nông nghiệp và PTNT (Agribank)",
+    }
+
+
+def apply_order_header(company: dict, rows: list[list]) -> None:
+    """Ô B1 của tab Đơn Đặt Hàng, nếu có, ghi đè địa chỉ, email và STK."""
+    if not rows:
+        return
+    header = rows[0][1] if len(rows[0]) > 1 else None
+    if not isinstance(header, str):
+        return
+    for line in header.split("\n"):
+        line = line.strip()
+        if line.startswith("Địa chỉ:"):
+            company["DiaChi"] = line.replace("Địa chỉ:", "").strip()
+        if "Email:" in line:
+            found = re.search(r"Email:\s*(\S+)", line)
+            if found:
+                company["Email"] = found.group(1).strip()
+        if "STK" in line and ":" in line:
+            found = re.search(r":\s*(\d+)", line)
+            if found:
+                company["STK"] = found.group(1)
+
+
+def note_sheet_source(modified: str, file_id: str = SOURCE_SHEET_ID, path: Path | None = None) -> None:
+    """Ghi fileId và mốc sửa Sheet vào state. Không đụng excel, web, bridge, lastCheckAt."""
+    path = path or (ROOT / "scripts" / "sync_state.json")
+    if not path.is_file():
+        return
+    state = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(state, dict):
+        return
+    source = state.get("source")
+    if not isinstance(source, dict):
+        source = {}
+        state["source"] = source
+    source["kind"] = "google_sheet"
+    source["fileId"] = file_id
+    source["sheet"] = SHEET_CATALOG
+    source["sheetModifiedTime"] = modified
+    path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def export(xlsx_path: Path, out_json: Path) -> dict:
     from openpyxl import load_workbook
 
+    wb = load_workbook(xlsx_path, read_only=True, data_only=True)
+    try:
+        sheets = sheets_from_workbook(wb)
+    finally:
+        wb.close()
+    return build_catalog(sheets, out_json, synced_from=xlsx_path.name)
+
+
+def export_from_sheets(
+    sheets: dict[str, list[list]],
+    out_json: Path,
+    *,
+    sheet_modified: str,
+    source_file_id: str = SOURCE_SHEET_ID,
+) -> dict:
+    stats = build_catalog(
+        sheets,
+        out_json,
+        synced_from=f"google-sheet:{source_file_id}",
+    )
+    stats["sourceFileId"] = source_file_id
+    stats["sheetModifiedTime"] = sheet_modified
+    stats["sourceKind"] = "google_sheet"
+    return stats
+
+
+def build_catalog(sheets: dict[str, list[list]], out_json: Path, synced_from: str) -> dict:
     ia = load_ia()
     prev = load_previous(out_json)
     prev_by_ma = {p.get("ma"): p for p in (prev.get("sanpham") or []) if p.get("ma")}
@@ -576,46 +701,18 @@ def export(xlsx_path: Path, out_json: Path) -> dict:
     held = {}  # ô trống / Khác, hoặc nhóm tên khi autoPlaceNewGroups tắt
     placed = {}  # TenNhom -> {linhVucId, linhVucTen, lyDo, ma}
 
-    wb = load_workbook(xlsx_path, read_only=True, data_only=True)
+    company = company_defaults()
+    if SHEET_ORDER in sheets:
+        apply_order_header(company, sheets.get(SHEET_ORDER) or [])
 
-    company = {
-        "Ten": "CÔNG TY TNHH TƯ VẤN ĐẦU TƯ THƯƠNG MẠI VẠN PHÁT",
-        "DiaChi": "LK 19-06 Đường số 20 KĐT Mỹ Gia, Phường Nam Nha Trang",
-        "Website": "http://vanphatcompany.vn",
-        "Email": "congtytnhhvanphat999@gmail.com",
-        "Hotline": "0398 269 399",
-        "STK": "4703201014329",
-        "NganHang": "Ngân hàng Nông nghiệp và PTNT (Agribank)",
-    }
-    if "Đơn Đặt Hàng" in wb.sheetnames:
-        ws0 = wb["Đơn Đặt Hàng"]
-        for row in ws0.iter_rows(min_row=1, max_row=1, values_only=True):
-            header = row[1] if row else None
-            break
-        if isinstance(header, str):
-            for line in header.split("\n"):
-                line = line.strip()
-                if line.startswith("Địa chỉ:"):
-                    company["DiaChi"] = line.replace("Địa chỉ:", "").strip()
-                if "Email:" in line:
-                    m = re.search(r"Email:\s*(\S+)", line)
-                    if m:
-                        company["Email"] = m.group(1).strip()
-                if "STK" in line and ":" in line:
-                    m = re.search(r":\s*(\d+)", line)
-                    if m:
-                        company["STK"] = m.group(1)
-
-    sheet = "Danh Mục Vật Tư"
-    if sheet not in wb.sheetnames:
-        raise SystemExit(f"Missing sheet: {sheet}. Have: {wb.sheetnames}")
+    rows = sheets.get(SHEET_CATALOG)
+    if not rows:
+        raise SystemExit(f"Missing sheet: {SHEET_CATALOG}. Have: {sorted(sheets)}")
 
     products = []
-    ws = wb[sheet]
-    rows = ws.iter_rows(values_only=True)
-    header = next(rows, None) or ()
+    header = rows[0] or ()
     col = detect_columns(header)
-    for row in rows:
+    for row in rows[1:]:
         if not row:
             continue
         cell = lambda k: row[col[k]] if col.get(k) is not None and col[k] < len(row) else None
@@ -670,7 +767,6 @@ def export(xlsx_path: Path, out_json: Path) -> dict:
         if quy_cach:
             record["quyCach"] = quy_cach
         products.append(record)
-    wb.close()
 
     blocked = {str(ma).strip().upper() for codes in excluded.values() for ma in codes}
     blocked |= excluded_codes_from_state()
@@ -718,7 +814,7 @@ def export(xlsx_path: Path, out_json: Path) -> dict:
         "nhom": nhom_cfg,
         "sanpham": products,
         "hotline": "0398 269 399",
-        "syncedFrom": xlsx_path.name,
+        "syncedFrom": synced_from,
     }
     if "orderUrl" in out:
         raise SystemExit("orderUrl must not be written")
@@ -769,6 +865,7 @@ def export(xlsx_path: Path, out_json: Path) -> dict:
         "keptImages": sum(1 for p in products if p["anh"] and not (prev_by_ma.get(p["ma"]) or {}).get("anh") and p["ma"] not in prev_by_ma) ,
         "withThuongHieu": sum(1 for p in products if p.get("thuongHieu")),
         "withQuyCach": sum(1 for p in products if p.get("quyCach")),
+        "partnerPolicyRows": max(0, len(sheets.get(SHEET_PARTNER) or []) - 1),
         "path": str(out_json),
     }
 
@@ -783,20 +880,42 @@ def regenerate_catalog_pages(products_json: Path) -> None:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("xlsx")
+    ap.add_argument("xlsx", nargs="?")
     ap.add_argument("-o", "--out", default=str(ROOT / "data" / "products.json"))
-    ap.add_argument("--drive-title", required=True,
-                    help="Current Drive title of source fileId 1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR")
+    ap.add_argument("--drive-title",
+                    help="Bắt buộc với đường xlsx. Bỏ qua khi --from-sheet.")
+    ap.add_argument("--from-sheet",
+                    help="JSON values.get: Danh Mục Vật Tư và Chính Sách Đối Tác")
+    ap.add_argument("--sheet-modified",
+                    help="modifiedTime ISO của Google Sheet, bắt buộc với --from-sheet")
+    ap.add_argument("--source-file-id", default=SOURCE_SHEET_ID,
+                    help="fileId Sheet nguồn, mặc định sheet PHIEU BAO GIA")
     args = ap.parse_args()
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from source_title_guard import check_title, ABORT_EXIT
-    ok, why = check_title(args.drive_title)
-    if not ok:
-        print(json.dumps({"aborted": True, "reason": why, "notify": "anh Hà"}, ensure_ascii=False))
-        sys.exit(ABORT_EXIT)
     out = Path(args.out)
-    stats = export(Path(args.xlsx), out)
-    persist_excluded_nhom(stats.get("excludedGroups") or {})
+    if args.from_sheet:
+        if not args.sheet_modified:
+            raise SystemExit("--from-sheet cần --sheet-modified <iso>")
+        modified = parse_sheet_modified(args.sheet_modified)
+        sheets = load_sheet_payload(Path(args.from_sheet))
+        stats = export_from_sheets(
+            sheets,
+            out,
+            sheet_modified=modified,
+            source_file_id=args.source_file_id,
+        )
+        persist_excluded_nhom(stats.get("excludedGroups") or {})
+        note_sheet_source(modified, args.source_file_id)
+    else:
+        if not args.xlsx:
+            raise SystemExit("Cần file xlsx hoặc --from-sheet")
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from source_title_guard import check_title, ABORT_EXIT
+        ok, why = check_title(args.drive_title)
+        if not ok:
+            print(json.dumps({"aborted": True, "reason": why, "notify": "anh Hà"}, ensure_ascii=False))
+            sys.exit(ABORT_EXIT)
+        stats = export(Path(args.xlsx), out)
+        persist_excluded_nhom(stats.get("excludedGroups") or {})
     print(json.dumps(stats, ensure_ascii=False))
     regenerate_catalog_pages(out)
 

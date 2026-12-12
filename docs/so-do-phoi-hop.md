@@ -4,18 +4,16 @@ Quy tắc áp mỗi lượt nằm ở `.cursor/rules/phoi-hop-bot.mdc`. Tài li�
 
 ## Luồng danh mục
 
-Từ 18/10/2026 nguồn mã, tên và giá là Google Sheet `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM`, sheet `Danh Mục Vật Tư`. Bản Excel `1xgIKFgdd1iki3uoeIRh29FMrOzxRfreR` là bản sao chỉ đọc, chỉ Apps Script `dong-bo-2-chieu` được ghi.
+Từ 12/12/2026 web đọc thẳng Google Sheet `1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM`, tab `Danh Mục Vật Tư` và tab `Chính Sách Đối Tác`. File Excel bản sao không còn là nguồn web.
 
-Một đường, anh Hà chốt 04/12/2026:
-
-- Sheet nguồn → Apps Script `apps-script/dong-bo-2-chieu` → Excel bản sao → bot Bán hàng & Web (`scripts/sync_products_from_excel.py`, làm mới cầu nối LIVE) → `data/products.json`.
-- Web bỏ nhóm «Không đưa lên web» và giữ ba lĩnh vực. Bot chạy 8:09 và 14:09, mở PR khi có đổi. Không có Action đẩy `main`.
+- Sheet → bot (connector, JSON hai tab) → `scripts/sync_products_from_excel.py --from-sheet` → `data/products.json` và trang sinh tự động.
+- Web bỏ nhóm «Không đưa lên web» và giữ ba lĩnh vực. Bot chạy 07:30, 14:00 và 21:00, mở PR khi có đổi. CI xanh thì bot merge. Không có Action đẩy `main`.
 
 Cursor không sửa tay giá hay tên sản phẩm, không ghi vào bản Excel sao, sổ công nợ v7, hay KiotViet.
 
 ## Nguyên tắc nguồn
 
-Mỗi loại dữ liệu có một nguồn chuẩn. Mỗi nguồn chỉ một bot được ghi. Bot khác thấy sai thì nhắn bot chủ, không tự sửa. Ktra Seo Catolog thấy web lệch Excel thì báo QL Kiot, kèm mã VP, giá web và giá Excel.
+Mỗi loại dữ liệu có một nguồn chuẩn. Mỗi nguồn chỉ một bot được ghi. Bot khác thấy sai thì nhắn bot chủ, không tự sửa. Ktra Seo Catolog thấy web lệch Sheet thì báo QL Kiot, kèm mã VP, giá web và giá Sheet.
 
 ## Cursor và pull request
 
