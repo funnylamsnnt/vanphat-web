@@ -8,7 +8,7 @@
     "since": "2026-10-18",
     "role": "Nguồn từ 18/10/2026. Apps Script dong-bo-2-chieu là chỗ duy nhất ghi bản Excel.",
     "modifiedTime": "2026-11-19T07:28:04.448Z",
-    "sheetModifiedTime": "2026-12-12T04:06:59.062Z",
+    "sheetModifiedTime": "2026-12-13T00:15:05.572Z",
     "lastSource": {
       "type": "google_sheet",
       "fileId": "1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM",
@@ -32,8 +32,8 @@
   },
   "web": {
     "repo": "funnylamsnnt/vanphat-web",
-    "lastSyncAt": "2026-12-12T07:25:00Z",
-    "lastSyncNote": "12/12 14:2x ICT (chạy lại lượt 14:00 sau PR #121): +VP685-VP687; đổi giá băng keo VP033-VP035, VP037-VP044; đổi tên/slug VP035, VP036 (không thêm chuyển hướng); 633 SP; check_rules + unittest + check_seo xanh.",
+    "lastSyncAt": "2026-12-13T00:20:55Z",
+    "lastSyncNote": "13/12 07:3x ICT (Sheet trực tiếp, modified 2026-12-13T00:15:05Z): +VP688-VP693 (nhóm Gia dụng, VP693 giá trống); không đổi giá/tên/slug; không gỡ mã; 639 SP; check_rules + unittest + check_seo xanh.",
     "lastSyncResult": {
       "changed": true,
       "count": 633,
