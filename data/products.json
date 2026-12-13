@@ -7523,8 +7523,8 @@
       "ma": "VP596",
       "ten": "Khay chữ nhật (45 x 32 cm)",
       "dvt": "Cái",
-      "gia": 0,
-      "anh": "",
+      "gia": 165000,
+      "anh": "https://lh3.googleusercontent.com/d/1vfptjPQipwd1L5AlsoCp9k2Opd95FkDi",
       "ton": 0
     },
     {
@@ -7533,10 +7533,10 @@
       "linhVucId": "dien-gia-dung",
       "linhVucTen": "Điện gia dụng",
       "ma": "VP597",
-      "ten": "Khay gỗ tay cầm Oval (trung)",
+      "ten": "Khay, mâm (cỡ trung)",
       "dvt": "Cái",
-      "gia": 0,
-      "anh": "",
+      "gia": 155000,
+      "anh": "https://lh3.googleusercontent.com/d/1Mn3wkZuO1MdUf2Jb8W2km7Hw-oSbSoG0",
       "ton": 0
     },
     {
@@ -7545,10 +7545,10 @@
       "linhVucId": "dien-gia-dung",
       "linhVucTen": "Điện gia dụng",
       "ma": "VP598",
-      "ten": "Bộ 2 ly sứ ENVIECASA PL 268ML",
+      "ten": "Bàn chà cầm tay",
       "dvt": "Bộ",
-      "gia": 0,
-      "anh": "",
+      "gia": 33000,
+      "anh": "https://lh3.googleusercontent.com/d/14B2J9Wu1EfSPD8OGbiScrtgV0I_r4EfX",
       "ton": 0
     },
     {
@@ -7557,7 +7557,7 @@
       "linhVucId": "dien-gia-dung",
       "linhVucTen": "Điện gia dụng",
       "ma": "VP599",
-      "ten": "Khăn tay CT HK01 (28x40)",
+      "ten": "Khăn tay (28x40)",
       "dvt": "Cái",
       "gia": 0,
       "anh": "",
@@ -7569,10 +7569,10 @@
       "linhVucId": "dien-gia-dung",
       "linhVucTen": "Điện gia dụng",
       "ma": "VP600",
-      "ten": "Khăn tay mềm HELI HM668 (30x30)",
+      "ten": "Khăn tay mềm (30x30)",
       "dvt": "Cái",
-      "gia": 0,
-      "anh": "",
+      "gia": 17000,
+      "anh": "https://lh3.googleusercontent.com/d/1YKSbxeUUQQXv_Df556Zx_Q3itqUaRgdS",
       "ton": 0
     },
     {
@@ -8123,8 +8123,20 @@
       "ma": "VP693",
       "ten": "Thùng rác đạp 20 lít",
       "dvt": "Cái",
-      "gia": 0,
-      "anh": "",
+      "gia": 296000,
+      "anh": "https://lh3.googleusercontent.com/d/15ELE2CJkQa-l_moJ-2u6WwpqONR6XR5T",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP694",
+      "ten": "Sọt nhựa tròn",
+      "dvt": "Cái",
+      "gia": 38000,
+      "anh": "https://lh3.googleusercontent.com/d/1-M6yDAVO8V5jYrzVHxfTcL5egzfSQL9K",
       "ton": 0
     }
   ],
