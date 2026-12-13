@@ -8054,6 +8054,78 @@
       "gia": 76000,
       "anh": "https://lh3.googleusercontent.com/d/1HcEbal7S-6adnvqE9Z4p5HwgUljzmTAO",
       "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP688",
+      "ten": "Lưới rửa chén",
+      "dvt": "Cái",
+      "gia": 12000,
+      "anh": "https://lh3.googleusercontent.com/d/1Yl8X-9tPbymHteH_SQnj6cV3fXT_Dl3I",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP689",
+      "ten": "Chà sàn cán dài",
+      "dvt": "Cái",
+      "gia": 89000,
+      "anh": "https://lh3.googleusercontent.com/d/1eFk6GKxQAKgyNxY7YOZahTOGFHhmSC9D",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP690",
+      "ten": "Bột giặt 5kg",
+      "dvt": "Bịch",
+      "gia": 182000,
+      "anh": "https://lh3.googleusercontent.com/d/1ayqZsdMFBBQegp3wSlolLnhwJifaRk8G",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP691",
+      "ten": "Cọ toilet",
+      "dvt": "Cái",
+      "gia": 59000,
+      "anh": "https://lh3.googleusercontent.com/d/1N1xg0VJVYTA40Zpq89T7ErOeGRMPCx2g",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP692",
+      "ten": "Cọ nhà tắm",
+      "dvt": "Cái",
+      "gia": 49000,
+      "anh": "https://lh3.googleusercontent.com/d/1rIKypbbUstf1IQRi4LbBcWysAFxte9JA",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP693",
+      "ten": "Thùng rác đạp 20 lít",
+      "dvt": "Cái",
+      "gia": 0,
+      "anh": "",
+      "ton": 0
     }
   ],
   "hotline": "0398 269 399",
