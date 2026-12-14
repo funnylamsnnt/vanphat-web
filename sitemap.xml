@@ -2788,12 +2788,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://vanphatcompany.vn/san-pham/vp339-o-cam-5-5-o-3-chau-5-cong-tac-day-3-met.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://vanphatcompany.vn/san-pham/vp340-o-cam-dien-kip-oc-38-5m.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -2890,7 +2884,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://vanphatcompany.vn/san-pham/vp338-nuoc-suoi-lavie-350ml-thung-24-chai.html</loc>
+    <loc>https://vanphatcompany.vn/san-pham/vp338-nuoc-suoi-lavie-thien-nhien-350ml-thung-24-chai.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vanphatcompany.vn/san-pham/vp339-nuoc-suoi-lavie-thien-nhien-500ml-thung-24-chai.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
