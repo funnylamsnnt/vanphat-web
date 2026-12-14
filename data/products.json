@@ -5722,18 +5722,6 @@
       "nhomId": "dien",
       "linhVucId": "dien-gia-dung",
       "linhVucTen": "Điện gia dụng",
-      "ma": "VP338",
-      "ten": "Ổ cắm",
-      "dvt": "Cái",
-      "gia": 0,
-      "anh": "",
-      "ton": 0
-    },
-    {
-      "nhom": "Điện",
-      "nhomId": "dien",
-      "linhVucId": "dien-gia-dung",
-      "linhVucTen": "Điện gia dụng",
       "ma": "VP339",
       "ten": "Ổ cắm 5 (5 ổ 3 chấu - 5 công tắc, dây 3 mét)",
       "dvt": "Cái",
@@ -5942,6 +5930,18 @@
       "anh": "https://lh3.googleusercontent.com/d/1AmkLy1IiGeL9CpAbV5k4cD7OSByOJsii",
       "ton": 0,
       "thuongHieu": "Vikoda"
+    },
+    {
+      "nhom": "Nước uống",
+      "nhomId": "nuoc-uong",
+      "linhVucId": "nuoc-banh",
+      "linhVucTen": "Nước uống & Bánh",
+      "ma": "VP338",
+      "ten": "Nước suối Lavie 350ml (thùng 24 chai)",
+      "dvt": "Thùng",
+      "gia": 108000,
+      "anh": "https://lh3.googleusercontent.com/d/1DVmnTExTsMgHNri2TDIXQNx4CHfIoN-R",
+      "ton": 0
     },
     {
       "nhom": "Nước uống",
