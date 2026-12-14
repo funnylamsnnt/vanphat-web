@@ -2509,7 +2509,7 @@
       "ma": "VP676",
       "ten": "Bút Baoke 0.5 Signature",
       "dvt": "Cây",
-      "gia": 10000,
+      "gia": 15000,
       "anh": "https://lh3.googleusercontent.com/d/19zxKo8y8sssC6CDxAyXEDTgJSVTrIWZ1",
       "ton": 0
     },
@@ -5722,18 +5722,6 @@
       "nhomId": "dien",
       "linhVucId": "dien-gia-dung",
       "linhVucTen": "Điện gia dụng",
-      "ma": "VP339",
-      "ten": "Ổ cắm 5 (5 ổ 3 chấu - 5 công tắc, dây 3 mét)",
-      "dvt": "Cái",
-      "gia": 148000,
-      "anh": "",
-      "ton": -4
-    },
-    {
-      "nhom": "Điện",
-      "nhomId": "dien",
-      "linhVucId": "dien-gia-dung",
-      "linhVucTen": "Điện gia dụng",
       "ma": "VP340",
       "ten": "Ổ cắm điện KIP OC 38 (5M)",
       "dvt": "Cái",
@@ -5937,11 +5925,23 @@
       "linhVucId": "nuoc-banh",
       "linhVucTen": "Nước uống & Bánh",
       "ma": "VP338",
-      "ten": "Nước suối Lavie 350ml (thùng 24 chai)",
+      "ten": "Nước suối Lavie thiên nhiên 350ml (thùng 24 chai)",
       "dvt": "Thùng",
       "gia": 108000,
       "anh": "https://lh3.googleusercontent.com/d/1DVmnTExTsMgHNri2TDIXQNx4CHfIoN-R",
       "ton": 0
+    },
+    {
+      "nhom": "Nước uống",
+      "nhomId": "nuoc-uong",
+      "linhVucId": "nuoc-banh",
+      "linhVucTen": "Nước uống & Bánh",
+      "ma": "VP339",
+      "ten": "Nước suối Lavie thiên nhiên 500ml (thùng 24 chai)",
+      "dvt": "Thùng",
+      "gia": 121000,
+      "anh": "https://lh3.googleusercontent.com/d/1IuN586VTYM9yqyrhIn5a0x4DbGIfu-am",
+      "ton": -4
     },
     {
       "nhom": "Nước uống",
