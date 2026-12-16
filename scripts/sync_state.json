@@ -8,7 +8,7 @@
     "since": "2026-10-18",
     "role": "Nguồn từ 18/10/2026. Apps Script dong-bo-2-chieu là chỗ duy nhất ghi bản Excel.",
     "modifiedTime": "2026-11-19T07:28:04.448Z",
-    "sheetModifiedTime": "2026-12-15T06:07:22.337Z",
+    "sheetModifiedTime": "2026-12-16T03:05:04.519Z",
     "lastSource": {
       "type": "google_sheet",
       "fileId": "1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM",
@@ -32,8 +32,8 @@
   },
   "web": {
     "repo": "funnylamsnnt/vanphat-web",
-    "lastSyncAt": "2026-12-14T07:11:00Z",
-    "lastSyncNote": "14/12 14:1x ICT (Sheet trực tiếp, modified 2026-12-14T06:49:33Z): VP676 giá 10.000→15.000; VP339 giá 148.000→121.000, đổi tên/slug VP339 (Ổ cắm 5 → Nước suối Lavie thiên nhiên 500ml thùng 24 chai); VP338 đổi tên/slug (Lavie thiên nhiên 350ml); không thêm/gỡ mã; 640 SP; check_rules + unittest + check_seo xanh.",
+    "lastSyncAt": "2026-12-16T07:17:54Z",
+    "lastSyncNote": "16/12 14:1x ICT (Sheet trực tiếp, modified 2026-12-16T03:05:04.519Z): VP384 giá 6.000→8.000, thêm ảnh VP384; 17 mã đổi tồn kho; không thêm/gỡ mã; 640 SP; check_rules + check_seo + unittest xanh. Thay PR #133 (bản 10:37, tồn kho cũ hơn).",
     "lastSyncResult": {
       "changed": true,
       "count": 633,
