@@ -8,7 +8,7 @@
     "since": "2026-10-18",
     "role": "Nguồn từ 18/10/2026. Apps Script dong-bo-2-chieu là chỗ duy nhất ghi bản Excel.",
     "modifiedTime": "2026-11-19T07:28:04.448Z",
-    "sheetModifiedTime": "2026-12-17T09:29:15.154Z",
+    "sheetModifiedTime": "2026-12-18T00:49:25.019Z",
     "lastSource": {
       "type": "google_sheet",
       "fileId": "1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM",
@@ -32,8 +32,8 @@
   },
   "web": {
     "repo": "funnylamsnnt/vanphat-web",
-    "lastSyncAt": "2026-12-17T14:15:58Z",
-    "lastSyncNote": "17/12 21:1x ICT (Sheet trực tiếp, modified 2026-12-17T09:29:15.154Z): thêm VP696 Nước Vikoda 19Lit (65.000đ), VP697 Vỏ Vikoda 19Lit (50.000đ); đổi tồn kho 38 mã; không gỡ mã, không đổi giá/tên/ảnh; 642 SP; check_rules + check_seo + unittest xanh.",
+    "lastSyncAt": "2026-12-18T07:14:56Z",
+    "lastSyncNote": "18/12 14:1x ICT (Sheet trực tiếp, modified 2026-12-18T00:49:25.019Z): chỉ đổi tồn kho 36 mã; không thêm/gỡ mã, không đổi giá/tên/slug/ảnh, không có giá trống/0 mới; 642 SP; check_rules + check_seo + unittest xanh.",
     "lastSyncResult": {
       "changed": true,
       "count": 633,
