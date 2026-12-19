@@ -51,20 +51,20 @@ EMAIL = "congtytnhhvanphat999@gmail.com"
 ZALO_URL = "https://zalo.me/0398269399"
 BANK_LINE = "Agribank · STK 4703201014329"
 OG_IMAGE = f"{SITE}/assets/og.jpg"
-# Real storefront photo (portrait, long edge 1200). Logo stays assets/og.jpg.
+# Real storefront photo (portrait, native 1602x2400 so both signs stay readable). Logo stays assets/og.jpg.
 STOREFRONT_STEM = "mat-tien-van-phat-van-phong-pham-my-gia-nha-trang"
-STOREFRONT_W = 801
-STOREFRONT_H = 1200
+STOREFRONT_W = 1602
+STOREFRONT_H = 2400
 STOREFRONT_ALT = (
     "Mặt tiền cửa hàng Vạn Phát tại KĐT Mỹ Gia, Nam Nha Trang"
     " — văn phòng phẩm, nước uống, điện gia dụng và photocopy"
 )
 STOREFRONT_IMAGE = f"{SITE}/assets/{STOREFRONT_STEM}.jpg"
 # Same file as schema image. Query only busts sitemap/HTML caches after the sign text edit.
-STOREFRONT_CACHE = "2026101719"
-# Pin measured for the published Mỹ Gia address. Do not swap in another street line.
-GEO_LAT = "12.237790072249387"
-GEO_LNG = "109.16637827055754"
+STOREFRONT_CACHE = "20261219"
+# Pin confirmed on Google Business Profile 19/12/2026 for Đường số 20, KĐT Mỹ Gia.
+GEO_LAT = "12.2378974"
+GEO_LNG = "109.1662073"
 ORG_ID = f"{SITE}/#organization"
 
 # Search Console HTML-tag token. Set this one value and rerun the generator to
@@ -79,7 +79,7 @@ VAT_NOTE = ""
 # Public profile URLs (Facebook page, Zalo OA, Google Maps place). Leave empty
 # until the owner supplies them — do not invent profiles.
 SAME_AS: list[str] = []
-# Pin confirmed 15/10/2026 for the published address (KĐT Mỹ Gia). The site has
+# Pin confirmed 19/12/2026 for the published address (KĐT Mỹ Gia). The site has
 # no posted opening hours, so OPENING_HOURS stays unset and is omitted.
 GEO = {"latitude": GEO_LAT, "longitude": GEO_LNG}
 OPENING_HOURS = None
@@ -114,7 +114,7 @@ STREETVIEW_PANO_LAT = "12.237753056286802"
 STREETVIEW_PANO_LNG = "109.16614638042242"
 STREETVIEW_URL = (
     "https://www.google.com/maps/@?api=1&map_action=pano"
-    f"&pano={STREETVIEW_PANO}&heading={STREETVIEW_HEADING}"
+    f"&pano={STREETVIEW_PANO}&viewpoint={MAPS_QUERY}&heading={STREETVIEW_HEADING}"
     f"&pitch={STREETVIEW_PITCH}&fov=90"
 )
 STREETVIEW_EMBED_SRC = (
@@ -2724,6 +2724,21 @@ def pin_storefront_picture(text: str) -> str:
         rf"\1?v={STOREFRONT_CACHE}",
         text,
     )
+    text = re.sub(
+        rf'({re.escape(STOREFRONT_STEM)}\.jpg\?v={STOREFRONT_CACHE}"[^>]*width=")\d+(" height=")\d+"',
+        rf'\g<1>{STOREFRONT_W}\g<2>{STOREFRONT_H}"',
+        text,
+    )
+    text = re.sub(
+        r'(<meta property="og:image:width" content=")\d+(")',
+        rf"\g<1>{STOREFRONT_W}\2",
+        text,
+    )
+    text = re.sub(
+        r'(<meta property="og:image:height" content=")\d+(")',
+        rf"\g<1>{STOREFRONT_H}\2",
+        text,
+    )
     if f"{STOREFRONT_STEM}.avif" in text:
         return text
     pattern = re.compile(
@@ -2741,6 +2756,21 @@ def pin_storefront_picture(text: str) -> str:
     return pattern.sub(repl, text)
 
 
+def pin_company_place(text: str) -> str:
+    """Keep static pages on the published Mỹ Gia pin, maps links, and Street View URL."""
+    text = text.replace("12.237790072249387", GEO_LAT)
+    text = text.replace("109.16637827055754", GEO_LNG)
+    old_street = (
+        "https://www.google.com/maps/@?api=1&amp;map_action=pano"
+        f"&amp;pano={STREETVIEW_PANO}&amp;heading={STREETVIEW_HEADING}"
+        f"&amp;pitch={STREETVIEW_PITCH}&amp;fov=90"
+    )
+    text = text.replace(old_street, STREETVIEW_URL.replace("&", "&amp;"))
+    old_street_raw = old_street.replace("&amp;", "&")
+    text = text.replace(old_street_raw, STREETVIEW_URL)
+    return text
+
+
 def refresh_static_chrome(text: str, prefix: str = "") -> str:
     updated = strip_google_fonts(text)
     if 'as="font"' not in updated and 'rel="stylesheet" href="' in updated:
@@ -2754,6 +2784,7 @@ def refresh_static_chrome(text: str, prefix: str = "") -> str:
         f"<small>{esc(LOGO_TAGLINE)}</small>",
     )
     updated = pin_storefront_picture(updated)
+    updated = pin_company_place(updated)
     updated = re.sub(r"styles\.css\?v=\d+", f"styles.css?v={CSS_V}", updated)
     updated = re.sub(r"main\.js(?:\?v=\d+)?(?=\")", f"main.js?v={CSS_V}", updated)
     updated = re.sub(r"catalog-paths\.js(?:\?v=\d+)?(?=\")", f"catalog-paths.js?v={CSS_V}", updated)
