@@ -9,7 +9,7 @@
 3. CNAME đúng vanphatcompany.vn và chữ «Đặt hàng online» không trở lại HTML/JS.
 4. Hằng công ty trong generator: tên, địa chỉ Mỹ Gia (không Phước Hải),
    hotline duy nhất 0398269399, nhãn Hotline / CSKH, trên bề mặt
-   liên hệ, tọa độ 12.237790 / 109.166378, Street View đã chốt.
+   liên hệ, tọa độ 12.2378974 / 109.1662073, Street View đã chốt.
 5. Tìm chat (`scripts/test_chat_search.js`) lọc từ hỏi còn dấu, không
    gợi ý món giá 0 (kể cả món đầu nhóm), và không báo khách 0đ.
    Giỏ và sổ đơn (`scripts/test_cart_quote.js`) hiện «Liên hệ báo giá»
@@ -339,9 +339,9 @@ def check_company(errors: list[str]) -> None:
         errors.append("HOTLINE_LABEL phải là Hotline / CSKH")
     lat = assigned(text, "GEO_LAT") or ""
     lng = assigned(text, "GEO_LNG") or ""
-    if not lat.startswith("12.237790"):
+    if not lat.startswith("12.2378974"):
         errors.append(f"GEO_LAT sai: {lat or 'trống'}")
-    if not lng.startswith("109.166378"):
+    if not lng.startswith("109.1662073"):
         errors.append(f"GEO_LNG sai: {lng or 'trống'}")
     if "LocalBusiness" not in text:
         errors.append("generator thiếu schema LocalBusiness")
