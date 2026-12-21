@@ -2,52 +2,52 @@
   "items": [
     {
       "hang": 1,
-      "ma": "VP336",
-      "ten": "Nước suối Vikoda (350ml)",
-      "href": "san-pham/vp336-nuoc-suoi-vikoda-350ml.html",
-      "gia": 5000
-    },
-    {
-      "hang": 2,
       "ma": "VP211",
       "ten": "Giấy A4 70 gsm Supreme",
       "href": "san-pham/vp211-giay-a4-70-gsm-supreme.html",
       "gia": 69000
     },
     {
+      "hang": 2,
+      "ma": "VP336",
+      "ten": "Nước suối Vikoda (350ml)",
+      "href": "san-pham/vp336-nuoc-suoi-vikoda-350ml.html",
+      "gia": 5000
+    },
+    {
       "hang": 3,
-      "ma": "VP209",
-      "ten": "Giấy A4 70 gsm Quality",
-      "href": "san-pham/vp209-giay-a4-70-gsm-quality.html",
-      "gia": 66000
-    },
-    {
-      "hang": 4,
-      "ma": "VP327",
-      "ten": "Note nhựa 5 màu (Pronoti)",
-      "href": "san-pham/vp327-note-nhua-5-mau-pronoti.html",
-      "gia": 13000
-    },
-    {
-      "hang": 5,
       "ma": "VP206",
       "ten": "Giấy A4 70 gsm IK plus",
       "href": "san-pham/vp206-giay-a4-70-gsm-ik-plus.html",
       "gia": 69000
     },
     {
-      "hang": 6,
-      "ma": "VP098",
-      "ten": "Bìa nút F4 (My Clear A4)",
-      "href": "san-pham/vp098-bia-nut-f4-my-clear-a4.html",
-      "gia": 3500
+      "hang": 4,
+      "ma": "VP151",
+      "ten": "Bút Unibal Eye UB - 150 (Xanh)",
+      "href": "san-pham/vp151-but-unibal-eye-ub-150-xanh.html",
+      "gia": 37000
     },
     {
-      "hang": 7,
+      "hang": 5,
       "ma": "VP160",
       "ten": "Bút xóa TL-CP02 (hộp 10c)",
       "href": "san-pham/vp160-but-xoa-tl-cp02-hop-10c.html",
       "gia": 22000
+    },
+    {
+      "hang": 6,
+      "ma": "VP060",
+      "ten": "Băng xóa wh-v trộn màu",
+      "href": "san-pham/vp060-bang-xoa-wh-v-tron-mau.html",
+      "gia": 25000
+    },
+    {
+      "hang": 7,
+      "ma": "VP098",
+      "ten": "Bìa nút F4 (My Clear A4)",
+      "href": "san-pham/vp098-bia-nut-f4-my-clear-a4.html",
+      "gia": 3500
     },
     {
       "hang": 8,
@@ -58,17 +58,17 @@
     },
     {
       "hang": 9,
-      "ma": "VP028",
-      "ten": "Băng keo 2 mặt 2.4F",
-      "href": "san-pham/vp028-bang-keo-2-mat-2-4f.html",
-      "gia": 6500
-    },
-    {
-      "hang": 10,
       "ma": "VP665",
       "ten": "Khăn giấy lụa Bless You ALaVie (2 lớp 180M)",
       "href": "san-pham/vp665-khan-giay-lua-bless-you-alavie-2-lop-180m.html",
       "gia": 27000
+    },
+    {
+      "hang": 10,
+      "ma": "VP626",
+      "ten": "Giấy A4 70 gsm Copy",
+      "href": "san-pham/vp626-giay-a4-70-gsm-copy.html",
+      "gia": 69000
     }
   ]
 }
