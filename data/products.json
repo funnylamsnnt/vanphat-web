@@ -289,7 +289,7 @@
       "dvt": "Ram",
       "gia": 69000,
       "anh": "https://lh3.googleusercontent.com/d/16OVwFlUO-TrYTNHbAqiBvffc9gfPhyDd",
-      "ton": 667,
+      "ton": 647,
       "thuongHieu": "IK Plus"
     },
     {
@@ -673,7 +673,7 @@
       "dvt": "Xấp",
       "gia": 9500,
       "anh": "https://lh3.googleusercontent.com/d/10FV-sto8b-ByayF0862v2cC07pHAusFh",
-      "ton": 81,
+      "ton": 78,
       "thuongHieu": "Bitex",
       "quyCach": "100 tờ/xấp"
     },
@@ -882,7 +882,7 @@
       "dvt": "Cái",
       "gia": 18000,
       "anh": "https://lh3.googleusercontent.com/d/12xENjtM7qXC5aJwLaMudE9euZRwIHE5U",
-      "ton": 50
+      "ton": 30
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1468,7 +1468,7 @@
       "dvt": "Hộp",
       "gia": 4500,
       "anh": "https://lh3.googleusercontent.com/d/1bv-Y0dCFqVksvQDnGO35yIpMmWMe84bJ",
-      "ton": 398
+      "ton": 378
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1482,6 +1482,18 @@
       "anh": "https://lh3.googleusercontent.com/d/1O2OtsRG2JhJpdKAtoWtkCzhzUr474oSh",
       "ton": 15,
       "thuongHieu": "Deli"
+    },
+    {
+      "nhom": "Bìa Hồ Sơ",
+      "nhomId": "bia-ho-so",
+      "linhVucId": "vpp",
+      "linhVucTen": "Văn phòng phẩm",
+      "ma": "VP700",
+      "ten": "Bìa 3 dây 15cm",
+      "dvt": "Cái",
+      "gia": 20000,
+      "anh": "https://lh3.googleusercontent.com/d/1leBB6eYDlFsZpq8NDgTmBOoQnMi-bGX6",
+      "ton": 0
     },
     {
       "nhom": "Bút & Mực",
@@ -1639,7 +1651,7 @@
       "dvt": "Cây",
       "gia": 9000,
       "anh": "https://lh3.googleusercontent.com/d/18w2z1oUUCaUdrbOIlCSqm4K-GiRpqaJI",
-      "ton": 300,
+      "ton": 280,
       "thuongHieu": "Thiên Long"
     },
     {
@@ -1730,7 +1742,7 @@
       "dvt": "Cây",
       "gia": 10000,
       "anh": "https://lh3.googleusercontent.com/d/153uYES86G3O8GBCSudgRCGQuKc3NiZYZ",
-      "ton": 139,
+      "ton": 136,
       "thuongHieu": "FlexOffice"
     },
     {
@@ -1861,7 +1873,7 @@
       "dvt": "Cây",
       "gia": 69000,
       "anh": "https://lh3.googleusercontent.com/d/1eNfsAa75tIkJk5N4ss9FeA_g3-bZ8y_D",
-      "ton": 0,
+      "ton": -4,
       "thuongHieu": "Uni-ball"
     },
     {
@@ -1964,7 +1976,7 @@
       "dvt": "Cây",
       "gia": 9500,
       "anh": "https://lh3.googleusercontent.com/d/1ROjqqU5bQ2efHSBUfRjtBw8QrDH6WMhZ",
-      "ton": 1580,
+      "ton": 1575,
       "thuongHieu": "Thiên Long"
     },
     {
@@ -2055,7 +2067,7 @@
       "dvt": "Cây",
       "gia": 22000,
       "anh": "https://lh3.googleusercontent.com/d/1uKutKE8xEsFxMGyjZMOgqZw57yfE41WZ",
-      "ton": 1488,
+      "ton": 1486,
       "thuongHieu": "Thiên Long",
       "quyCach": "10 cây/hộp"
     },
@@ -2838,7 +2850,7 @@
       "dvt": "Cuộn",
       "gia": 14000,
       "anh": "https://lh3.googleusercontent.com/d/1OfeAwXL_GdjyBTj-pXJjw8OT1lQDYQJV",
-      "ton": 16
+      "ton": 13
     },
     {
       "nhom": "Băng Keo",
@@ -3368,7 +3380,7 @@
       "dvt": "Cây",
       "gia": 25000,
       "anh": "https://lh3.googleusercontent.com/d/1OHfuzYGI9rZc9tQnOeUwpkJywyWxHULv",
-      "ton": 0,
+      "ton": -2,
       "thuongHieu": "PLUS"
     },
     {
@@ -3456,7 +3468,7 @@
       "dvt": "Cái",
       "gia": 38000,
       "anh": "https://lh3.googleusercontent.com/d/1gASeQY1GuPPuagv1iw6WwnMwQzIJ_REk",
-      "ton": 37
+      "ton": 34
     },
     {
       "nhom": "Dụng cụ VP",
@@ -3666,7 +3678,7 @@
       "dvt": "Cái",
       "gia": 25000,
       "anh": "https://lh3.googleusercontent.com/d/1-GKHejrD3u8N3DystCxA0Kvbi4tWI2eM",
-      "ton": 5
+      "ton": 2
     },
     {
       "nhom": "Dụng cụ VP",
@@ -3903,7 +3915,7 @@
       "dvt": "Cái",
       "gia": 15000,
       "anh": "https://lh3.googleusercontent.com/d/1Jt9a0C0EF5NZH9weQ3tyKOOYYQZPanH1",
-      "ton": 24,
+      "ton": 23,
       "thuongHieu": "KW-triO"
     },
     {
@@ -4090,7 +4102,7 @@
       "dvt": "Cái",
       "gia": 53000,
       "anh": "https://lh3.googleusercontent.com/d/1XEN5T0LVxqdPd9r4qlOOCTDZcz_yWkCh",
-      "ton": 9
+      "ton": 8
     },
     {
       "nhom": "Dụng cụ VP",
@@ -4226,7 +4238,7 @@
       "dvt": "Vỉ",
       "gia": 30000,
       "anh": "https://lh3.googleusercontent.com/d/1RcGr5O0MvtcADpZw2v5zPiYPPRnOasYe",
-      "ton": 45,
+      "ton": 44,
       "quyCach": "1 cây/vỉ"
     },
     {
@@ -4673,7 +4685,7 @@
       "dvt": "Cái",
       "gia": 99000,
       "anh": "https://lh3.googleusercontent.com/d/1a_xZgKvqJGXDwgD88LWFsaZU73Sfuo6C",
-      "ton": 2,
+      "ton": 1,
       "thuongHieu": "Thiên Long"
     },
     {
@@ -4762,7 +4774,7 @@
       "dvt": "Xấp",
       "gia": 13000,
       "anh": "https://lh3.googleusercontent.com/d/11jOE3ZSBV70FmQzeXNKA42agyk_ilgIJ",
-      "ton": 10,
+      "ton": 5,
       "thuongHieu": "Pronoti"
     },
     {
@@ -5679,7 +5691,7 @@
       "dvt": "Cái",
       "gia": 196000,
       "anh": "https://lh3.googleusercontent.com/d/18EQNVyalRCBS0sP7vS-bj5nUqagcuXll",
-      "ton": 0
+      "ton": -2
     },
     {
       "nhom": "Dụng cụ VP",
@@ -6069,7 +6081,7 @@
       "dvt": "Chai",
       "gia": 10000,
       "anh": "https://lh3.googleusercontent.com/d/1-0Zz6Shrl7i_LAx32y-WLUYEA4VYiP1P",
-      "ton": 0,
+      "ton": 24,
       "thuongHieu": "Revive"
     },
     {
@@ -7525,7 +7537,7 @@
       "dvt": "Chai",
       "gia": 48000,
       "anh": "",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -7537,7 +7549,7 @@
       "dvt": "Chai",
       "gia": 48000,
       "anh": "",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -7549,7 +7561,7 @@
       "dvt": "Chai",
       "gia": 48000,
       "anh": "",
-      "ton": 0
+      "ton": 3
     },
     {
       "nhom": "Gia dụng",
@@ -7801,7 +7813,7 @@
       "dvt": "Cây",
       "gia": 62000,
       "anh": "https://lh3.googleusercontent.com/d/1EHDKMtB1IRcQRnql-RV3MqbtrOY1aZJu",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Gia dụng",
@@ -7825,7 +7837,7 @@
       "dvt": "Cây",
       "gia": 45000,
       "anh": "https://lh3.googleusercontent.com/d/1aNvAD51DDxJiwrsPdoo3dDeW8M4roviZ",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -8101,7 +8113,7 @@
       "dvt": "Cái",
       "gia": 12000,
       "anh": "https://lh3.googleusercontent.com/d/1Yl8X-9tPbymHteH_SQnj6cV3fXT_Dl3I",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -8113,7 +8125,7 @@
       "dvt": "Cái",
       "gia": 89000,
       "anh": "https://lh3.googleusercontent.com/d/1eFk6GKxQAKgyNxY7YOZahTOGFHhmSC9D",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Gia dụng",
