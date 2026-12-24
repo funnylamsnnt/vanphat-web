@@ -8,7 +8,7 @@
     "since": "2026-10-18",
     "role": "Nguồn từ 18/10/2026. Apps Script dong-bo-2-chieu là chỗ duy nhất ghi bản Excel.",
     "modifiedTime": "2026-11-19T07:28:04.448Z",
-    "sheetModifiedTime": "2026-12-23T06:16:08.737Z",
+    "sheetModifiedTime": "2026-12-24T07:47:45.068Z",
     "lastSource": {
       "type": "google_sheet",
       "fileId": "1Hwslun92TLrhXAMgiVDdd6wyvVXP6sqOQbuTKiLKRrM",
@@ -32,8 +32,8 @@
   },
   "web": {
     "repo": "funnylamsnnt/vanphat-web",
-    "lastSyncAt": "2026-12-23T00:21:06Z",
-    "lastSyncNote": "23/12 07:2x ICT (Sheet trực tiếp, modified 2026-12-23T00:18:19.129Z): +2 mã mới (VP698 Bấm kim KW-triO 05566 56.000đ; VP699 Kệ nhựa trượt 3 tầng Xukiva 169-3 giá trống/0đ), không gỡ mã, không đổi giá/tên/slug/ảnh, chỉ đổi tồn kho 26 mã; 644 SP (54 loại trừ); check_rules + check_seo + unittest xanh.",
+    "lastSyncAt": "2026-12-24T14:15:07Z",
+    "lastSyncNote": "24/12 21:15 ICT (Sheet trực tiếp, modified 2026-12-24T07:47:45.068Z): 645 SP (54 loại trừ), không thêm/gỡ/đổi giá/tên/slug/ảnh; đổi tồn kho 37 mã (31 mã 0->dương nên schema InStock, 2 mã âm mới VP695 -60, VP700 -20); check_rules + check_seo + unittest xanh.",
     "lastSyncResult": {
       "changed": true,
       "count": 633,

@@ -882,7 +882,7 @@
       "dvt": "Cái",
       "gia": 18000,
       "anh": "https://lh3.googleusercontent.com/d/12xENjtM7qXC5aJwLaMudE9euZRwIHE5U",
-      "ton": 50
+      "ton": 40
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1187,7 +1187,7 @@
       "dvt": "Xấp",
       "gia": 39000,
       "anh": "https://lh3.googleusercontent.com/d/1kz1k9PMThs5vw5nzM5gIiQAnzhRckqAQ",
-      "ton": 60,
+      "ton": 59,
       "quyCach": "100 cái/xấp"
     },
     {
@@ -1468,7 +1468,7 @@
       "dvt": "Hộp",
       "gia": 4500,
       "anh": "https://lh3.googleusercontent.com/d/1bv-Y0dCFqVksvQDnGO35yIpMmWMe84bJ",
-      "ton": 378
+      "ton": 375
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1493,7 +1493,7 @@
       "dvt": "Cái",
       "gia": 20000,
       "anh": "https://lh3.googleusercontent.com/d/1FTDHOxrlQpP4KMUm6I9pgKjLDefrRjAj",
-      "ton": 0
+      "ton": -20
     },
     {
       "nhom": "Bút & Mực",
@@ -3848,7 +3848,7 @@
       "dvt": "Cái",
       "gia": 4500,
       "anh": "https://lh3.googleusercontent.com/d/1RaaxtgGyJbXt784wbMxmu6-_cJ2ltw8J",
-      "ton": -3,
+      "ton": 0,
       "thuongHieu": "FlexOffice"
     },
     {
@@ -5849,7 +5849,7 @@
       "dvt": "Chai",
       "gia": 5000,
       "anh": "https://lh3.googleusercontent.com/d/1ehwN1SCLxK5IWDJ8pMOmEivhNmQ1XKrq",
-      "ton": 0,
+      "ton": 24,
       "thuongHieu": "Aquafina"
     },
     {
@@ -5977,7 +5977,7 @@
       "dvt": "Lon",
       "gia": 13000,
       "anh": "https://lh3.googleusercontent.com/d/1vTNKjybJNCMJT-d_dpRzv2LyAiE7Eb4Z",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Red Bull"
     },
     {
@@ -5990,7 +5990,7 @@
       "dvt": "Chai",
       "gia": 8000,
       "anh": "https://lh3.googleusercontent.com/d/1WQgof7xqEqjOeJs1m4brN-ZMjSZgOs9x",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Pepsi"
     },
     {
@@ -6003,7 +6003,7 @@
       "dvt": "Chai",
       "gia": 8000,
       "anh": "https://lh3.googleusercontent.com/d/1I2xbEvR_keWsPmJR5H4_ljPueTnS1QBI",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "7Up"
     },
     {
@@ -6016,7 +6016,7 @@
       "dvt": "Chai",
       "gia": 8000,
       "anh": "https://lh3.googleusercontent.com/d/1TCP-HsBCRYC0caEKcHyJ06j6bQIa91Xb",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Mirinda"
     },
     {
@@ -6029,7 +6029,7 @@
       "dvt": "Chai",
       "gia": 10000,
       "anh": "https://lh3.googleusercontent.com/d/15lx-F6QAH6eEkx7rEHu07NmUHwsD2wA6",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Nutriboost"
     },
     {
@@ -6042,7 +6042,7 @@
       "dvt": "Chai",
       "gia": 10000,
       "anh": "https://lh3.googleusercontent.com/d/1TFyTyPOtjo6YYvXiKHmfwRQgJ-46Z4ox",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Nutriboost"
     },
     {
@@ -6068,7 +6068,7 @@
       "dvt": "Chai",
       "gia": 8000,
       "anh": "https://lh3.googleusercontent.com/d/15tDiyfIVygN7nIasZvtf_CbMMBTAxx9T",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Mirinda"
     },
     {
@@ -6094,7 +6094,7 @@
       "dvt": "Chai",
       "gia": 12000,
       "anh": "https://lh3.googleusercontent.com/d/1H8Utbj7hEPQzxEbTuySLmaBOIpHhLSTw",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Revive"
     },
     {
@@ -6107,7 +6107,7 @@
       "dvt": "Chai",
       "gia": 9000,
       "anh": "https://lh3.googleusercontent.com/d/1Mid6TFjAe65XD9yED8DW7oBERTW20QSW",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Aquarius"
     },
     {
@@ -6276,7 +6276,7 @@
       "dvt": "Lon",
       "gia": 10000,
       "anh": "https://lh3.googleusercontent.com/d/1dJx3NCSPVCegR0HqyatY2u6IK7-1lQba",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Wonderfarm"
     },
     {
@@ -6769,7 +6769,7 @@
       "dvt": "Chai",
       "gia": 11000,
       "anh": "",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6913,7 +6913,7 @@
       "dvt": "Hủ",
       "gia": 30000,
       "anh": "https://lh3.googleusercontent.com/d/19QLaCMvbRbV12uyOjvpJ_2xaqvmkSj5m",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "TP Khác",
@@ -7501,7 +7501,7 @@
       "dvt": "Chai",
       "gia": 48000,
       "anh": "https://lh3.googleusercontent.com/d/17LczTbFoYVBKXEE1JIIzGkCc3iM2CVq6",
-      "ton": 0
+      "ton": 3
     },
     {
       "nhom": "Gia dụng",
@@ -7513,7 +7513,7 @@
       "dvt": "Chai",
       "gia": 48000,
       "anh": "",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -7525,7 +7525,7 @@
       "dvt": "Chai",
       "gia": 48000,
       "anh": "",
-      "ton": 0
+      "ton": 1
     },
     {
       "nhom": "Gia dụng",
@@ -7657,7 +7657,7 @@
       "dvt": "Cuộn",
       "gia": 9500,
       "anh": "https://lh3.googleusercontent.com/d/1DGdJcstBpzu4Y-JAlUUSj95uuy8YArY_",
-      "ton": 0
+      "ton": 400
     },
     {
       "nhom": "Gia dụng",
@@ -7825,7 +7825,7 @@
       "dvt": "Đôi",
       "gia": 44000,
       "anh": "https://lh3.googleusercontent.com/d/1szjv4Q_NT4J7AZzgur6AZ_fEzJ8pNP4T",
-      "ton": 0
+      "ton": 3
     },
     {
       "nhom": "Gia dụng",
@@ -7849,7 +7849,7 @@
       "dvt": "Bộ",
       "gia": 386000,
       "anh": "https://lh3.googleusercontent.com/d/1dwysxl0lcUd1h0_t-Wom4meSenQaFby8",
-      "ton": 0
+      "ton": 1
     },
     {
       "nhom": "Gia dụng",
@@ -7861,7 +7861,7 @@
       "dvt": "Bộ",
       "gia": 739000,
       "anh": "https://lh3.googleusercontent.com/d/1-CxyGzEOvQtbiK9w9qPvxpPqv7yV26WW",
-      "ton": 0
+      "ton": 1
     },
     {
       "nhom": "Gia dụng",
@@ -7957,7 +7957,7 @@
       "dvt": "Lốc",
       "gia": 82000,
       "anh": "https://lh3.googleusercontent.com/d/1hc7duyuveCIUkO-NWwG5AYaeuyUICU-r",
-      "ton": 0
+      "ton": 8
     },
     {
       "nhom": "Gia dụng",
@@ -7969,7 +7969,7 @@
       "dvt": "Lốc",
       "gia": 82000,
       "anh": "https://lh3.googleusercontent.com/d/1CvVD7VIC4rGO81S4r6ZC_abhSPDPIjQb",
-      "ton": 0
+      "ton": 8
     },
     {
       "nhom": "Gia dụng",
@@ -7981,7 +7981,7 @@
       "dvt": "Lốc",
       "gia": 82000,
       "anh": "https://lh3.googleusercontent.com/d/11jbLb5PjDaaXLki6-zIfn0euIU3_8BVK",
-      "ton": 0
+      "ton": 3
     },
     {
       "nhom": "Gia dụng",
@@ -7993,7 +7993,7 @@
       "dvt": "Cái",
       "gia": 26000,
       "anh": "https://lh3.googleusercontent.com/d/1ddsxxQxVtP8S5tq7sBXwN8gCjrEvBIBD",
-      "ton": 0
+      "ton": 30
     },
     {
       "nhom": "Gia dụng",
@@ -8017,7 +8017,7 @@
       "dvt": "Chai",
       "gia": 25000,
       "anh": "https://lh3.googleusercontent.com/d/1pUtfDHMlNdawsI908aZWNFLo8HF5EAFd",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -8029,7 +8029,7 @@
       "dvt": "Chai",
       "gia": 38000,
       "anh": "https://lh3.googleusercontent.com/d/1LhR5JpA6WFwqh3PK_M34FtPaoT1sItYm",
-      "ton": 0
+      "ton": 3
     },
     {
       "nhom": "Gia dụng",
@@ -8077,7 +8077,7 @@
       "dvt": "Cái",
       "gia": 26000,
       "anh": "https://lh3.googleusercontent.com/d/1EoBev6a9hdGH89BNMW1SIpBqU4-ETRm-",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -8089,7 +8089,7 @@
       "dvt": "Cái",
       "gia": 19000,
       "anh": "https://lh3.googleusercontent.com/d/11UQg8SZpY8BR7cGVHDgZv2PCfAwLrcrY",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -8101,7 +8101,7 @@
       "dvt": "Cái",
       "gia": 76000,
       "anh": "https://lh3.googleusercontent.com/d/1HcEbal7S-6adnvqE9Z4p5HwgUljzmTAO",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -8137,7 +8137,7 @@
       "dvt": "Bịch",
       "gia": 182000,
       "anh": "https://lh3.googleusercontent.com/d/1ayqZsdMFBBQegp3wSlolLnhwJifaRk8G",
-      "ton": 0
+      "ton": 1
     },
     {
       "nhom": "Gia dụng",
@@ -8173,7 +8173,7 @@
       "dvt": "Cái",
       "gia": 296000,
       "anh": "https://lh3.googleusercontent.com/d/15ELE2CJkQa-l_moJ-2u6WwpqONR6XR5T",
-      "ton": 0
+      "ton": 1
     },
     {
       "nhom": "Gia dụng",
@@ -8197,7 +8197,7 @@
       "dvt": "Cuộn",
       "gia": 4500,
       "anh": "https://lh3.googleusercontent.com/d/1SQz9JKGdw4lBvDJp82dQrpufKuNp2S7K",
-      "ton": 0,
+      "ton": -60,
       "thuongHieu": "TL",
       "quyCach": "Hộp 12 cây"
     }
