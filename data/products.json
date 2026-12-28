@@ -443,7 +443,7 @@
       "dvt": "Ram",
       "gia": 36000,
       "anh": "https://lh3.googleusercontent.com/d/1Eb114kKdzze0FVggw1GskdF-nPQf9Aov",
-      "ton": 100,
+      "ton": 95,
       "thuongHieu": "IK Plus"
     },
     {
@@ -609,7 +609,7 @@
       "dvt": "Xấp",
       "gia": 13000,
       "anh": "https://lh3.googleusercontent.com/d/18OJ6FSGPFW5iEO0sjiAehK7GagEgxKko",
-      "ton": 624,
+      "ton": 602,
       "thuongHieu": "Pronoti"
     },
     {
@@ -687,7 +687,7 @@
       "dvt": "Xấp",
       "gia": 19000,
       "anh": "https://lh3.googleusercontent.com/d/1rzkZUgwvb2vLamy0povUo_nnKw8RcHvZ",
-      "ton": 12,
+      "ton": 10,
       "thuongHieu": "Bitex",
       "quyCach": "100 tờ/xấp"
     },
@@ -882,7 +882,7 @@
       "dvt": "Cái",
       "gia": 18000,
       "anh": "https://lh3.googleusercontent.com/d/12xENjtM7qXC5aJwLaMudE9euZRwIHE5U",
-      "ton": 40
+      "ton": 30
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1187,7 +1187,7 @@
       "dvt": "Xấp",
       "gia": 39000,
       "anh": "https://lh3.googleusercontent.com/d/1kz1k9PMThs5vw5nzM5gIiQAnzhRckqAQ",
-      "ton": 59,
+      "ton": 58,
       "quyCach": "100 cái/xấp"
     },
     {
@@ -1299,7 +1299,7 @@
       "dvt": "Cái",
       "gia": 3500,
       "anh": "https://lh3.googleusercontent.com/d/1paK6cPDuPLiQ4wHMPrwKwCpmkI3ZN-Km",
-      "ton": 1488
+      "ton": 1392
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1493,7 +1493,7 @@
       "dvt": "Cái",
       "gia": 20000,
       "anh": "https://lh3.googleusercontent.com/d/1FTDHOxrlQpP4KMUm6I9pgKjLDefrRjAj",
-      "ton": -20
+      "ton": -40
     },
     {
       "nhom": "Bút & Mực",
@@ -1768,7 +1768,7 @@
       "dvt": "Cây",
       "gia": 11000,
       "anh": "https://lh3.googleusercontent.com/d/1v1f3Id7n2ILA1oj8ZcR-wTo3I7hZmXz_",
-      "ton": 100,
+      "ton": 60,
       "quyCach": "10 cây/hộp"
     },
     {
@@ -1846,7 +1846,7 @@
       "dvt": "Cây",
       "gia": 7000,
       "anh": "https://lh3.googleusercontent.com/d/1jy0EmJeiRIvcY-fAwQ_N1lYSncJrD-fh",
-      "ton": 200,
+      "ton": 70,
       "thuongHieu": "Thiên Long",
       "quyCach": "20 cây/hộp"
     },
@@ -5903,7 +5903,7 @@
       "dvt": "Chai",
       "gia": 5000,
       "anh": "https://lh3.googleusercontent.com/d/1WYNHupNdid6fpssYesEQ--qSjolrTUh8",
-      "ton": 0,
+      "ton": -240,
       "thuongHieu": "Vikoda"
     },
     {
@@ -5916,7 +5916,7 @@
       "dvt": "Chai",
       "gia": 6000,
       "anh": "https://lh3.googleusercontent.com/d/1AmkLy1IiGeL9CpAbV5k4cD7OSByOJsii",
-      "ton": 0,
+      "ton": -480,
       "thuongHieu": "Vikoda"
     },
     {
@@ -5990,7 +5990,7 @@
       "dvt": "Chai",
       "gia": 8000,
       "anh": "https://lh3.googleusercontent.com/d/1WQgof7xqEqjOeJs1m4brN-ZMjSZgOs9x",
-      "ton": 6,
+      "ton": 12,
       "thuongHieu": "Pepsi"
     },
     {
@@ -6172,7 +6172,7 @@
       "dvt": "Lon",
       "gia": 11000,
       "anh": "https://lh3.googleusercontent.com/d/1CgkSN2czVDmKf_9uhIHiYeuBNOmMFcxN",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Coca-Cola"
     },
     {
@@ -6913,7 +6913,7 @@
       "dvt": "Hủ",
       "gia": 30000,
       "anh": "https://lh3.googleusercontent.com/d/19QLaCMvbRbV12uyOjvpJ_2xaqvmkSj5m",
-      "ton": 6
+      "ton": 18
     },
     {
       "nhom": "TP Khác",
@@ -8197,7 +8197,7 @@
       "dvt": "Cuộn",
       "gia": 4500,
       "anh": "https://lh3.googleusercontent.com/d/1SQz9JKGdw4lBvDJp82dQrpufKuNp2S7K",
-      "ton": -60,
+      "ton": -120,
       "thuongHieu": "TL",
       "quyCach": "Hộp 12 cây"
     }
