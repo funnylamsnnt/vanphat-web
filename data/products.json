@@ -289,7 +289,7 @@
       "dvt": "Ram",
       "gia": 69000,
       "anh": "https://lh3.googleusercontent.com/d/16OVwFlUO-TrYTNHbAqiBvffc9gfPhyDd",
-      "ton": 647,
+      "ton": 612,
       "thuongHieu": "IK Plus"
     },
     {
@@ -430,7 +430,7 @@
       "dvt": "Ram",
       "gia": 125000,
       "anh": "https://lh3.googleusercontent.com/d/1VR1A7Ccq7nhcmQPy_OwxOlY4YavAShYI",
-      "ton": 0,
+      "ton": -24,
       "thuongHieu": "PaperOne"
     },
     {
@@ -609,7 +609,7 @@
       "dvt": "Xấp",
       "gia": 13000,
       "anh": "https://lh3.googleusercontent.com/d/18OJ6FSGPFW5iEO0sjiAehK7GagEgxKko",
-      "ton": 602,
+      "ton": 554,
       "thuongHieu": "Pronoti"
     },
     {
@@ -687,7 +687,7 @@
       "dvt": "Xấp",
       "gia": 19000,
       "anh": "https://lh3.googleusercontent.com/d/1rzkZUgwvb2vLamy0povUo_nnKw8RcHvZ",
-      "ton": 10,
+      "ton": 0,
       "thuongHieu": "Bitex",
       "quyCach": "100 tờ/xấp"
     },
@@ -894,7 +894,7 @@
       "dvt": "Cái",
       "gia": 22000,
       "anh": "https://lh3.googleusercontent.com/d/1orgR3oDiEDpkk3WDsiLcqXbRXWkOWYUf",
-      "ton": 50
+      "ton": 45
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1162,7 +1162,7 @@
       "dvt": "Cái",
       "gia": 1900,
       "anh": "https://lh3.googleusercontent.com/d/1yYTiG8a8MRxIha-AzoF7SsY2AikLk57p",
-      "ton": 1300
+      "ton": 1100
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1299,7 +1299,7 @@
       "dvt": "Cái",
       "gia": 3500,
       "anh": "https://lh3.googleusercontent.com/d/1paK6cPDuPLiQ4wHMPrwKwCpmkI3ZN-Km",
-      "ton": 1392
+      "ton": 1140
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1335,7 +1335,7 @@
       "dvt": "Xấp",
       "gia": 45000,
       "anh": "https://lh3.googleusercontent.com/d/1x5Isl9iD6F3FcaZWEnj1xHYtP-ZFE_Zp",
-      "ton": 102
+      "ton": 97
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -1533,7 +1533,7 @@
       "dvt": "Cây",
       "gia": 7000,
       "anh": "https://lh3.googleusercontent.com/d/1MimVXqvgKviTMKaXIcd__eE6bHKd8xDU",
-      "ton": 264,
+      "ton": 252,
       "thuongHieu": "Pilot",
       "quyCach": "12 cây/hộp"
     },
@@ -1599,7 +1599,7 @@
       "dvt": "Cây",
       "gia": 4500,
       "anh": "https://lh3.googleusercontent.com/d/1lG-KgIvAIB1WdSkFagYLEB7aYdsKrdhT",
-      "ton": 300,
+      "ton": 280,
       "thuongHieu": "Thiên Long"
     },
     {
@@ -1612,7 +1612,7 @@
       "dvt": "Cây",
       "gia": 4500,
       "anh": "https://lh3.googleusercontent.com/d/13iz1K38V173AhI_1uI7G3Dtv2ucJZJgd",
-      "ton": 0,
+      "ton": -20,
       "thuongHieu": "Thiên Long"
     },
     {
@@ -1716,7 +1716,7 @@
       "dvt": "cây",
       "gia": 5500,
       "anh": "https://lh3.googleusercontent.com/d/1IUaAQEBnB6QnRo-U32wV5O2jqqIagRZP",
-      "ton": 120,
+      "ton": 96,
       "thuongHieu": "Thiên Long"
     },
     {
@@ -1742,7 +1742,7 @@
       "dvt": "Cây",
       "gia": 10000,
       "anh": "https://lh3.googleusercontent.com/d/153uYES86G3O8GBCSudgRCGQuKc3NiZYZ",
-      "ton": 136,
+      "ton": 126,
       "thuongHieu": "FlexOffice"
     },
     {
@@ -1846,7 +1846,7 @@
       "dvt": "Cây",
       "gia": 7000,
       "anh": "https://lh3.googleusercontent.com/d/1jy0EmJeiRIvcY-fAwQ_N1lYSncJrD-fh",
-      "ton": 70,
+      "ton": -10,
       "thuongHieu": "Thiên Long",
       "quyCach": "20 cây/hộp"
     },
@@ -1873,7 +1873,7 @@
       "dvt": "Cây",
       "gia": 69000,
       "anh": "https://lh3.googleusercontent.com/d/1eNfsAa75tIkJk5N4ss9FeA_g3-bZ8y_D",
-      "ton": -4,
+      "ton": -28,
       "thuongHieu": "Uni-ball"
     },
     {
@@ -1976,7 +1976,7 @@
       "dvt": "Cây",
       "gia": 9500,
       "anh": "https://lh3.googleusercontent.com/d/1ROjqqU5bQ2efHSBUfRjtBw8QrDH6WMhZ",
-      "ton": 1575,
+      "ton": 1574,
       "thuongHieu": "Thiên Long"
     },
     {
@@ -2015,7 +2015,7 @@
       "dvt": "Cây",
       "gia": 37000,
       "anh": "https://lh3.googleusercontent.com/d/1ldQcdtFzBCM2bq7SfwccCBwCvr41gCcw",
-      "ton": 528,
+      "ton": 476,
       "thuongHieu": "Uni-ball"
     },
     {
@@ -2655,7 +2655,7 @@
       "dvt": "Cuộn",
       "gia": 17000,
       "anh": "https://lh3.googleusercontent.com/d/1YqzD-E3sq6-OhatElnlHCqKUq5M1yker",
-      "ton": 184,
+      "ton": 174,
       "quyCach": "8 cuộn/cây"
     },
     {
@@ -2693,7 +2693,7 @@
       "dvt": "Cuộn",
       "gia": 15000,
       "anh": "https://lh3.googleusercontent.com/d/1ePGemScJvBcWYEivvC78iWebfPfhav2w",
-      "ton": 24,
+      "ton": 21,
       "quyCach": "8 cuộn/cây"
     },
     {
@@ -2850,7 +2850,7 @@
       "dvt": "Cuộn",
       "gia": 14000,
       "anh": "https://lh3.googleusercontent.com/d/1OfeAwXL_GdjyBTj-pXJjw8OT1lQDYQJV",
-      "ton": 13
+      "ton": 7
     },
     {
       "nhom": "Băng Keo",
@@ -3177,7 +3177,7 @@
       "dvt": "Cái",
       "gia": 175000,
       "anh": "https://lh3.googleusercontent.com/d/1k1aN463BwBf3B4_chfA-CZJgIYpCG084",
-      "ton": 8,
+      "ton": 2,
       "thuongHieu": "Double A"
     },
     {
@@ -3329,7 +3329,7 @@
       "dvt": "Cây",
       "gia": 25000,
       "anh": "https://lh3.googleusercontent.com/d/1OHfuzYGI9rZc9tQnOeUwpkJywyWxHULv",
-      "ton": 100
+      "ton": 94
     },
     {
       "nhom": "Dụng cụ VP",
@@ -3444,7 +3444,7 @@
       "dvt": "Cái",
       "gia": 230000,
       "anh": "https://lh3.googleusercontent.com/d/1uaaAMrO0-ORZEjo3UBznHgfh-nB5lFZs",
-      "ton": 2
+      "ton": 1
     },
     {
       "nhom": "Dụng cụ VP",
@@ -3641,7 +3641,7 @@
       "dvt": "Viên",
       "gia": 14000,
       "anh": "https://lh3.googleusercontent.com/d/1ufj89Aw-3TM5A4c-A5EEiIVFiPMPNSH6",
-      "ton": 20
+      "ton": 10
     },
     {
       "nhom": "Dụng cụ VP",
@@ -4151,7 +4151,7 @@
       "dvt": "Lọ",
       "gia": 5000,
       "anh": "https://lh3.googleusercontent.com/d/1EBwXCpHppgzDfl09ztlbAEtk9NrwdR9W",
-      "ton": 132,
+      "ton": 130,
       "quyCach": "12 lọ/khay"
     },
     {
@@ -4276,7 +4276,7 @@
       "dvt": "Hộp",
       "gia": 8000,
       "anh": "https://lh3.googleusercontent.com/d/1sbTLhRDdV_l8EzjdiRtk1ydfjoQXigF8",
-      "ton": 648,
+      "ton": 636,
       "thuongHieu": "G-Star"
     },
     {
@@ -4289,7 +4289,7 @@
       "dvt": "Hộp",
       "gia": 10000,
       "anh": "https://lh3.googleusercontent.com/d/1sbTLhRDdV_l8EzjdiRtk1ydfjoQXigF8",
-      "ton": 418,
+      "ton": 415,
       "thuongHieu": "G-Star"
     },
     {
@@ -4339,7 +4339,7 @@
       "dvt": "Hộp",
       "gia": 20000,
       "anh": "https://lh3.googleusercontent.com/d/1TywEtwJmMVdLuqxoDub2K357drHqwxYR",
-      "ton": 120,
+      "ton": 118,
       "thuongHieu": "G-Star"
     },
     {
@@ -4377,7 +4377,7 @@
       "dvt": "Hộp",
       "gia": 28000,
       "anh": "https://lh3.googleusercontent.com/d/1-IguKuuz_46kXHmO4ptG1RJGKyZIc-Ol",
-      "ton": 10,
+      "ton": 0,
       "thuongHieu": "G-Star"
     },
     {
@@ -4403,7 +4403,7 @@
       "dvt": "Hộp",
       "gia": 32000,
       "anh": "https://lh3.googleusercontent.com/d/1-IguKuuz_46kXHmO4ptG1RJGKyZIc-Ol",
-      "ton": 0,
+      "ton": -10,
       "thuongHieu": "G-Star"
     },
     {
@@ -4442,7 +4442,7 @@
       "dvt": "Hộp",
       "gia": 8000,
       "anh": "https://lh3.googleusercontent.com/d/16PDg8r6raIZHTHMf0GmPdTWG5IBHKf54",
-      "ton": 130,
+      "ton": 115,
       "thuongHieu": "Double A"
     },
     {
@@ -4481,7 +4481,7 @@
       "dvt": "Hộp",
       "gia": 4000,
       "anh": "https://lh3.googleusercontent.com/d/1sowS1T_ahyeIRt_LEV1raRZJufFAljmk",
-      "ton": 19,
+      "ton": 9,
       "thuongHieu": "KW-triO"
     },
     {
@@ -4774,7 +4774,7 @@
       "dvt": "Xấp",
       "gia": 13000,
       "anh": "https://lh3.googleusercontent.com/d/11jOE3ZSBV70FmQzeXNKA42agyk_ilgIJ",
-      "ton": 5,
+      "ton": 1,
       "thuongHieu": "Pronoti"
     },
     {
@@ -5204,7 +5204,7 @@
       "dvt": "Quyển",
       "gia": 28000,
       "anh": "https://lh3.googleusercontent.com/d/1QBuZsCsqSol7PuAIatmcNz5C49tnqdza",
-      "ton": 10
+      "ton": 7
     },
     {
       "nhom": "Dụng cụ VP",
@@ -5953,7 +5953,7 @@
       "dvt": "Thùng",
       "gia": 110000,
       "anh": "https://lh3.googleusercontent.com/d/15OpMcZInjgGzERWCDsxGIGx1HK5XocXO",
-      "ton": 0
+      "ton": -13
     },
     {
       "nhom": "Nước uống",
@@ -5990,7 +5990,7 @@
       "dvt": "Chai",
       "gia": 8000,
       "anh": "https://lh3.googleusercontent.com/d/1WQgof7xqEqjOeJs1m4brN-ZMjSZgOs9x",
-      "ton": 12,
+      "ton": 18,
       "thuongHieu": "Pepsi"
     },
     {
@@ -6055,7 +6055,7 @@
       "dvt": "Chai",
       "gia": 10000,
       "anh": "https://lh3.googleusercontent.com/d/1PfCqHfgcmixmZqHHePVNZBAuPCsAGeWV",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Nutriboost"
     },
     {
@@ -6120,7 +6120,7 @@
       "dvt": "Lon",
       "gia": 12000,
       "anh": "https://lh3.googleusercontent.com/d/1FmIRlKpxXxBVhQ2EyXsJ9xxizNqxKQnT",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Sting"
     },
     {
@@ -6146,7 +6146,7 @@
       "dvt": "Lon",
       "gia": 12000,
       "anh": "https://lh3.googleusercontent.com/d/1G2iQtpRfkPulwma4V7IiIs93ysXBm8YM",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Sting"
     },
     {
@@ -6198,7 +6198,7 @@
       "dvt": "Lon",
       "gia": 10000,
       "anh": "https://lh3.googleusercontent.com/d/1QekQ-DpLM2hYM_S_itViepElY5uLxJE8",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Lipovitan"
     },
     {
@@ -6263,7 +6263,7 @@
       "dvt": "Lon",
       "gia": 11000,
       "anh": "https://lh3.googleusercontent.com/d/1_64NZ6WOEGwKIQ5x9zodPj2Ptnv5Kvxz",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "7Up"
     },
     {
@@ -6302,7 +6302,7 @@
       "dvt": "Lon",
       "gia": 8000,
       "anh": "https://lh3.googleusercontent.com/d/1dGAJd4pSIzCIBsfFT9b9ONVZLEZGBZdU",
-      "ton": 0,
+      "ton": 6,
       "thuongHieu": "Aquafina"
     },
     {
@@ -6673,7 +6673,7 @@
       "dvt": "Chai",
       "gia": 11000,
       "anh": "https://lh3.googleusercontent.com/d/1WL9F1OlLXU8SaQJn0jAx8rxVFW6VNFRW",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6685,7 +6685,7 @@
       "dvt": "Chai",
       "gia": 11000,
       "anh": "https://lh3.googleusercontent.com/d/1t-jkXUNo4-kwc3AVT2gcf8tZM9FvuYSK",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6733,7 +6733,7 @@
       "dvt": "Chai",
       "gia": 14000,
       "anh": "https://lh3.googleusercontent.com/d/1xH9Jry50pMcGTAnLHRR1ZjB4Voyxmg8n",
-      "ton": 0
+      "ton": 10
     },
     {
       "nhom": "Nước uống",
@@ -6745,7 +6745,7 @@
       "dvt": "Chai",
       "gia": 12000,
       "anh": "",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6781,7 +6781,7 @@
       "dvt": "",
       "gia": 0,
       "anh": "",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6793,7 +6793,7 @@
       "dvt": "",
       "gia": 0,
       "anh": "",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6805,7 +6805,7 @@
       "dvt": "",
       "gia": 0,
       "anh": "",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6817,7 +6817,7 @@
       "dvt": "",
       "gia": 0,
       "anh": "",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6829,7 +6829,7 @@
       "dvt": "",
       "gia": 0,
       "anh": "",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6841,7 +6841,7 @@
       "dvt": "",
       "gia": 0,
       "anh": "",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "Nước uống",
@@ -6889,7 +6889,7 @@
       "dvt": "Bình",
       "gia": 65000,
       "anh": "https://lh3.googleusercontent.com/d/1wv0GQFS3s10cZ0l0-iQ8nzwHM_0yLb6c",
-      "ton": 0
+      "ton": -13
     },
     {
       "nhom": "Nước uống",
@@ -6997,7 +6997,7 @@
       "dvt": "Hủ",
       "gia": 20000,
       "anh": "https://lh3.googleusercontent.com/d/1zmdF_sgDxLyA2ynpfxM2ukYytkg8apaM",
-      "ton": 0
+      "ton": 24
     },
     {
       "nhom": "TP Khác",
@@ -7081,7 +7081,7 @@
       "dvt": "Hủ",
       "gia": 20000,
       "anh": "https://lh3.googleusercontent.com/d/1H-uievs6Q85ZQYWFyJ98pBWhHuDGr13y",
-      "ton": 0
+      "ton": 3
     },
     {
       "nhom": "TP Khác",
@@ -7477,7 +7477,7 @@
       "dvt": "Hủ",
       "gia": 30000,
       "anh": "https://lh3.googleusercontent.com/d/11-wLBYXGMV7yROiCnmNXl7JALADXsdRH",
-      "ton": 0
+      "ton": 6
     },
     {
       "nhom": "TP Khác",
