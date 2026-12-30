@@ -34,7 +34,30 @@
   <link rel="preload" href="assets/fonts/be-vietnam-pro-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css?v=2026120501" />
   <link rel="stylesheet" href="css/ban-chay.css" data-vp-ban-chay-css="1" />
-  <link rel="stylesheet" href="css/km-thang-12.css?v=20261202" />
+  <link rel="stylesheet" href="css/km-thang-12.css?v=20261230" />
+  <link rel="stylesheet" href="css/km-thang-01.css?v=20261230" />
+  <script>
+  (function () {
+    function today() {
+      try {
+        var q = new URLSearchParams(location.search).get("kmNow");
+        if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+      } catch (e) {}
+      try {
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      } catch (e2) {
+        var d = new Date();
+        var vn = new Date(d.getTime() + (7 * 60 - d.getTimezoneOffset()) * 60000);
+        return vn.toISOString().slice(0, 10);
+      }
+    }
+    var t = today();
+    var root = document.documentElement;
+    if (t >= "2026-12-01" && t <= "2026-12-31") root.classList.add("km-dec");
+    else if (t >= "2027-01-01" && t <= "2027-01-31") root.classList.add("km-jan");
+    else root.classList.add("km-off");
+  })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -200,7 +223,7 @@
   </header>
 
   <main class="home-main">
-    <a class="km-home" href="san-pham/vp626-giay-a4-70-gsm-copy.html">
+    <a class="km-home km-home-dec" data-km-home="2026-12" href="san-pham/vp626-giay-a4-70-gsm-copy.html">
       <picture class="km-desktop">
         <source srcset="assets/km-thang-12/PA-B-navy-hero-1920x640.webp?v=20261202" type="image/webp" />
         <img
@@ -223,6 +246,41 @@
         <img class="km-phone-photo" src="https://lh3.googleusercontent.com/d/1LcU5rYXfvaNND0wYCqsdN8Jcj1dXCgAZ=w640" alt="" width="320" height="320" decoding="async" />
       </span>
     </a>
+    <div class="km-home km-home-jan" data-km-home="2027-01" hidden>
+      <a class="km-desktop" href="san-pham/vp336-nuoc-suoi-vikoda-350ml.html">
+        <picture>
+          <source srcset="assets/km-thang-01/PA-B-tet-desktop-1920x640.webp?v=20261230" type="image/webp" />
+          <img
+            src="assets/km-thang-01/PA-B-tet-desktop-1920x640.png?v=20261230"
+            width="1920"
+            height="640"
+            alt="Khuyến mãi tháng 01/2027 · Đón xuân. Tặng 02 chai Vikoda 350ml. Cho đơn hàng từ 1.000.000đ trở lên. Áp dụng 01/01 – 31/01/2027. Hotline 0398 269 399."
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <div class="km-phone km-phone-tet">
+        <div class="km-tet-top">
+          <div class="km-tet-brand">
+            <img src="assets/logo-nav.png?v=20260925" alt="" width="40" height="40" />
+            <span>VẠN PHÁT</span>
+          </div>
+          <span class="km-kicker">KHUYẾN MÃI THÁNG 01/2027 · ĐÓN XUÂN</span>
+        </div>
+        <p class="km-headline">
+          <span class="km-headline-line">TẶNG <span class="km-num km-num-02">02</span> CHAI</span>
+          <span class="km-headline-line km-headline-line-2">VIKODA <span class="km-num km-num-ml">350ML</span></span>
+        </p>
+        <img class="km-tet-photo" src="assets/km-thang-01/vikoda-2-chai-mobile.webp?v=20261230" alt="Hai chai nước suối Vikoda 350ml" width="426" height="426" decoding="async" />
+        <p class="km-sub">Cho đơn hàng từ 1.000.000đ trở lên</p>
+        <p class="km-period">Áp dụng 01/01 – 31/01/2027</p>
+        <div class="km-tet-cta-row">
+          <a class="km-tet-cta" href="san-pham/vp336-nuoc-suoi-vikoda-350ml.html">Đặt hàng ngay →</a>
+          <a class="km-tet-hotline" href="tel:0398269399">Hotline: 0398 269 399</a>
+        </div>
+        <p class="km-note">Giá trị đơn đã gồm VAT · Mỗi đơn tặng 02 chai, số lượng quà có hạn</p>
+      </div>
+    </div>
     <section class="hero">
       <div class="container">
         <div>
@@ -772,8 +830,9 @@
   <script defer src="js/cart.js"></script>
   <script defer src="js/catalog-paths.js?v=2026120501"></script>
   <script defer src="js/ia.js?v=2026120501"></script>
+  <script defer src="js/khuyen-mai.js?v=20261230"></script>
   <script defer src="js/products.js?v=2026120501"></script>
-  <script defer src="js/product-lightbox.js?v=20261202"></script>
+  <script defer src="js/product-lightbox.js?v=20261230"></script>
   <script defer src="js/ban-chay.js"></script>
   <script defer src="js/chat-widget.js?v=2026101727"></script>
 <!-- vp-reach -->

@@ -6,6 +6,10 @@
   async function loadPromos() {
     if (PROMOS) return PROMOS;
     try {
+      if (window.VanPhatKhuyenMai && window.VanPhatKhuyenMai.load) {
+        PROMOS = await window.VanPhatKhuyenMai.load();
+        return PROMOS;
+      }
       const res = await fetch("/data/khuyen-mai.json");
       PROMOS = res.ok ? await res.json() : {};
     } catch (e) {
@@ -14,11 +18,20 @@
     return PROMOS;
   }
 
+  function promoActive(row) {
+    if (!row) return false;
+    if (window.VanPhatKhuyenMai && window.VanPhatKhuyenMai.inRange) {
+      return window.VanPhatKhuyenMai.inRange(row, window.VanPhatKhuyenMai.today());
+    }
+    return true;
+  }
+
   function promoBadge(p) {
     const row = PROMOS && PROMOS[String((p && p.ma) || "").toUpperCase()];
     const label = row && row.badge;
-    if (!label) return "";
-    return `<span class="km-card-badge">${escapeHtml(label)}</span>`;
+    if (!label || !promoActive(row)) return "";
+    const tet = row.theme === "tet" ? " km-card-badge-tet" : "";
+    return `<span class="km-card-badge${tet}">${escapeHtml(label)}</span>`;
   }
 
   async function loadData() {
