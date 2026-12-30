@@ -34,6 +34,25 @@
     return `<span class="km-card-badge${tet}">${escapeHtml(label)}</span>`;
   }
 
+  async function loadHetHang() {
+    if (window.VanPhatHetHang && window.VanPhatHetHang.load) {
+      await window.VanPhatHetHang.load();
+    }
+  }
+
+  function hetHangBadge(p) {
+    if (!window.VanPhatHetHang || !window.VanPhatHetHang.has || !window.VanPhatHetHang.has(p && p.ma)) {
+      return "";
+    }
+    return window.VanPhatHetHang.badgeHtml ? window.VanPhatHetHang.badgeHtml(false) : '<span class="product-oos">Hết hàng</span>';
+  }
+
+  function hetHangAttr(p) {
+    return window.VanPhatHetHang && window.VanPhatHetHang.has && window.VanPhatHetHang.has(p && p.ma)
+      ? ' data-het-hang="1"'
+      : "";
+  }
+
   async function loadData() {
     if (DATA) return DATA;
     if (window.VanPhatData && window.VanPhatData.load) {
@@ -167,7 +186,7 @@
       ? '<span class="product-hot" aria-label="Hot · Bán chạy"><span class="product-hot-short" title="Hot · Bán chạy">Hot</span><span class="product-hot-full">Hot · Bán chạy</span></span>'
       : "";
     return `
-      <article class="product-card"${hotAttr}
+      <article class="product-card"${hotAttr}${hetHangAttr(p)}
         data-ma="${escapeAttr(p.ma)}"
         data-ten="${escapeAttr(p.ten)}"
         data-gia="${escapeAttr(p.gia)}"
@@ -177,7 +196,7 @@
         data-linh-vuc-id="${escapeAttr(p.linhVucId || "")}"${factAttrs(p)}>
         <div class="product-img" data-product-zoom role="button" tabindex="0"
              aria-label="Xem ảnh lớn: ${escapeAttr(p.ten)}" title="Xem ảnh lớn">
-          ${hotHtml}${promoBadge(p)}
+          ${hotHtml}${promoBadge(p)}${hetHangBadge(p)}
           ${pictureHTML(p.anh, p.ten)}
         </div>
         <div class="product-body">
@@ -222,6 +241,7 @@
     if (!grid) return;
     try {
       await loadPromos();
+      await loadHetHang();
       const data = await loadData();
       const lvMap = lvById(data);
       const withImg = data.sanpham.filter((p) => usableImage(p.anh));
@@ -277,6 +297,7 @@
     };
 
     await loadPromos();
+    await loadHetHang();
     let data = null;
     let all = [];
     let lvMap = {};

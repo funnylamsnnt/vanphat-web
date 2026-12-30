@@ -24,6 +24,9 @@
 8. State catalog (`scripts/test_sync_state.py`) và độ tươi
    (`scripts/test_catalog_freshness.py`): khối source, excel, web, bridge,
    lastCheckAt. Kiểm tươi luôn thoát 0. Không còn Action sync-catalog.
+9. Nhãn «Hết hàng» chỉ theo danh sách tay `data/het-hang.json`. VP648 và
+   VP675 phải có nhãn trên trang nhóm, trang SKU, cardHTML và generator.
+   Không gắn nhãn theo cột tồn.
 
 Sổ đơn nhân viên (js/staff-order.js) không dùng lightbox giỏ khách nên không
 nằm trong hạng mục 2. Chạy: python3 scripts/check_rules.py
@@ -869,6 +872,95 @@ def check_redirects(errors: list[str]) -> int:
     return len(entries)
 
 
+def check_het_hang(errors: list[str]) -> None:
+    path = ROOT / "data" / "het-hang.json"
+    if not path.is_file():
+        errors.append("thiếu data/het-hang.json")
+        return
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"data/het-hang.json không đọc được: {exc}")
+        return
+    if isinstance(raw, list):
+        rows = raw
+        label = "Hết hàng"
+    elif isinstance(raw, dict):
+        rows = raw.get("ma") or []
+        label = str(raw.get("nhan") or "Hết hàng").strip() or "Hết hàng"
+    else:
+        errors.append("data/het-hang.json phải là danh sách mã hoặc object có khóa ma")
+        return
+    codes = [str(ma).strip().upper() for ma in rows if str(ma).strip()]
+    if "VP648" not in codes or "VP675" not in codes:
+        errors.append("data/het-hang.json phải có VP648 và VP675")
+    generator = (ROOT / "scripts" / "generate_catalog_pages.py").read_text(encoding="utf-8")
+    if "het-hang.json" not in generator or "def het_hang_badge(" not in generator:
+        errors.append("generator phải đọc data/het-hang.json")
+    products_js = (ROOT / "js" / "products.js").read_text(encoding="utf-8")
+    if "VanPhatHetHang" not in products_js or "product-oos" not in products_js:
+        errors.append("js/products.js cardHTML thiếu nhãn hết hàng")
+    lightbox = (ROOT / "js" / "product-lightbox.js").read_text(encoding="utf-8")
+    if "data-lb-oos" not in lightbox:
+        errors.append("js/product-lightbox.js thiếu nhãn hết hàng")
+    group = ROOT / "san-pham" / "nhom-but-muc.html"
+    group_text = group.read_text(encoding="utf-8") if group.is_file() else ""
+    products = json.loads((ROOT / "data" / "products.json").read_text(encoding="utf-8"))
+    by_ma = {
+        str(item.get("ma") or "").strip().upper(): item
+        for item in products.get("sanpham") or []
+    }
+    for ma in ("VP648", "VP675"):
+        item = by_ma.get(ma)
+        if not item:
+            errors.append(f"{ma} không còn trên catalog")
+            continue
+        pages = list((ROOT / "san-pham").glob(ma.lower() + "-*.html"))
+        pages = [page for page in pages if "redirect" not in page.read_text(encoding="utf-8", errors="ignore")[:240]]
+        if not pages:
+            errors.append(f"thiếu trang SKU {ma}")
+            continue
+        detail = pages[0].read_text(encoding="utf-8")
+        if label not in detail or "product-oos" not in detail:
+            errors.append(f"{pages[0].name}: thiếu nhãn {label}")
+        if "data-add-cart" not in detail or "zalo.me/0398269399" not in detail or "tel:0398269399" not in detail:
+            errors.append(f"{pages[0].name}: mất nút giỏ, Zalo hoặc hotline")
+        marker = f'data-ma="{ma}"'
+        start = group_text.find(marker)
+        if start < 0:
+            errors.append(f"nhom-but-muc.html thiếu thẻ {ma}")
+            continue
+        end = group_text.find("</article>", start)
+        card = group_text[start : end if end > start else start + 4000]
+        if label not in card or "product-oos" not in card:
+            errors.append(f"nhom-but-muc.html: thẻ {ma} thiếu nhãn {label}")
+        if "data-add-cart" not in card:
+            errors.append(f"nhom-but-muc.html: thẻ {ma} mất nút thêm giỏ")
+    listed = set(codes)
+    for item in products.get("sanpham") or []:
+        ma = str(item.get("ma") or "").strip().upper()
+        if not ma or ma in listed:
+            continue
+        try:
+            ton = float(item.get("ton"))
+        except (TypeError, ValueError):
+            continue
+        if ton > 0:
+            continue
+        pages = [
+            page
+            for page in (ROOT / "san-pham").glob(ma.lower() + "-*.html")
+            if "vp-generated-redirect" not in page.read_text(encoding="utf-8", errors="ignore")[:240]
+        ]
+        if not pages:
+            continue
+        text = pages[0].read_text(encoding="utf-8")
+        if "product-oos" in text or "data-het-hang" in text:
+            errors.append(f"{pages[0].name}: gắn Hết hàng theo tồn, mã {ma} không có trong het-hang.json")
+            break
+    check_py_script(errors, "test_het_hang.py", "test nhãn hết hàng")
+
+
 def check_khuyen_mai(errors: list[str]) -> None:
     path = ROOT / "data" / "khuyen-mai.json"
     if not path.is_file():
@@ -916,6 +1008,7 @@ def main() -> None:
     cards = check_lightbox(errors)
     check_boundaries(errors)
     check_company(errors)
+    check_het_hang(errors)
     check_khuyen_mai(errors)
     check_cskh_surfaces(errors)
     check_zero_price_pages(errors)

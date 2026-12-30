@@ -412,7 +412,11 @@
                 <strong>${esc(p.ten)}</strong>
                 <span class="sg-meta">${esc(p.ma)} · ${esc(badge(p, lvById))}</span>
               </span>
-              <span class="sg-price">${esc(suggestPrice(p))}</span>
+              <span class="sg-price">${esc(suggestPrice(p))}${
+                window.VanPhatHetHang && window.VanPhatHetHang.has && window.VanPhatHetHang.has(p.ma)
+                  ? `<span class="sg-oos">${esc(window.VanPhatHetHang.text ? window.VanPhatHetHang.text() : "Hết hàng")}</span>`
+                  : ""
+              }</span>
             </a>`;
           })
           .join("");
@@ -497,8 +501,13 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    load()
-      .then((data) => {
+    const hetHangReady =
+      window.VanPhatHetHang && window.VanPhatHetHang.load
+        ? window.VanPhatHetHang.load()
+        : Promise.resolve();
+    Promise.all([load(), hetHangReady])
+      .then((pair) => {
+        const data = pair[0];
         renderNav(data);
         renderHome(data);
         renderSuggest(data);

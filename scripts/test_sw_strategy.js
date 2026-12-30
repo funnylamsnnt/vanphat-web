@@ -87,6 +87,7 @@ function testChoose() {
     ["https://vanphatcompany.vn/san-pham.html", "page-network-first"],
     ["https://vanphatcompany.vn/data/products.json", "page-network-first"],
     ["https://vanphatcompany.vn/data/ban-chay.json", "page-network-first"],
+    ["https://vanphatcompany.vn/data/het-hang.json", "page-network-first"],
     ["https://vanphatcompany.vn/js/ban-chay.js", "page-network-first"],
     ["https://vanphatcompany.vn/css/ban-chay.css", "page-network-first"],
     ["https://vanphatcompany.vn/", "page-network-first"],

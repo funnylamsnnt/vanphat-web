@@ -629,6 +629,54 @@ display: none; /* hide old VP mark */
   text-align: center;
 }
 .product-img .fallback.show { display: flex; }
+.product-oos {
+  position: absolute;
+  z-index: 4;
+  top: 0.45rem;
+  right: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.52rem 0.2rem;
+  border-radius: 999px;
+  background: #6d5c5c;
+  color: #fff;
+  font-family: var(--font, "Be Vietnam Pro", system-ui, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(80, 48, 48, 0.22);
+  pointer-events: none;
+}
+.product-oos-inline {
+  position: static;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.15rem 0 0.35rem;
+  box-shadow: none;
+  background: #f4eceb;
+  color: #7a3e3a;
+  border: 1px solid #e4d0ce;
+}
+.product-detail-media .product-oos {
+  top: 0.7rem;
+  right: 0.7rem;
+}
+.product-hot ~ .product-oos,
+.km-card-badge ~ .product-oos {
+  top: auto;
+  bottom: 0.45rem;
+}
+@media (max-width: 768px) {
+  .product-oos {
+    top: 0.4rem;
+    right: 0.4rem;
+    font-size: 0.62rem;
+    padding: 0.14rem 0.42rem;
+  }
+}
 .product-body {
   padding: 1rem 1.05rem 1.15rem;
   display: flex;
@@ -3336,8 +3384,21 @@ body.lightbox-open { overflow: hidden; }
 }
 .search-suggest .sg-price {
   flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
   color: var(--navy);
   font-size: 0.8125rem;
+  font-weight: 800;
+}
+.search-suggest .sg-oos {
+  display: inline-flex;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  background: #f4eceb;
+  color: #7a3e3a;
+  font-size: 0.68rem;
   font-weight: 800;
 }
 .search-suggest .sg-label {
