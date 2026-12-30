@@ -22,6 +22,7 @@ import re
 import sys
 import unicodedata
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import quote
 
@@ -32,7 +33,7 @@ SITE = "https://vanphatcompany.vn"
 MARKER = "vp-generated-catalog"
 CSS_V = "2026120501"
 LOGO_NAV_V = "20260925"
-JS_V = "20261202"
+JS_V = "20261230"
 # products.js passes thuongHieu / quyCach into the lightbox. Same cache key.
 SEARCH_V = "2026120501"
 # Widget chat và css/chat-widget.css trong sw.js là network-first theo pathname, bỏ qua query.
@@ -525,7 +526,8 @@ def product_seo_description(product: dict, group: str) -> str:
         bits.append("Giá: Liên hệ báo giá.")
     else:
         bits.append(f"Giá {format_price_line(product)}.")
-    km = promo_sentence(promo_for(product) or {})
+    promo = promo_for(product) or {}
+    km = promo_sentence(promo) if promo_active(promo) else ""
     if km:
         bits.append(km if km.endswith(".") else km + ".")
     bits.append(f"{HOTLINE_LABEL} {HOTLINE_DISPLAY}.")
@@ -981,6 +983,7 @@ def scripts(prefix: str) -> str:
   <script defer src="{p}js/cart.js"></script>
   <script defer src="{p}js/catalog-paths.js?v={CSS_V}"></script>
   <script defer src="{p}js/ia.js?v={SEARCH_V}"></script>
+  <script defer src="{p}js/khuyen-mai.js?v={JS_V}"></script>
   <script defer src="{p}js/product-lightbox.js?v={JS_V}"></script>
   <script defer src="{p}js/chat-widget.js?v={CHAT_V}"></script>"""
 
@@ -1227,10 +1230,46 @@ def promo_for(product: dict) -> dict | None:
     return _PROMOS.get(str(product.get("ma") or "").strip().upper())
 
 
+def vn_today() -> str:
+    return datetime.now(ZoneInfo("Asia/Bangkok")).date().isoformat()
+
+
+def promo_active(promo: dict | None, today: str | None = None) -> bool:
+    if not promo:
+        return False
+    day = today or vn_today()
+    start = str(promo.get("start") or "").strip()
+    end = str(promo.get("end") or "").strip()
+    if start and day < start:
+        return False
+    if end and day > end:
+        return False
+    return True
+
+
+def promo_hidden_attr(promo: dict | None) -> str:
+    return "" if promo_active(promo) else " hidden"
+
+
+def promo_theme_class(promo: dict | None, base: str) -> str:
+    theme = str((promo or {}).get("theme") or "").strip()
+    if theme == "tet":
+        return f"{base} {base}-tet"
+    return base
+
+
 def promo_headline_html(text: str) -> str:
-    return "".join(
-        f'<span class="km-num">{esc(ch)}</span>' if ch.isdigit() else esc(ch) for ch in str(text or "")
-    )
+    raw = str(text or "")
+    parts = re.split(r"(350ML|02|\d+)", raw)
+    out: list[str] = []
+    for part in parts:
+        if not part:
+            continue
+        if part in {"350ML", "02"} or part.isdigit():
+            out.append(f'<span class="km-num">{esc(part)}</span>')
+        else:
+            out.append(esc(part))
+    return "".join(out)
 
 
 def promo_card_badge(product: dict) -> str:
@@ -1240,7 +1279,12 @@ def promo_card_badge(product: dict) -> str:
     label = str(promo.get("badge") or "").strip()
     if not label:
         return ""
-    return f'<span class="km-card-badge">{esc(label)}</span>'
+    ma = str(product.get("ma") or "").strip().upper()
+    cls = promo_theme_class(promo, "km-card-badge")
+    return (
+        f'<span class="{cls}" data-km-ma="{esc(ma)}"{promo_hidden_attr(promo)}>'
+        f"{esc(label)}</span>"
+    )
 
 
 def promo_detail_html(product: dict) -> str:
@@ -1250,13 +1294,23 @@ def promo_detail_html(product: dict) -> str:
     label = str(promo.get("label") or "").strip()
     headline = str(promo.get("headline") or "").strip()
     detail = str(promo.get("detail") or "").strip()
+    period = str(promo.get("period") or "").strip()
+    note = str(promo.get("note") or "").strip()
     if not (label or headline or detail):
         return ""
+    ma = str(product.get("ma") or "").strip().upper()
+    cls = promo_theme_class(promo, "km-offer")
+    extra = ""
+    if period:
+        extra += f'<p class="km-offer-period">{esc(period)}</p>'
+    if note:
+        extra += f'<p class="km-offer-note">{esc(note)}</p>'
     return (
-        '\n            <div class="km-offer">'
+        f'\n            <div class="{cls}" data-km-block="{esc(ma)}"{promo_hidden_attr(promo)}>'
         f'<p class="km-offer-kicker">{esc(label)}</p>'
         f'<p class="km-offer-head">{promo_headline_html(headline)}</p>'
         f'<p class="km-offer-detail">{esc(detail)}</p>'
+        f"{extra}"
         "</div>"
     )
 
@@ -1329,7 +1383,7 @@ def layout(*, title, description, canonical, image, image_alt, og_type, json_ld,
   {f'<link rel="preload" as="image" href="{esc(preload_image)}" fetchpriority="high" />' if preload_image else ""}
   <link rel="icon" type="image/png" href="{prefix}assets/favicon.png?v={LOGO_NAV_V}" />
   <link rel="stylesheet" href="{prefix}css/styles.css?v={CSS_V}" />
-{('  <link rel="stylesheet" href="' + prefix + 'css/km-thang-12.css?v=' + JS_V + '" />\n') if ('km-card-badge' in body or 'km-offer' in body) else ''}{ld_script(json_ld)}
+{('  <link rel="stylesheet" href="' + prefix + 'css/km-thang-12.css?v=' + JS_V + '" />\n  <link rel="stylesheet" href="' + prefix + 'css/km-thang-01.css?v=' + JS_V + '" />\n') if ('km-card-badge' in body or 'km-offer' in body or 'data-km-' in body) else ''}{ld_script(json_ld)}
 </head>
 <body>
 {chrome_header(prefix)}
@@ -1845,9 +1899,14 @@ def product_specs_html(product: dict, ia: dict, cat_file: str, brand: str | None
     unit = display_unit(product.get("dvt"))
     if unit:
         rows.append(f"<div><dt>Đơn vị tính</dt><dd>{esc(unit)}</dd></div>")
-    promo_line = promo_sentence(promo_for(product) or {})
+    promo = promo_for(product) or {}
+    promo_line = promo_sentence(promo)
     if promo_line:
-        rows.append(f"<div><dt>Khuyến mãi</dt><dd>{esc(promo_line)}</dd></div>")
+        ma = str(product.get("ma") or "").strip().upper()
+        rows.append(
+            f'<div data-km-block="{esc(ma)}"{promo_hidden_attr(promo)}>'
+            f"<dt>Khuyến mãi</dt><dd>{esc(promo_line)}</dd></div>"
+        )
     if not rows:
         return ""
     return '<dl class="product-specs">' + "".join(rows) + "</dl>"
@@ -1888,9 +1947,12 @@ def keyword_chips_html(product: dict, ia: dict, cat_file: str, brand: str | None
 
 
 def promo_sentence(promo: dict) -> str:
-    """Nhãn tháng + câu đủ trong khuyen-mai.json. Không thêm hạn hay điều kiện."""
+    """Câu đủ trên trang SP. Ưu tiên trường sentence khi đã chốt chữ."""
     if not promo:
         return ""
+    sentence = re.sub(r"\s+", " ", str(promo.get("sentence") or "")).strip()
+    if sentence:
+        return sentence
     detail = re.sub(r"\s+", " ", str(promo.get("detail") or "")).strip().rstrip(".")
     label = re.sub(r"\s+", " ", str(promo.get("label") or "")).strip().rstrip(".")
     if label and detail:
@@ -1933,8 +1995,33 @@ def product_copy_html(product: dict) -> str:
             f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(url)}</a></p>'
         )
     promo = promo_for(product)
+    sentence = str((promo or {}).get("sentence") or "").strip()
+    if sentence:
+        ma = str(product.get("ma") or "").strip().upper()
+        active = promo_active(promo)
+        empty = (
+            ""
+            if active
+            else '<p class="product-tab-empty" data-km-copy-empty>Chưa có mô tả chi tiết đã xác minh.</p>'
+        )
+        hidden = "" if active else " hidden"
+        shown = sentence if sentence.endswith(".") else sentence + "."
+        return (
+            f"{empty}"
+            f'<p class="product-detail-desc" data-km-copy="{esc(ma)}"{hidden}>{esc(shown)}</p>'
+        )
     blurb = promo_blurb(product, promo) if promo else ""
     if blurb:
+        ma = str(product.get("ma") or "").strip().upper()
+        km = promo_sentence(promo)
+        km_bit = (km if km.endswith(".") else km + ".") if km else ""
+        if km_bit and blurb.endswith(km_bit):
+            lead = blurb[: -len(km_bit)].rstrip()
+            hidden = "" if promo_active(promo) else " hidden"
+            return (
+                f'<p class="product-detail-desc">{esc(lead)} '
+                f'<span data-km-copy="{esc(ma)}"{hidden}>{esc(km_bit)}</span></p>'
+            )
         return f'<p class="product-detail-desc">{esc(blurb)}</p>'
     return '<p class="product-tab-empty">Chưa có mô tả chi tiết đã xác minh.</p>'
 
@@ -2790,7 +2877,17 @@ def refresh_static_chrome(text: str, prefix: str = "") -> str:
     updated = re.sub(r"catalog-paths\.js(?:\?v=\d+)?(?=\")", f"catalog-paths.js?v={CSS_V}", updated)
     updated = re.sub(r"ia\.js\?v=\d+", f"ia.js?v={SEARCH_V}", updated)
     updated = re.sub(r"products\.js\?v=\d+", f"products.js?v={SEARCH_V}", updated)
+    updated = re.sub(r"khuyen-mai\.js\?v=\d+", f"khuyen-mai.js?v={JS_V}", updated)
     updated = re.sub(r"product-lightbox\.js\?v=\d+", f"product-lightbox.js?v={JS_V}", updated)
+    if "js/khuyen-mai.js" not in updated and "js/product-lightbox.js" in updated:
+        updated = updated.replace(
+            '<script defer src="js/product-lightbox.js',
+            f'<script defer src="js/khuyen-mai.js?v={JS_V}"></script>\n  <script defer src="js/product-lightbox.js',
+        )
+        updated = updated.replace(
+            '<script defer src="../js/product-lightbox.js',
+            f'<script defer src="../js/khuyen-mai.js?v={JS_V}"></script>\n  <script defer src="../js/product-lightbox.js',
+        )
     updated = re.sub(r"chat-widget\.js\?v=\d+", f"chat-widget.js?v={CHAT_V}", updated)
     updated = updated.replace(f"{SITE}/assets/logo.png", OG_IMAGE)
     updated = updated.replace(FOOTER_BLURB_OLD, FOOTER_BLURB_NEW)

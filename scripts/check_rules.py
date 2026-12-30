@@ -488,11 +488,15 @@ def self_test() -> None:
 
 
 def check_zero_price_pages(errors: list[str]) -> None:
-    needles = ("0đ", '"price": "0"', '"price":"0"')
+    needles = ('"price": "0"', '"price":"0"')
+    # «0đ» đứng riêng, không bắt nhầm số tiền như 1.000.000đ.
+    zero_dong = re.compile(r"(?<![\d.])0đ")
     price_zero = re.compile(r"Giá</span>\s*0\s*₫")
     for path in iter_html():
         text = path.read_text(encoding="utf-8", errors="replace")
         rel = path.relative_to(ROOT).as_posix()
+        if zero_dong.search(text):
+            errors.append(f"{rel}: còn 0đ")
         for needle in needles:
             if needle in text:
                 errors.append(f"{rel}: còn {needle}")
@@ -865,6 +869,45 @@ def check_redirects(errors: list[str]) -> int:
     return len(entries)
 
 
+def check_khuyen_mai(errors: list[str]) -> None:
+    path = ROOT / "data" / "khuyen-mai.json"
+    if not path.is_file():
+        errors.append("thiếu data/khuyen-mai.json")
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    dec = data.get("VP626") or {}
+    jan = data.get("VP336") or {}
+    case = data.get("VP346") or {}
+    if dec.get("end") != "2026-12-31":
+        errors.append("VP626 phải hết hạn 2026-12-31")
+    sentence = (
+        "Khuyến mãi tháng 01/2027: Tặng 02 chai nước suối Vikoda 350ml cho đơn hàng "
+        "từ 1.000.000đ trở lên (đã gồm VAT). Áp dụng 01/01 – 31/01/2027."
+    )
+    for ma, row in (("VP336", jan), ("VP346", case)):
+        if row.get("start") != "2027-01-01" or row.get("end") != "2027-01-31":
+            errors.append(f"{ma} phải chạy 2027-01-01 đến 2027-01-31")
+        if row.get("sentence") != sentence:
+            errors.append(f"{ma} sai câu khuyến mãi đã chốt")
+        if row.get("hotline") != "0398 269 399":
+            errors.append(f"{ma} hotline phải là 0398 269 399")
+        blob = json.dumps(row, ensure_ascii=False)
+        if "từ trên 1.000.000" in blob:
+            errors.append(f"{ma} còn câu cũ «từ trên 1.000.000đ»")
+    for rel in (
+        "assets/km-thang-01/PA-B-tet-desktop-1920x640.png",
+        "assets/km-thang-01/PA-B-tet-desktop-1920x640.webp",
+        "assets/km-thang-12/PA-B-navy-hero-1920x640.png",
+    ):
+        if not (ROOT / rel).is_file():
+            errors.append(f"thiếu {rel}")
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    if 'data-km-home="2026-12"' not in home or 'data-km-home="2027-01"' not in home:
+        errors.append("index.html thiếu banner KM tháng 12 hoặc tháng 01")
+    if "0398 269 399" not in home:
+        errors.append("index.html thiếu hotline 0398 269 399")
+
+
 def main() -> None:
     self_test()
     errors: list[str] = []
@@ -873,6 +916,7 @@ def main() -> None:
     cards = check_lightbox(errors)
     check_boundaries(errors)
     check_company(errors)
+    check_khuyen_mai(errors)
     check_cskh_surfaces(errors)
     check_zero_price_pages(errors)
     check_product_descriptions(errors)

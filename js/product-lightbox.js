@@ -7,8 +7,11 @@
 
   function loadPromos() {
     if (promosReady) return promosReady;
-    promosReady = fetch("/data/khuyen-mai.json")
-      .then((res) => (res.ok ? res.json() : {}))
+    const loader =
+      window.VanPhatKhuyenMai && window.VanPhatKhuyenMai.load
+        ? window.VanPhatKhuyenMai.load()
+        : fetch("/data/khuyen-mai.json").then((res) => (res.ok ? res.json() : {}));
+    promosReady = loader
       .then((data) => {
         promos = data && typeof data === "object" ? data : {};
         return promos;
@@ -24,9 +27,16 @@
     if (document.querySelector("link[data-km-lb-css]")) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/css/km-thang-12.css?v=20261202";
+    link.href = "/css/km-thang-12.css?v=20261230";
     link.setAttribute("data-km-lb-css", "1");
     document.head.appendChild(link);
+    if (!document.querySelector("link[data-km-lb-css-01]")) {
+      const tet = document.createElement("link");
+      tet.rel = "stylesheet";
+      tet.href = "/css/km-thang-01.css?v=20261230";
+      tet.setAttribute("data-km-lb-css-01", "1");
+      document.head.appendChild(tet);
+    }
   }
 
   function formatPrice(n) {
@@ -72,10 +82,18 @@
     if (!promos) return null;
     const row = promos[String(ma || "").trim().toUpperCase()];
     if (!row || typeof row !== "object") return null;
+    if (window.VanPhatKhuyenMai && window.VanPhatKhuyenMai.inRange) {
+      if (!window.VanPhatKhuyenMai.inRange(row, window.VanPhatKhuyenMai.today())) return null;
+    }
     const kicker = String(row.label || "").trim();
     const detail = String(row.detail || "").trim();
+    const period = String(row.period || "").trim();
     if (!kicker && !detail) return null;
-    return { kicker: kicker, detail: detail };
+    return {
+      kicker: kicker,
+      detail: period ? detail + (detail ? " · " : "") + period : detail,
+      tet: row.theme === "tet",
+    };
   }
 
   function applyPromo(dialog, ma) {
@@ -99,6 +117,7 @@
       detail.hidden = !row.detail;
     }
     box.hidden = false;
+    box.classList.toggle("km-offer-tet", !!row.tet);
   }
 
   function ensureModal() {
