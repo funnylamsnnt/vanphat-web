@@ -145,18 +145,23 @@
   .km-headline {
     display: flex;
     flex-direction: column;
+    gap: 0.08em;
     margin: 0.1rem 0 0;
     color: #fff;
     font-size: 1.15rem;
     font-weight: 800;
     letter-spacing: -0.03em;
-    line-height: 1.05;
+    line-height: 1.2;
   }
-  .km-headline-line { display: block; }
+  .km-headline-line {
+    display: block;
+    line-height: 1.2;
+    padding-bottom: 0.06em;
+  }
   .km-headline .km-num {
     color: #e8d48a;
     font-size: 1.85rem;
-    line-height: 0.9;
+    line-height: 1;
   }
   .km-sub {
     font-size: 0.92rem;

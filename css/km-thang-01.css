@@ -122,25 +122,29 @@ html.km-dec .km-home-jan,
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0.16em;
     margin: 0.15rem 0 0;
     color: #fff;
     font-weight: 800;
     letter-spacing: -0.03em;
-    line-height: 1.02;
+    line-height: 1.2;
   }
   .km-phone-tet .km-headline-line {
     display: block;
     font-size: clamp(1.55rem, 7.8vw, 2.35rem);
+    line-height: 1.2;
+    padding-bottom: 0.1em;
   }
   .km-phone-tet .km-headline-line-2 {
     font-size: clamp(1.6rem, 8vw, 2.45rem);
+    padding-bottom: 0;
   }
   .km-phone-tet .km-num {
     color: #ffe082;
   }
   .km-phone-tet .km-num-02 {
     font-size: clamp(2.5rem, 13vw, 3.9rem);
-    line-height: 0.85;
+    line-height: 1;
   }
   .km-phone-tet .km-num-ml {
     font-size: clamp(1.85rem, 9.3vw, 2.8rem);
