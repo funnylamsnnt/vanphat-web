@@ -31,11 +31,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from sync_products_from_excel import web_image_url  # noqa: E402
 SITE = "https://vanphatcompany.vn"
 MARKER = "vp-generated-catalog"
-CSS_V = "2026120501"
+CSS_V = "2026123001"
 LOGO_NAV_V = "20260925"
-JS_V = "20261230"
+JS_V = "2026123001"
 # products.js passes thuongHieu / quyCach into the lightbox. Same cache key.
-SEARCH_V = "2026120501"
+SEARCH_V = "2026123001"
 # Widget chat và css/chat-widget.css trong sw.js là network-first theo pathname, bỏ qua query.
 # Sửa js/chat-widget.js hoặc css/chat-widget.css không cần tăng CHAT_V hay ?v trên HTML.
 CHAT_V = "2026101727"
@@ -982,6 +982,7 @@ def scripts(prefix: str) -> str:
     return f"""  <script defer src="{p}js/main.js?v={CSS_V}"></script>
   <script defer src="{p}js/cart.js"></script>
   <script defer src="{p}js/catalog-paths.js?v={CSS_V}"></script>
+  <script defer src="{p}js/het-hang.js?v={SEARCH_V}"></script>
   <script defer src="{p}js/ia.js?v={SEARCH_V}"></script>
   <script defer src="{p}js/khuyen-mai.js?v={JS_V}"></script>
   <script defer src="{p}js/product-lightbox.js?v={JS_V}"></script>
@@ -1205,6 +1206,54 @@ def detail_meta_html(product: dict) -> str:
     return "\n              ".join(bits)
 
 
+def load_het_hang() -> tuple[str, set[str]]:
+    """Danh sách tay. Không đọc cột tồn trong products.json."""
+    path = ROOT / "data" / "het-hang.json"
+    label = "Hết hàng"
+    codes: set[str] = set()
+    if not path.is_file():
+        return label, codes
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    rows: list = []
+    if isinstance(raw, list):
+        rows = raw
+    elif isinstance(raw, dict):
+        text = str(raw.get("nhan") or "").strip()
+        if text:
+            label = text
+        rows = raw.get("ma") or []
+    for item in rows:
+        ma = str(item or "").strip().upper()
+        if ma:
+            codes.add(ma)
+    return label, codes
+
+
+_HET_HANG: tuple[str, set[str]] | None = None
+
+
+def het_hang_label() -> str:
+    global _HET_HANG
+    if _HET_HANG is None:
+        _HET_HANG = load_het_hang()
+    return _HET_HANG[0]
+
+
+def is_het_hang(product: dict) -> bool:
+    global _HET_HANG
+    if _HET_HANG is None:
+        _HET_HANG = load_het_hang()
+    ma = str(product.get("ma") or "").strip().upper()
+    return bool(ma) and ma in _HET_HANG[1]
+
+
+def het_hang_badge(product: dict, *, inline: bool = False) -> str:
+    if not is_het_hang(product):
+        return ""
+    cls = "product-oos product-oos-inline" if inline else "product-oos"
+    return f'<span class="{cls}">{esc(het_hang_label())}</span>'
+
+
 def load_promos() -> dict[str, dict]:
     """KM keyed by mã. File này không đi từ Excel, nên sync catalog không ghi đè."""
     path = ROOT / "data" / "khuyen-mai.json"
@@ -1336,7 +1385,9 @@ def card_html(
     )
     loading = "eager" if image_loading == "eager" else "lazy"
     promo_html = promo_card_badge(product)
-    html_card = f"""<article class="product-card"{hot_attr}
+    oos_html = het_hang_badge(product)
+    oos_attr = ' data-het-hang="1"' if is_het_hang(product) else ""
+    html_card = f"""<article class="product-card"{hot_attr}{oos_attr}
         data-ma="{esc(product.get('ma'))}"
         data-ten="{esc(product.get('ten'))}"
         data-gia="{esc(product.get('gia'))}"
@@ -1345,7 +1396,7 @@ def card_html(
         data-nhom="{esc(product.get('nhom'))}"
         data-linh-vuc-id="{esc(product.get('linhVucId') or '')}"{fact_attr_lines(product)}>
         <div class="product-img" data-product-zoom role="button" tabindex="0"
-             aria-label="Xem ảnh lớn: {esc(product.get('ten'))}" title="Xem ảnh lớn">{hot_html}{promo_html}
+             aria-label="Xem ảnh lớn: {esc(product.get('ten'))}" title="Xem ảnh lớn">{hot_html}{promo_html}{oos_html}
           {product_picture(src, str(product.get('ten') or ''), 400, 400, loading=loading)}
         </div>
         <div class="product-body">
@@ -2138,7 +2189,7 @@ def build_product_page(
     body = f"""    <section class="section product-page">
       <div class="container">
         {breadcrumb_html(crumbs)}
-        <article class="product-card product-detail"
+        <article class="product-card product-detail"{' data-het-hang="1"' if is_het_hang(product) else ""}
           data-ma="{esc(product.get('ma'))}"
           data-ten="{esc(product.get('ten'))}"
           data-gia="{esc(product.get('gia'))}"
@@ -2148,12 +2199,13 @@ def build_product_page(
           data-linh-vuc-id="{esc(product.get('linhVucId') or '')}"{fact_attr_lines(product, "          ")}>
           <div class="product-img product-detail-media" data-product-zoom role="button" tabindex="0"
                aria-label="Xem ảnh lớn: {esc(product.get('ten'))}" title="Xem ảnh lớn">
+            {het_hang_badge(product)}
             {product_picture(src, str(product.get('ten') or ''), 800, 800, loading="eager", fetchpriority="high")}
           </div>
           <div class="product-body product-detail-info">
             <div class="product-badge"><a href="{esc(cat_file)}">{esc(badge)}</a></div>
             <h1 class="product-detail-title">{esc(product.get('ten'))}</h1>{promo_detail_html(product)}
-            <div class="product-price"><span class="price-label">Giá</span> {esc(price)}</div>{vat_html}
+            <div class="product-price"><span class="price-label">Giá</span> {esc(price)}</div>{(" " + het_hang_badge(product, inline=True)) if is_het_hang(product) else ""}{vat_html}
             {chips_html}
             {tabs_html}
             <p class="product-detail-note">{esc("Giá niêm yết trên web. Thêm vào giỏ để chốt đơn, hoặc gọi hotline nếu cần báo giá số lượng." if priced else "Liên hệ báo giá qua hotline hoặc Zalo. Giá chưa niêm yết trên web.")}</p>
@@ -2875,8 +2927,22 @@ def refresh_static_chrome(text: str, prefix: str = "") -> str:
     updated = re.sub(r"styles\.css\?v=\d+", f"styles.css?v={CSS_V}", updated)
     updated = re.sub(r"main\.js(?:\?v=\d+)?(?=\")", f"main.js?v={CSS_V}", updated)
     updated = re.sub(r"catalog-paths\.js(?:\?v=\d+)?(?=\")", f"catalog-paths.js?v={CSS_V}", updated)
+    updated = re.sub(r"het-hang\.js\?v=\d+", f"het-hang.js?v={SEARCH_V}", updated)
     updated = re.sub(r"ia\.js\?v=\d+", f"ia.js?v={SEARCH_V}", updated)
     updated = re.sub(r"products\.js\?v=\d+", f"products.js?v={SEARCH_V}", updated)
+    if "js/het-hang.js" not in updated and "js/ia.js" in updated:
+        updated = updated.replace(
+            '<script defer src="js/ia.js',
+            f'<script defer src="js/het-hang.js?v={SEARCH_V}"></script>\n  <script defer src="js/ia.js',
+        )
+        updated = updated.replace(
+            '<script defer src="../js/ia.js',
+            f'<script defer src="../js/het-hang.js?v={SEARCH_V}"></script>\n  <script defer src="../js/ia.js',
+        )
+        updated = updated.replace(
+            '<script defer src="/js/ia.js',
+            f'<script defer src="/js/het-hang.js?v={SEARCH_V}"></script>\n  <script defer src="/js/ia.js',
+        )
     updated = re.sub(r"khuyen-mai\.js\?v=\d+", f"khuyen-mai.js?v={JS_V}", updated)
     updated = re.sub(r"product-lightbox\.js\?v=\d+", f"product-lightbox.js?v={JS_V}", updated)
     if "js/khuyen-mai.js" not in updated and "js/product-lightbox.js" in updated:

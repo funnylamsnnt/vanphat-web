@@ -4,6 +4,7 @@
   let lastFocus = null;
   let promos = null;
   let promosReady = null;
+  let hetHangReady = null;
 
   function loadPromos() {
     if (promosReady) return promosReady;
@@ -53,6 +54,15 @@
     return "";
   }
 
+  function loadHetHang() {
+    if (hetHangReady) return hetHangReady;
+    hetHangReady =
+      window.VanPhatHetHang && window.VanPhatHetHang.load
+        ? window.VanPhatHetHang.load()
+        : Promise.resolve();
+    return hetHangReady;
+  }
+
   function productFromCard(card) {
     return {
       ma: card.getAttribute("data-ma") || "",
@@ -63,7 +73,25 @@
       nhom: card.getAttribute("data-nhom") || "",
       thuongHieu: card.getAttribute("data-thuong-hieu") || "",
       quyCach: card.getAttribute("data-quy-cach") || "",
+      hetHang: card.getAttribute("data-het-hang") === "1" || !!card.querySelector(".product-oos"),
     };
+  }
+
+  function isHetHang(product) {
+    if (product && product.hetHang) return true;
+    return !!(window.VanPhatHetHang && window.VanPhatHetHang.has && window.VanPhatHetHang.has(product && product.ma));
+  }
+
+  function applyHetHang(dialog, product) {
+    const badge = dialog.querySelector("[data-lb-oos]");
+    if (!badge) return;
+    const on = isHetHang(product);
+    badge.hidden = !on;
+    badge.textContent = on
+      ? window.VanPhatHetHang && window.VanPhatHetHang.text
+        ? window.VanPhatHetHang.text()
+        : "Hết hàng"
+      : "";
   }
 
   function isOpen() {
@@ -156,6 +184,7 @@
             <p class="km-offer-detail" data-lb-km-detail></p>
           </div>
           <div class="product-lightbox-price" data-lb-price></div>
+          <span class="product-oos product-oos-inline" data-lb-oos hidden>Hết hàng</span>
           <div class="product-actions">
             <div class="qty-control">
               <button type="button" class="qty-btn" data-lb-minus aria-label="Giảm số lượng">−</button>
@@ -263,6 +292,7 @@
     const qty = dialog.querySelector("[data-lb-qty]");
     if (qty) qty.value = "1";
     applyPromo(dialog, product.ma);
+    applyHetHang(dialog, product);
     if (!promos) {
       const openedMa = product.ma;
       loadPromos().then(() => {
@@ -270,6 +300,11 @@
         applyPromo(dialog, openedMa);
       });
     }
+    const openedHetMa = product.ma;
+    loadHetHang().then(() => {
+      if (!isOpen() || !current || current.ma !== openedHetMa) return;
+      applyHetHang(dialog, current);
+    });
     const scroller = dialog.querySelector(".product-lightbox-scroll");
     if (scroller) scroller.scrollTop = 0;
 
@@ -301,6 +336,7 @@
         nhom: raw.nhom || "",
         thuongHieu: raw.thuongHieu || "",
         quyCach: raw.quyCach || "",
+        hetHang: !!raw.hetHang,
       },
       raw.anh || placeholder(),
       trigger

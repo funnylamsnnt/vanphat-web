@@ -5,7 +5,7 @@
    chat-widget.js và css/chat-widget.css khớp theo pathname, bỏ qua ?v,
    network-first (timeout 3 giây). Sửa hai file đó không cần tăng ?v trên HTML.
    css/styles.css dùng chung vẫn cache-first. */
-const VERSION = "2026120501";
+const VERSION = "2026123001";
 const SHELL = "vp-shell-" + VERSION;
 const PAGES = "vp-pages-" + VERSION;
 const IMAGES = "vp-img-" + VERSION;
@@ -20,9 +20,10 @@ const SHELL_URLS = [
   "/js/main.js?v=" + VERSION,
   "/js/cart.js",
   "/js/catalog-paths.js?v=" + VERSION,
-  "/js/ia.js?v=2026120501",
-  "/js/products.js?v=2026120501",
-  "/js/product-lightbox.js?v=20261202",
+  "/js/het-hang.js?v=2026123001",
+  "/js/ia.js?v=2026123001",
+  "/js/products.js?v=2026123001",
+  "/js/product-lightbox.js?v=2026123001",
   "/js/chat-widget.js?v=2026101727",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
@@ -45,6 +46,7 @@ const PAGE_URLS = [
   "/app/",
   "/app/index.html",
   "/data/products.json",
+  "/data/het-hang.json",
   "/linh-vuc/vpp.html",
   "/linh-vuc/nuoc-banh.html",
   "/linh-vuc/dien-gia-dung.html",
@@ -77,7 +79,7 @@ function isPriceDocument(url) {
   const path = url.pathname;
   // Giá catalog và bảng bán chạy phải lấy bản mới. js/css của khối Hot cũng vậy,
   // vì lịch thứ Hai ghi data/ban-chay.json mà không tăng ?v trên cả site.
-  if (path === "/data/products.json" || path === "/data/ban-chay.json") return true;
+  if (path === "/data/products.json" || path === "/data/ban-chay.json" || path === "/data/het-hang.json") return true;
   if (path === "/js/ban-chay.js" || path === "/css/ban-chay.css") return true;
   if (path === "/" || path.endsWith("/")) return true;
   return path.endsWith(".html");
