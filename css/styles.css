@@ -1448,12 +1448,23 @@ display: none; /* hide old VP mark */
     display: flex !important;
     position: absolute;
     right: 3.5rem;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 0.35rem;
+    transform: none;
     gap: 0.35rem;
     background: transparent;
     width: auto;
     padding: 0;
+  }
+  /* Cart sits absolute beside the hamburger, so the logo must stop before it.
+     3.5rem offset + 42px button + a small gap ≈ 7rem. */
+  .site-header .nav:not(.open) .logo {
+    max-width: calc(100% - 7rem);
+    min-width: 0;
+  }
+  .site-header .nav:not(.open) .logo-text,
+  .site-header .nav:not(.open) .logo-text small {
+    min-width: 0;
+    max-width: 100%;
   }
   .nav:not(.open) .nav-cta > .btn { display: none; }
   .nav.open .nav-cta {
@@ -1792,7 +1803,7 @@ body.cart-open .vp-reach { z-index: 205; }
     padding-top: 0.35rem;
     padding-bottom: 0.35rem;
   }
-  .logo { gap: 0.5rem; max-width: calc(100% - 48px); }
+  .logo { gap: 0.5rem; max-width: calc(100% - 7rem); }
   .logo-img { width: 40px; height: 40px; }
   .logo-img-sm { width: 36px; height: 36px; }
   .logo-text { font-size: 1rem; }

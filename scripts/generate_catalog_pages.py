@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from sync_products_from_excel import web_image_url  # noqa: E402
 SITE = "https://vanphatcompany.vn"
 MARKER = "vp-generated-catalog"
-CSS_V = "2026123001"
+CSS_V = "2026123101"
 LOGO_NAV_V = "20260925"
 JS_V = "2026123001"
 # products.js passes thuongHieu / quyCach into the lightbox. Same cache key.
