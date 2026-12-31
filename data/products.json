@@ -289,7 +289,7 @@
       "dvt": "Ram",
       "gia": 69000,
       "anh": "https://lh3.googleusercontent.com/d/16OVwFlUO-TrYTNHbAqiBvffc9gfPhyDd",
-      "ton": 662,
+      "ton": 722,
       "thuongHieu": "IK Plus"
     },
     {
@@ -339,7 +339,7 @@
       "dvt": "Ram",
       "gia": 63000,
       "anh": "https://lh3.googleusercontent.com/d/1FXCl8YNMhVIB34ZWE1UYEmJMA9_KzxTe",
-      "ton": 10,
+      "ton": 25,
       "thuongHieu": "Smartis"
     },
     {
@@ -352,7 +352,7 @@
       "dvt": "Ram",
       "gia": 69000,
       "anh": "https://lh3.googleusercontent.com/d/1dJmTpg1hEnahXy5jyJktYmWB4DCs7nkA",
-      "ton": 380,
+      "ton": 425,
       "thuongHieu": "Supreme"
     },
     {
@@ -430,7 +430,7 @@
       "dvt": "Ram",
       "gia": 125000,
       "anh": "https://lh3.googleusercontent.com/d/1VR1A7Ccq7nhcmQPy_OwxOlY4YavAShYI",
-      "ton": -16,
+      "ton": 0,
       "thuongHieu": "PaperOne"
     },
     {
@@ -810,7 +810,7 @@
       "dvt": "Ram",
       "gia": 69000,
       "anh": "https://lh3.googleusercontent.com/d/1LcU5rYXfvaNND0wYCqsdN8Jcj1dXCgAZ",
-      "ton": -50
+      "ton": -75
     },
     {
       "nhom": "Giấy",
@@ -1335,7 +1335,7 @@
       "dvt": "Xấp",
       "gia": 45000,
       "anh": "https://lh3.googleusercontent.com/d/1x5Isl9iD6F3FcaZWEnj1xHYtP-ZFE_Zp",
-      "ton": 108
+      "ton": 123
     },
     {
       "nhom": "Bìa Hồ Sơ",
@@ -7669,7 +7669,7 @@
       "dvt": "Cuộn",
       "gia": 3500,
       "anh": "https://lh3.googleusercontent.com/d/1qTCnw9blBusp9d5jlPfLSPi5WId7hvmC",
-      "ton": 0
+      "ton": -20
     },
     {
       "nhom": "Gia dụng",
@@ -7705,7 +7705,7 @@
       "dvt": "Lốc",
       "gia": 109000,
       "anh": "https://lh3.googleusercontent.com/d/1YaL1c6gXDfRHMnT1AYBx3WPbXMhNkf8k",
-      "ton": 0
+      "ton": -1
     },
     {
       "nhom": "Gia dụng",
@@ -7717,7 +7717,7 @@
       "dvt": "Lốc",
       "gia": 109000,
       "anh": "https://lh3.googleusercontent.com/d/1QDyxb0UPPzBQI0pUOadXGnkGn5nWj045",
-      "ton": 0
+      "ton": -2
     },
     {
       "nhom": "Gia dụng",
@@ -7741,7 +7741,7 @@
       "dvt": "Cuộn",
       "gia": 4500,
       "anh": "https://lh3.googleusercontent.com/d/1HUornN-weVlHCUOUbLnh1eQYptxLa35B",
-      "ton": 0
+      "ton": -20
     },
     {
       "nhom": "Gia dụng",
@@ -7753,7 +7753,7 @@
       "dvt": "Cây",
       "gia": 62000,
       "anh": "https://lh3.googleusercontent.com/d/1v-I3t_VhB6VD58RWQLt07kCdeVPhM8hb",
-      "ton": 0
+      "ton": -1
     },
     {
       "nhom": "Gia dụng",
@@ -7897,7 +7897,7 @@
       "dvt": "Chai",
       "gia": 39000,
       "anh": "https://lh3.googleusercontent.com/d/1T5F6rgo5Ny_wvkSYE8yh3SJWCUmM9pKg",
-      "ton": 0
+      "ton": 2
     },
     {
       "nhom": "Gia dụng",
@@ -8224,6 +8224,78 @@
       "ton": -60,
       "thuongHieu": "TL",
       "quyCach": "Hộp 12 cây"
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP701",
+      "ten": "Thùng rác oval đạp DT 186-W (loại nhỏ)",
+      "dvt": "Cái",
+      "gia": 0,
+      "anh": "https://lh3.googleusercontent.com/d/1DNqNlDiE68frwo4rC3jpmHGsr8LweRc7",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP702",
+      "ten": "Thùng rác oval đạp DT 187-W (loại trung)",
+      "dvt": "Cái",
+      "gia": 0,
+      "anh": "https://lh3.googleusercontent.com/d/1AGSfXkchtH7H2ZvdIyJP_L0IIoNsw3P0",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP703",
+      "ten": "Thùng rác oval đạp DT 186-XD (loại nhỏ)",
+      "dvt": "Cái",
+      "gia": 0,
+      "anh": "https://lh3.googleusercontent.com/d/1XrjY81Uwubbr85QVehqfQ2oqd7nzQn7J",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP704",
+      "ten": "Thùng rác oval đạp DT 187-XD (loại trung)",
+      "dvt": "Cái",
+      "gia": 0,
+      "anh": "https://lh3.googleusercontent.com/d/1MLlWuUqAGsFGTSKs6-gwTpj7_zwOHz_p",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP705",
+      "ten": "Nước rửa tay Aquala",
+      "dvt": "Chai",
+      "gia": 38000,
+      "anh": "https://lh3.googleusercontent.com/d/1Yy0DUbjffSomdVm_Dh-G15vd0T9Eajrf",
+      "ton": 0
+    },
+    {
+      "nhom": "Gia dụng",
+      "nhomId": "gia-dung",
+      "linhVucId": "dien-gia-dung",
+      "linhVucTen": "Điện gia dụng",
+      "ma": "VP706",
+      "ten": "Túi đựng rác (64x79)",
+      "dvt": "Lốc",
+      "gia": 58000,
+      "anh": "https://lh3.googleusercontent.com/d/12PnXk0VBIIkIzn8VU-PXHKFWSNXaG0yD",
+      "ton": 0
     }
   ],
   "hotline": "0398 269 399",
